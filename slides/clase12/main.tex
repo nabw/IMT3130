@@ -32,7 +32,7 @@
     Let $\Omega = (a, b)$ and a partition $I_i = [x_i, x_{i+1}]$, $x_i$ are nodes or vertices.
     
     We introduce the space of continuous, piecewise linear functions:
-    $$ \mathcal{P}^1_h \coloneqq \{ v_h\in C(\Omega): v_h|_{I_i} \in \P_1 \} \subset H^1(\Omega)$$
+    $$ \mathcal{P}^1_h \coloneqq \{ v_h\in C(\bar{\Omega}): v_h|_{I_i} \in \P_1 \;\forall i \} \subset H^1(\Omega)$$
    \pause The canonical basis for this space consists of \emph{hat functions} $\phi_i$:
     
     \begin{columns}
@@ -51,21 +51,12 @@
             \begin{itemize}
                 \item $\phi_i(x_j) = \delta_{ij}$
                 \item $\sum_i \phi_i(x) = 1$
-                \item $\phi_i'(x) = 1/h 1_{I_{i-1}} - 1/h 1_{I_i}$
+                \item $\phi_i'(x) = \frac{1}{h_{i-1}} \mathbf{1}_{I_{i-1}} - \frac{1}{h_i} \mathbf{1}_{I_i}$ ($h_k = x_{k+1} - x_k$)
             \end{itemize}
         \end{column}
     \end{columns}
             \begin{center}
-                \begin{tikzpicture}[scale=1.5]
-                    \draw[->, thick] (0,0) -- (4,0) node[anchor=north] {$x$};
-                    \draw[->, thick] (0,0) -- (0,1.5);
-                    \draw[thick, blue] (0.5,0) -- (2,1) -- (3.5,0);
-                    \draw[dashed] (2,1) -- (2,0) node[anchor=north] {$x_i$};
-                    \node[anchor=north] at (0.5,0) {$x_{i-1}$};
-                    \node[anchor=north] at (3.5,0) {$x_{i+1}$};
-                    \node[anchor=east] at (0,1) {$1$};
-                    \draw[dashed] (0,1) -- (2,1);
-                \end{tikzpicture}
+                \input{../../figures/fem-1d-hat.tex}
             \end{center}
 
 \end{frame}
@@ -74,42 +65,25 @@
     A function $u_h \in \mathcal{P}^1_h$ is a linear combination of  hat functions: $u_h(x) = \sum_{i=1}^N u_i \phi_i(x)$.
     
     \begin{columns}
-        \begin{column}{0.5\textwidth}
+        \begin{column}{0.58\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=1]
-                \draw[->, thick] (0,-1) -- (4,-1) node[anchor=north] {$x$};
-                \draw[->, thick] (0,-1) -- (0,2);
-                \draw[gray, dashed] (0,0.5) .. controls (1,1.5) and (2.5,0) .. (4,1.5);
-                \draw[thick, blue] (0,0.5) -- (1,1.2) -- (2,0.6) -- (3,0.8) -- (4,1.5);
-                \foreach \x in {0,1,2,3,4} \draw[dashed] (\x,-1) -- (\x,2);
-                \node[anchor=south] at (2,2) {$u_h(x)$};
-                \only<1>{ 
-                    \draw[->, thick] (5,-1) -- (9,-1) node[anchor=north] {$x$};
-                    \draw[->, thick] (5,-1) -- (5,2);
-                    \draw[thick, red] (5,0.7) -- (6,0.7);
-                    \draw[thick, red] (6,-0.6) -- (7,-0.6);
-                    \draw[thick, red] (7,0.2) -- (8,0.2);
-                    \draw[thick, red] (8,0.7) -- (9,0.7);
-                    \foreach \x in {5,6,7,8,9} \draw[dashed] (\x,-1) -- (\x,2);
-                    \node[anchor=south] at (7,2) {$u_h'(x)$};
-                }
-            \end{tikzpicture}
+            \resizebox{\linewidth}{!}{\input{../../figures/fem-1d-piecewise-linear.tex}}
             \end{center}
         \end{column}
-        \begin{column}{0.5\textwidth}
-            \only<2>{
-                \textbf{The Need for Weak Forms:}
-                \begin{itemize}
-                    \item $u_h(x)$ is continuous ($C^0$).
-                    \item $u_h'(x)$ is discontinuous
-                    \item $u_h''(x)$ contains Dirac deltas at nodes 
-                \end{itemize}
-                \vspace{0.2cm}
-                Therefore, $-\Delta u_h \notin L^2(\Omega)$. 
-                \idea{Finite Elements (FE) work on \emph{weak} form}
-                }
+        \begin{column}{0.4\textwidth}
+            \pause
+            \textbf{The Need for Weak Forms:}
+            \begin{itemize}
+                \item $u_h(x)$ is continuous ($C^0$).
+                \item $u_h'(x)$ is discontinuous.
+                \item $u_h''(x)$ contains Dirac deltas at nodes.
+            \end{itemize}
+            \vspace{0.2cm}
+            Therefore, $-\Delta u_h \notin L^2(\Omega)$.
         \end{column}
     \end{columns}
+    \vspace{0.2cm}
+    \idea{Finite Elements (FE) work on \emph{weak} form}
 \end{frame}
 
 \section{The Finite Element (FE) Space}
@@ -122,7 +96,7 @@
     By construction, 
     $$\phi_i(x_j) = \delta_{ij}.$$
     Therefore, 
-$$ u_h(x_j) = \sum_i u_i \phi(x_j) = u_j \quad\Rightarrow\quad \text{Nodal values} $$
+$$ u_h(x_j) = \sum_i u_i \phi_i(x_j) = u_j \quad\Rightarrow\quad \text{Nodal values} $$
     
     \vspace{0.3cm}
     \pause \textbf{2. The Interpolation Operator:}
@@ -163,7 +137,7 @@ For any continuous function $u \in C(\bar{\Omega})$, we define the Lagrange inte
     
     \vspace{0.5cm}
     \begin{footnotesize}
-        \textit{***Sparsity:} $\phi_j$ and $\phi_i$ have compact support, so $a(\phi_j, \phi_i) = 0$ unless nodes $i$ and $j$ share an element.
+        \textit{Sparsity:} $\phi_j$ and $\phi_i$ have compact support, so $a(\phi_j, \phi_i) = 0$ unless nodes $i$ and $j$ share an element.
     \end{footnotesize}
 \end{frame}
 
@@ -185,7 +159,7 @@ For any continuous function $u \in C(\bar{\Omega})$, we define the Lagrange inte
     \end{align*}
 \end{frame}
 
-\begin{frame}{Analitic Assembly for ADR}
+\begin{frame}{Analytic Assembly for ADR}
     The entries of the stiffness matrix $K_{ij} = a(\phi_j, \phi_i)$ are computed as:
     $$ K_{ij} = \nu \int_0^L \phi_j' \phi_i' \, dx + c \int_0^L \phi_j' \phi_i \, dx + \sigma \int_0^L \phi_j \phi_i \, dx $$
     
@@ -210,7 +184,8 @@ For any continuous function $u \in C(\bar{\Omega})$, we define the Lagrange inte
     \textbf{2. Advection Term:}
     \begin{itemize}
         \item $K_{ii} = c \int \phi_i' \phi_i dx = c \left( \left[\frac{1}{2}\phi_i^2\right]_{x_{i-1}}^{x_i} + \left[\frac{1}{2}\phi_i^2\right]_{x_i}^{x_{i+1}} \right) = c(\frac{1}{2} - 0 + 0 - \frac{1}{2}) = 0$.
-        \item $K_{i, i\pm 1} = c \int_{x_i}^{x_{i+1}} \phi_{i+1}' \phi_i dx = c \int_{x_i}^{x_{i+1}} (\frac{\pm 1}{h})(\frac{x_{i+1}-x}{h}) dx = \frac{\pm c}{h^2} \left[x_{i+1}x - \frac{x^2}{2}\right]_{x_i}^{x_{i+1}} = \frac{c}{2}$.
+        \item $K_{i, i+1} = c \int_{x_i}^{x_{i+1}} \phi_{i+1}' \phi_i \, dx = c \int_{x_i}^{x_{i+1}} \left(\frac{1}{h}\right)\left(\frac{x_{i+1}-x}{h}\right) dx = \frac{c}{2}$, \\
+              $K_{i, i-1} = c \int_{x_{i-1}}^{x_i} \phi_{i-1}' \phi_i \, dx = c \int_{x_{i-1}}^{x_i} \left(-\frac{1}{h}\right)\left(\frac{x-x_{i-1}}{h}\right) dx = -\frac{c}{2}$.
     \end{itemize}
 
     \vspace{0.2cm}
@@ -234,7 +209,7 @@ For any continuous function $u \in C(\bar{\Omega})$, we define the Lagrange inte
  off  = np.ones(N - 1)
 
  # Diffusion Matrix: (nu/h) * [-1, 2, -1]
- K_diff = (nu / h) * diags([-off, 2*main, -off], [-1, 0, 1])
+ K_diff = (nu / h) * diags([-off, 2*diag, -off], [-1, 0, 1])
     \end{verbatim}
     \hrulefill
 

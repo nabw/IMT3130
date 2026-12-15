@@ -10,7 +10,7 @@
 \DeclareMathOperator{\grad}{\nabla}
 
 
-\title[Weak Formulations \& Lax-Milgram]{Weak Formulations and Galerkin Schemes}
+\title[Weak Formulations \& Galerkin]{Weak Formulations and Galerkin Schemes}
 \author{Nicol\'as A. Barnafi}
 \date{}
 
@@ -71,27 +71,14 @@
         \end{column}
         \begin{column}{0.4\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=1.2]
-                % Domain
-                \draw[thick, fill=blue!10] (0,0) to[out=90,in=180] (1.5,1.5) to[out=0,in=90] (3,0) to[out=270,in=0] (1.5,-1.5) to[out=180,in=270] (0,0);
-
-                % Dirichlet Boundary
-                \draw[very thick, red] (0,0) to[out=90,in=180] (1.5,1.5);
-                \node[red, left] at (0.5, 1.2) {$\Gamma_D$ ($v=0$)};
-
-                % Neumann Boundary
-                \draw[very thick, green!60!black] (1.5,1.5) to[out=0,in=90] (3,0) to[out=270,in=0] (1.5,-1.5) to[out=180,in=270] (0,0);
-                \node[green!60!black, right] at (2.3, -0.5) {$\Gamma_N$};
-
-                \node at (1.5, 0) {$\Omega$};
-            \end{tikzpicture}
+                \input{../../figures/mixed-bc-domain.tex}
             \end{center}
         \end{column}
     \end{columns}
 
     \vspace{1cm}
         Then
-            $$ -\langle \Delta u, v\rangle_{V_0', V_0} = \langle \gamma_N \nabla u, \gamma_D v\rangle_{H^{-1/2}(\Gamma_N), H^{1/2}(\Gamma_N)} + (\nabla u, \nabla v) $$ 
+            $$ -\langle \Delta u, v\rangle_{V_0', V_0} = -\langle \gamma_N \nabla u, \gamma_0 v\rangle_{H^{-1/2}(\Gamma_N), H^{1/2}(\Gamma_N)} + (\nabla u, \nabla v) $$ 
 \end{frame}
 
 \begin{frame}{Non-Homogeneous Boundary Conditions}
@@ -113,22 +100,22 @@
     $$ (\nabla u, \nabla v) = \langle f, v\rangle_{V_0', V_0} + \langle h, \gamma_0 v\rangle_{H^{-1/2}(\Gamma_N), H^{1/2}(\Gamma_N)}  \quad \forall v \in \alert{V_0} $$
 
     \vspace{0.2cm}
-    \textit{The Challenge:} $V_g$ is an affine space, not a vector space $\Rightarrow$ Cannot apply Lax-Milgram.
+    \textit{The Challenge:} $V_{u_D}$ is an affine space, not a vector space $\Rightarrow$ Cannot apply Lax-Milgram.
 \end{frame}
 
 \begin{frame}{The Lifting Operator and Existence Analysis}
     To apply Lax-Milgram, we shift back to $V_0$ via a \textbf{lifting function}.
 
     \vspace{0.2cm}
-    The trace operator is surjective onto $H^{1/2}(\Gamma_D)$, if $u_D \in H^{1/2}(\Gamma_D)$, there exists a \emph{lifting} $u_L \in H^1(\Omega)$ such that $\gamma_0 u_L = u_D$.
+    The trace operator is surjective onto $H^{1/2}(\Gamma_D)$, if $u_D \in H^{1/2}(\Gamma_D)$, there exists a \emph{lifting} $u_L \in H^1(\Omega)$ such that $\gamma_0 u_L = u_D$ on $\Gamma_D$.
 
     \vspace{0.2cm}
     \textbf{Decomposition:} Decompose $u = u_0 + u_L$, where $u_0 \in V_0$. Substituting this into the weak formulation yields:
-    $$ (\nabla(u_0 + u_L), \nabla v) = (f, v) \quad \forall v \in V_0 $$
+    $$ (\nabla(u_0 + u_L), \nabla v) = (f, v) + \langle h, \gamma_0 v \rangle \quad \forall v \in V_0 $$
 
     \vspace{0.2cm}
     \textbf{The Modified Problem:} Find $u_0 \in V_0$ such that
-    $$ (\nabla u_0, \nabla v) = (f, v) - (\nabla u_L, \nabla v) \quad \forall v \in V_0 $$
+    $$ (\nabla u_0, \nabla v) = (f, v) + \langle h, \gamma_0 v \rangle - (\nabla u_L, \nabla v) \quad \forall v \in V_0 $$
 
     \vspace{0.2cm}
     This is now a standard abstract problem $a(u_0, v) = \tilde{f}(v)$ defined on the Hilbert space $V_0$. Lax-Milgram now perfectly applies for $u_0$.
@@ -218,13 +205,9 @@
         &= a(u - u_h, u - z_h) \quad \text{(Galerkin Orthogonality)} \\
         &\le C \|u - u_h\|_V \|u - z_h\|_V \quad \text{(Continuity)}
     \end{align*}
-    Dividing by $\|u - u_h\|_V$ and taking the infimum yields the result. \qed
+    Dividing by $\alpha\|u - u_h\|_V$ (the case $u = u_h$ is trivial) and taking the infimum yields the result. \qed
 \end{frame}
 
-
-\begin{frame}{Outline}
-    \tableofcontents
-\end{frame}
 
 \begin{frame}
     \maketitle

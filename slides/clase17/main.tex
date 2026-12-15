@@ -11,7 +11,6 @@
 \DeclareMathOperator{\grad}{\nabla}
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\ttag}[1]{(#1)}
 
 \title{Topics beyond this course}
 \author{Nicol\'as A. Barnafi}
@@ -39,7 +38,7 @@
 
 \section{Compact Perturbations}
 \begin{frame}{1. Compact Perturbations \& Fredholm Theory}
-    \textbf{Motivation:} High-frequency wave propagation, $$-\Delta u - k^2 u = f$$, where  $k^2$ term destroys ellipticity.
+    \textbf{Motivation:} High-frequency wave propagation, $$-\Delta u - k^2 u = f,$$ where the $k^2$ term destroys ellipticity.
 
     \vspace{0.2cm}
     \textbf{The Abstraction:}
@@ -69,27 +68,19 @@
             \vspace{0.2cm}
             \textbf{Analytical Toolkit:}
             \begin{itemize}
-                \item \textbf{LBB Theory:} $A$ bijective and $B$ surjective.
-                \item $\inf_{q \in Q} \sup_{v \in V} \frac{b(v,q)}{\|v\|_V \|q\|_Q} \ge \beta > 0$.
+                \item \textbf{LBB Theory:} $A$ bijective on $\ker B$ and $B$ surjective.
+                \item $\inf_{q \in Q \setminus \{0\}} \sup_{v \in V \setminus \{0\}} \frac{b(v,q)}{\|v\|_V \|q\|_Q} \ge \beta > 0$.
             \end{itemize}
         \end{column}
         \begin{column}{0.4\textwidth}
             $$
             \begin{aligned}
-                &\min_{v\in V} && \frac 1 2 a(v, v) \\
+                &\min_{v\in V} && \frac{1}{2} a(v, v) - \langle f, v \rangle \\
                 &\text{s.t.}\quad && B v = g
             \end{aligned}
             $$
             \begin{center}
-            \begin{tikzpicture}[scale=0.8]
-                \begin{axis}[
-                    hide axis, colormap/viridis, 
-                    view={45}{35}, width=6cm, height=6cm
-                ]
-                    \addplot3[surf, domain=-2:2, y domain=-2:2, opacity=0.8] {x^2 - y^2};
-                    \fill[red] (axis cs:0,0,0) circle (3pt);
-                \end{axis}
-            \end{tikzpicture}
+                \input{../../figures/saddle-point.tex}
             \end{center}
         \end{column}
     \end{columns}
@@ -109,7 +100,7 @@
         \item \textbf{Fixed Point Theorems:} (Banach, Brouwer, Schauder) Reformulate as $u = T(u)$ and use contractivity or compactness to find stationary points.
         \item \textbf{Monotone Operator Theory:} Generalizes positive-definiteness. 
         $$ \langle A(u) - A(v), u - v \rangle \ge 0 $$
-    \item \textbf{Minty-Browder Theorem:} Guarantees existence and uniqueness for operators that are \emph{monotone}, \emph{coercive}, and \emph{hemicontinuous}.
+    \item \textbf{Minty-Browder Theorem:} On a reflexive Banach space, guarantees existence for operators that are \emph{monotone}, \emph{coercive}, and \emph{hemicontinuous} (and uniqueness if \emph{strictly monotone}).
     \end{itemize}
 \end{frame}
 
@@ -145,21 +136,13 @@
             $$
 
     \begin{center}
-    \begin{tikzpicture}[node distance=2.5cm, auto, thick]
-        \node[draw, rectangle, fill=blue!10, rounded corners, minimum height=1cm] (control) {Control $z$};
-        \node[draw, rectangle, fill=red!10, rounded corners, right of=control, node distance=4cm, minimum height=1cm] (state) {State $v(z)$ (PDE)};
-        \node[draw, rectangle, fill=green!10, rounded corners, right of=state, node distance=4cm, minimum height=1cm] (cost) {Cost $\tilde J(u,z)=J(v(z)) $};
-        
-        \draw[->] (control) -- node[above] {PDE} (state);
-        \draw[->] (state) -- (cost);
-        \draw[->] (control) to[bend right=25] node[below] {Regularization} (cost);
-    \end{tikzpicture}
+        \resizebox{\linewidth}{!}{\input{../../figures/optimal-control.tex}}
     \end{center}
 
     \vspace{0.1cm}
     \textbf{Analytical Toolkit:}
     \begin{itemize}
-        \item \textbf{Adjoint calculus and inifinite dimensional KKT.}
+        \item \textbf{Adjoint calculus and infinite-dimensional KKT.}
     \end{itemize}
 \end{frame}
 

@@ -36,7 +36,7 @@
     $$ -\langle\Delta u, v \rangle = \langle f, v\rangle  $$
 
     \vspace{0.2cm}
-    Distributional defition (i.e. integration by parts) yields:
+    Distributional definition (i.e. integration by parts) yields:
     $$ -\langle \gamma_N \nabla u,\gamma_0 v\rangle + (\nabla u, \nabla v) = \langle f, v \rangle $$
     where $\gamma_0(u) = u|_{\partial\Omega}$ is the Dirichlet trace and $\gamma_N(\vec v)=(\vec v\cdot \vec n)|_{\partial\Omega}$ is the normal trace.
 \end{frame}
@@ -54,7 +54,7 @@
             If $\nabla u \cdot n = h$ on $\Gamma_N$, we substitute this directly into the boundary integral.
     \end{itemize}
 
-$$ \langle \gamma_N \nabla u, \gamma_D v \rangle \quad\to\quad \langle h, \gamma_D v \rangle_{H^{-1/2}(\Gamma_N),H^{1/2}(\Gamma_N)} $$
+$$ -\langle \gamma_N \nabla u, \gamma_0 v \rangle \quad\to\quad -\langle h, \gamma_0 v \rangle_{H^{-1/2}(\Gamma_N),H^{1/2}(\Gamma_N)} $$
 \end{frame}
 
 \begin{frame}{The Weak Formulation}
@@ -93,7 +93,7 @@ $$ \langle \gamma_N \nabla u, \gamma_D v \rangle \quad\to\quad \langle h, \gamma
 \end{frame}
 
 \begin{frame}{Hadamard Well-Posedness}
-    To consider solving a boundary value problem, we must \emph{good} problems.
+    To consider solving a boundary value problem, we must study \emph{good} problems.
 
     \vspace{0.3cm}
     \textbf{Definition (Well-posedness in the sense of Hadamard):}
@@ -158,7 +158,7 @@ $$ \langle \gamma_N \nabla u, \gamma_D v \rangle \quad\to\quad \langle h, \gamma
         \item The bilinear form $a$ is elliptic:
             $$ a(v,v) = (\nabla v, \nabla v) = \| v \|^2_H $$
     \end{itemize}
-    Note that $H$ is Hilbert because of Poincaré, and we can repeat proof using $(H_0^1(\Omega), (\cdot, \cdot) + (\nabla \cdot, \nabla \cdot)) $. 
+    Note that $H$ is Hilbert because of Poincaré, and we can repeat the proof using $(H_0^1(\Omega), (\cdot, \cdot) + (\nabla \cdot, \nabla \cdot))$. 
 \end{frame}
 
 \section{Proof of the Lax-Milgram Lemma}
@@ -181,7 +181,7 @@ $$ \langle \gamma_N \nabla u, \gamma_D v \rangle \quad\to\quad \langle h, \gamma
     For a parameter $\rho > 0$, define the map $T: H \to H$ as:
     $$ T(u) = u - \rho (\mathbb Au - F) $$
 
-    Clearly, $u$ is a fixed point of $T$ iff $Au = f$. 
+    Clearly, $u$ is a fixed point of $T$ iff $\mathbb{A} u = F$ (equivalently, $Au = f$). 
 
     \idea{We impose contraction through $\rho$}
 \end{frame}
@@ -189,11 +189,11 @@ $$ \langle \gamma_N \nabla u, \gamma_D v \rangle \quad\to\quad \langle h, \gamma
 \begin{frame}{Step 3: Contraction Mapping Argument}
     For $u, v \in H$, analyze the distance between their images:
     \begin{align*}
-        \|T(u) - T(v)\|_H^2 &= \|u - v - \rho R^{-1}A(u - v)\|_H^2 \\
-        &= \|u - v\|_H^2 - 2\rho(u - v, R^{-1}A(u - v))_H + \rho^2\|R^{-1}A(u - v)\|_H^2
+        \|T(u) - T(v)\|_H^2 &= \|u - v - \rho \mathbb{A}(u - v)\|_H^2 \\
+        &= \|u - v\|_H^2 - 2\rho(u - v, \mathbb{A}(u - v))_H + \rho^2\|\mathbb{A}(u - v)\|_H^2
     \end{align*}
 
-    Using the Riesz map properties, $(x, R^{-1}y)_H = \langle y, x \rangle_{H',H}$:
+    Using $\mathbb{A} = R^{-1}A$ and the Riesz map properties, $(x, R^{-1}y)_H = \langle y, x \rangle_{H',H}$ and $\|R^{-1}y\|_H = \|y\|_{H'}$:
     $$ \|T(u) - T(v)\|_H^2 = \|u - v\|_H^2 - 2\rho\langle A(u - v), u - v \rangle_{H',H} + \rho^2\|A(u - v)\|_{H'}^2 $$
 
     Applying ellipticity ($\langle Au, u \rangle \ge \alpha\|u\|^2$) and boundedness ($\|Au\|_{H'} \le C\|u\|$):
@@ -203,7 +203,7 @@ $$ \langle \gamma_N \nabla u, \gamma_D v \rangle \quad\to\quad \langle h, \gamma
 \end{frame}
 
 \begin{frame}{Step 4: Stability Estimate}
-    Finally, we derive the \textit{a priori}.
+    Finally, we derive the \textit{a priori} estimate.
 
     By ellipticity, we have:
     $$ \alpha\|u\|_H^2 \le a(u, u) $$

@@ -13,7 +13,7 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\ttag}[1]{(#1)}
 
-\title[Finite Elements I]{Beyond Ellipticity: \\ Characterizing surjectivity}
+\title[Beyond Ellipticity]{Beyond Ellipticity: \\ Characterizing surjectivity}
 \author{Nicol\'as A. Barnafi}
 \date{}
 
@@ -42,13 +42,13 @@
 \section{Proof Plan}
 
 \begin{frame}{Characterizing Surjectivity: Plan of the Proof}
-    To prove that an operator $A: U \to V'$ is an isomorphism, we will break down the  analysis into four  steps:
+    To prove that an operator $A: U \to V'$ is an isomorphism, we break down the analysis into three steps:
     
     \vspace{0.3cm}
     \begin{enumerate}
-        \item \textbf{Bounded Below = Injective + Closed Range:} We establish that an operator is bounded below if and only if it is injective and its image is closed.
-        \item \textbf{Injectivity and the Adjoint:} We connect the injectivity of an operator to the density of the range of its adjoint $A^*$.
-        \item \textbf{Characterizing Surjectivity:} We prove that $A$ is surjective if and only if its adjoint $A^*$ is bounded below.
+        \item \textbf{Bounded Below $\iff$ Injective + Closed Range:} We establish that an operator is bounded below if and only if it is injective and its image is closed.
+        \item \textbf{Surjectivity via the Transpose:} We prove that $T$ is surjective if and only if its transpose $T'$ is injective with closed range (hence bounded below).
+        \item \textbf{Characterizing Injectivity:} We characterize injectivity via a dual supremum condition, leading to the Banach--Ne\v{c}as--Babu\v{s}ka (BNB) theorem.
     \end{enumerate}
 \end{frame}
 
@@ -56,7 +56,7 @@
 
 \begin{frame}[t]{Step 1: Bdd Below $\iff$ Injective + Closed Range}
     \begin{block}{Lemma 1}
-        Let $A \in \mathcal{L}(U, W)$.  
+        Let $U, W$ be Banach spaces and $A \in \mathcal{L}(U, W)$.  
 
         $\exists \alpha > 0$ such that $\|A u\|_W \ge \alpha \|u\|_U \;\forall u \in U$ $\iff$ $A$ is injective and $R(A)$ is closed in $W$.
     \end{block}
@@ -96,15 +96,14 @@
     \vspace{0.2cm}
     \textbf{Proof:} \\
     \only<2>{
-        ($\Rightarrow$) If $T$ is surjective, then $\text{im}(T) = V$ is closed. 
+        ($\Rightarrow$) If $T$ is surjective, then $\operatorname{im}(T) = V$ is closed.
 
-        By the closed range theorem, $\text{im}(T)^\perp = \ker(T')$ is also closed and 
-            $$\text{im}(T) = \ker(T')^\perp = \{v \in V : \langle v', v \rangle = 0, \forall v' \in \ker(T')\}.$$
+        By the Closed Range Theorem, $\operatorname{im}(T')$ is closed in $U'$ and
+            $$\operatorname{im}(T) = {}^{\perp}\!\ker(T') \coloneqq \{v \in V : \langle v', v \rangle_{V' \times V} = 0,\; \forall v' \in \ker(T')\}.$$
 
-        Since $V = \text{im}(T) = \ker(T')^\perp$, for each $v' \in \ker(T')$ we have $\langle v', v \rangle = 0 \;\forall v \in V$.
+        Since $V = \operatorname{im}(T) = {}^{\perp}\!\ker(T')$, for each $v' \in \ker(T')$ we have $\langle v', v \rangle_{V' \times V} = 0 \;\forall v \in V$.
 
-        Thus, $\ker(T') = \{0\}$, so $T'$ is injective.
-
+        Thus, $\ker(T') = \{0\}$, so $T'$ is injective with closed range.
     }
     \only<3>{
         ($\Leftarrow$) From the closed range theorem, $\text{im}(T)$ is closed. 
@@ -123,10 +122,10 @@
 
 \subsection{Step 3: Surjectivity}
 
-[t]\begin{frame}[t]{Step 3: Characterizing Injectivity}
+\begin{frame}[t]{Step 3: Characterizing Injectivity}
     \begin{block}{Lemma}
         Let $U,V$ be Banach and $T: U \to V$  linear continuous. Then, $T$ is injective if and only if:
-        $$ \sup_{v' \in V'} \langle Tu, v' \rangle_{V \times V'} > 0 \quad \forall u \in U, \; u \neq 0 $$
+        $$ \sup_{v' \in V'} \langle v', Tu \rangle_{V' \times V} > 0 \quad \forall u \in U \setminus \{0\} $$
     \end{block}
 
     \vspace{0.2cm}
@@ -136,7 +135,7 @@
 
         If $u \neq 0$, then $Tu \neq 0$. 
 
-        Therefore, for some $v' \in V'$, we have that $\langle Tu, v' \rangle_{V \times V'} \neq 0$. 
+        Therefore, for some $v' \in V'$, we have $\langle v', Tu \rangle_{V' \times V} \neq 0$ (replacing $v'$ by $-v'$ if needed gives $> 0$).
 
         This implies the supremum on the left side is strictly greater than zero.
     }
@@ -144,9 +143,9 @@
     \only<3>{
         ($\Leftarrow$) Assume the right side of the equivalence.  We proceed by contradiction. 
 
-        If $T$ is not injective, there exists $u \in U$ with $u \neq 0$ such that $Tu = 0$. 
+        If $T$ is not injective, there exists $u \in U \setminus \{0\}$ such that $Tu = 0$. 
 
-        This yields $\sup_{v' \in V'} \langle Tu, v' \rangle = 0$, which contradicts being strictly positive. \qed
+        This yields $\sup_{v' \in V'} \langle v', Tu \rangle_{V' \times V} = 0$, which contradicts being strictly positive. \qed
     }
 \end{frame}
 
@@ -159,8 +158,8 @@
         &\iff \|(T' \circ \mathcal{R}_V)(v)\|_{U'} \ge c \|v\|_V \quad \forall v \in V  \\
         &\iff \|(\mathcal{R}_U \circ T^*)(v)\|_{U'} \ge c \|v\|_V \quad \forall v \in V  \\
         &\iff \|T^* v\|_U \ge c \|v\|_V \quad \forall v \in V  \\
-        &\iff \alertGreen{c \|v\|_V \le \sup_{u \in U} \frac{(Tu, v)}{\|u\|_U} \quad \forall v \in V}  \\
-        &\iff 0 < c \le \inf_{v \in V} \sup_{u \in U} \frac{(Tu, v)}{\|u\|_U \|v\|_V}
+        &\iff \alertGreen{c \|v\|_V \le \sup_{u \in U \setminus \{0\}} \frac{(Tu, v)}{\|u\|_U} \quad \forall v \in V}  \\
+        &\iff 0 < c \le \inf_{v \in V \setminus \{0\}} \sup_{u \in U \setminus \{0\}} \frac{(Tu, v)}{\|u\|_U \|v\|_V}
     \end{align*}
 \end{frame}
 
@@ -168,15 +167,15 @@
 
 \begin{frame}{Generalized Lax-Milgram (BNB Theorem)}
     
-    \begin{block}{Ne\v{c}as-Babu\v{s}ka-Brezzi}
+    \begin{block}{Banach--Ne\v{c}as--Babu\v{s}ka}
         Let $U, V$ be Hilbert spaces and $a: U \times V \to \mathbb{R}$ a bounded bilinear form. The variational problem is uniquely solvable for any $f \in V'$ if and only if:
     
         \vspace{0.2cm}
-        1. \textbf{The Inf-Sup Condition: (surjectivity)}
-        $$ \exists \alpha > 0 \text{ such that } \sup_{v \in V \setminus \{0\}} \frac{a(u,v)}{\|v\|_V} \ge \alpha \|u \| \quad \forall u \in U $$
+        1. \textbf{The Inf-Sup Condition (injectivity + closed range):}
+        $$ \exists \alpha > 0 \text{ such that } \sup_{v \in V \setminus \{0\}} \frac{a(u,v)}{\|v\|_V} \ge \alpha \|u\|_U \quad \forall u \in U $$
     
-        2. \textbf{Injectivity:}
-        $$ \forall u \in U \setminus \{0\}, \quad \sup_{v \in V \setminus \{0\}} a(u,v) > 0 $$
+        2. \textbf{Surjectivity onto $V'$:}
+        $$ \forall v \in V \setminus \{0\}, \quad \sup_{u \in U} a(u,v) > 0 $$
     \end{block}
 \end{frame}
 
@@ -191,12 +190,12 @@
     
     Notice $a(u,u) = \int_0^1 u'u + u^2 = \frac{1}{2}u(1)^2 + \|u\|^2_{L^2} \centernot\ge \alpha \|u\|^2_{H^1}$. Coercivity fails!
     
-    \textbf{Applying Inf-Sup:} Let $u \in U$. Choose the specific test function $v = u' + u \in V$.
-    \begin{align*}
-        a(u,v) &= \int_0^1 (u'+u)^2 \, dx = \|u'+u\|_{L^2}^2 \\
-        &\ge \alpha^2 \|u\|_{H^1}^2 \tag{ODE Stability / Poincare-type bound}
-    \end{align*}
-    Thus $\sup_{v} a(u,v)/\|v\|_{L^2} \ge a(u, u'+u)/\alert{\|u'+u\|_{L^2}} \ge \alpha \|u\|_{H^1}$. Well-posed!
+    \textbf{1. Inf-Sup:} Let $u \in U$ and choose $v = u' + u \in V$. Since $u(0) = 0$:
+    $$ a(u,v) = \|u'+u\|_{L^2}^2 = \|u'\|_{L^2}^2 + \|u\|_{L^2}^2 + u(1)^2 = \|u\|_{H^1}^2 + u(1)^2 \ge \|u\|_{H^1}^2. $$
+    Thus $\sup_{v \in V \setminus \{0\}} a(u,v)/\|v\|_{L^2} \ge \|u'+u\|_{L^2} \ge \|u\|_{H^1}$ ($\alpha = 1$).
+
+    \vspace{0.15cm}
+    \textbf{2. Surjectivity:} For any $v \in V \setminus \{0\}$, $u(x) = \int_0^x e^{-(x-s)}v(s)\,ds \in U$ satisfies $u' + u = v$, so $a(u,v) = \|v\|_{L^2}^2 > 0$. Well-posed!
 \end{frame}
 
 \section{Galerkin Analysis}
@@ -210,38 +209,39 @@
                 $$a(u,u) \ge \alpha\|u\|^2 \, \forall u \in U \implies a(u_h, u_h) \ge \alpha\|u_h\|^2 \, \forall u_h \in U_h.$$
     
              \item Inf-Sup Difficulty: The discrete inf-sup condition requires:
-                $$ \inf_{u_h \in U_h} \sup_{v_h \in V_h} \frac{a(u_h, v_h)}{\|u_h\| \|v_h\|} \ge \alpha_h > 0 $$
+                $$ \inf_{u_h \in U_h \setminus \{0\}} \sup_{v_h \in V_h \setminus \{0\}} \frac{a(u_h, v_h)}{\|u_h\|_U \|v_h\|_V} \ge \alpha_h > 0 $$
 
-                One gets that
-                $$ \alpha \| u \|_U \leq \sup_{v \in V} \frac{a(u, v)}{\| v\|} \geq \sup_{v_h \in V_h} \frac{a(u_h, v_h)}{\| v_h\|} $$
+                For $u_h \in U_h$, one only gets
+                $$ \alpha \| u_h \|_U \leq \sup_{v \in V \setminus \{0\}} \frac{a(u_h, v)}{\| v\|_V} \geq \sup_{v_h \in V_h \setminus \{0\}} \frac{a(u_h, v_h)}{\| v_h\|_V} $$
 
-                Thus the discrete inf-sup is \emph{not} inherited from continuous one. 
+                Thus the discrete inf-sup is \emph{not} inherited from the continuous one. 
     
         \end{itemize}
 \end{frame}
 
 \begin{frame}{Céa's Estimate via Discrete Inf-Sup}
     \begin{block}{Theorem}
-        Assuming the discrete inf-sup condition holds with constant $\alpha_h > 0$, the Galerkin error is quasi-optimal: $\|u - u_h\|_U \le \frac{M}{\alpha_h} \inf_{w_h \in U_h} \|u - w_h\|_U$.
+        Assuming $\dim U_h = \dim V_h$ and the discrete inf-sup condition holds with constant $\alpha_h > 0$, the discrete problem is uniquely solvable and
+        $\|u - u_h\|_U \le \left(1 + \frac{M}{\alpha_h}\right) \inf_{w_h \in U_h} \|u - w_h\|_U$.
     \end{block}
     
-    \textbf{Proof:} Let $w_h \in U_h$ be arbitrary.
+    {\small
+    \textbf{Proof:} Let $w_h \in U_h$ be arbitrary. Since $u_h - w_h \in U_h$:
     \begin{align*}
-        \|u - u_h\|_U &\le \frac{1}{\alpha} \sup_{v_h \in V_h} \frac{a(u - u_h, v_h)}{\|v_h\|_V} \tag{Discrete Inf-Sup} \\
-        &= \frac{1}{\alpha} \sup_{v_h \in V_h} \frac{a(u - w_h, v_h)}{\|v_h\|_V} \tag{Galerkin Orthog. $a(u-u_h, v_h)=0$} \\
-        &\le \frac{M}{\alpha} \|u - w_h\|_U \tag{Continuity of $a(\cdot,\cdot)$}
+        \|u_h - w_h\|_U &\le \frac{1}{\alpha_h} \sup_{v_h \in V_h \setminus \{0\}} \frac{a(u_h - w_h, v_h)}{\|v_h\|_V} \tag{Discrete Inf-Sup} \\
+        &= \frac{1}{\alpha_h} \sup_{v_h \in V_h \setminus \{0\}} \frac{a(u - w_h, v_h)}{\|v_h\|_V} \tag{Galerkin Orthog. $a(u-u_h, v_h)=0$} \\
+        &\le \frac{M}{\alpha_h} \|u - w_h\|_U \tag{Continuity of $a(\cdot,\cdot)$}
     \end{align*}
-    \qed
+    By the triangle inequality, $\|u - u_h\|_U \le \|u - w_h\|_U + \|u_h - w_h\|_U \le \left(1 + \frac{M}{\alpha_h}\right)\|u - w_h\|_U$. \qed}
 \end{frame}
 
 \begin{frame}{Wrap-up}
     \begin{itemize}
-        \item Surjectivity characterized as having a bounded by below adjoint, iff the \textbf{inf-sup}.
-                $$ \sup_{v\in V} \frac{a(u,v)}{\|v\|} \geq \alpha \| u \| \quad \forall u \in U .$$
-        \item Injectivity as a weaker sup inequality 
-                $$ \sup_{v\in V\setminus\{0\}}a(u,v) > 0 \quad\forall u \in U. $$
-        \item Discrete inf-sup is \emph{not inherited from continuous one}
-        \item We still recover convergence.
+        \item Surjectivity is characterized by having a bounded-below adjoint, i.e., an \textbf{inf-sup} condition.
+        \item Well-posedness (BNB) combines inf-sup (injectivity + closed range) and surjectivity onto $V'$:
+                $$ \sup_{v\in V\setminus\{0\}} \frac{a(u,v)}{\|v\|_V} \geq \alpha \|u\|_U \;\;\forall u \in U, \qquad \sup_{u\in U} a(u,v) > 0 \;\;\forall v \in V\setminus\{0\}. $$
+        \item Discrete inf-sup is \emph{not inherited from the continuous one}.
+        \item When it holds, we still recover quasi-optimal convergence.
     \end{itemize}
 \end{frame}
 

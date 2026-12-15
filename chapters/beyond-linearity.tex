@@ -72,7 +72,10 @@ Recall the definition of contractive mappings (Definition~\ref{def:nonexpanding-
     \end{equation*} 
     and testing with $T(w_1) - T(w_2)$ together with the Poincaré inequality $\|v\|_{0,\Omega} \leq C_P \|\grad v\|_{0,\Omega}$ gives
     \begin{equation*}
-        \|T(w_1)-T(w_2)\|_{0,\Omega} \leq C_P \|\grad(T(w_1)-T(w_2))\|_{0,\Omega} \leq C_P^2 \|\sin(w_1)-\sin(w_2)\|_{0,\Omega} \leq C_P^2 \|w_1-w_2\|_{0,\Omega}.
+        \begin{aligned}
+            \|T(w_1)-T(w_2)\|_{0,\Omega} &\leq C_P \|\grad(T(w_1)-T(w_2))\|_{0,\Omega} \\
+            &\leq C_P^2 \|\sin(w_1)-\sin(w_2)\|_{0,\Omega} \leq C_P^2 \|w_1-w_2\|_{0,\Omega}.
+        \end{aligned}
     \end{equation*}
     Thus, if $C_P^2 < 1$ (e.g. when $\Omega$ is sufficiently small), $T:L^2(\Omega)\to L^2(\Omega)$ is a contraction, and Theorem~\ref{thm:banach-fixed-point} guarantees a unique solution $\bar u = T(\bar u) \in H_0^1(\Omega)$. 
 }

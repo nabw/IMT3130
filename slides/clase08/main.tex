@@ -30,7 +30,7 @@
 
     \vspace{0.2cm}
     \textbf{The Challenge:}
-    $|\partial\Omega|=0$ and in Sobolev spaces are defined \textit{almost everywhere}. 
+    $|\partial\Omega|=0$ and functions in Sobolev spaces are defined \textit{almost everywhere}. 
     Pointwise evaluation on a set of measure zero is meaningless.
 
     \vspace{0.2cm}
@@ -43,13 +43,13 @@
 
     We start by defining the \textbf{trace operator} $\gamma_0$ for smooth functions:
     \[
-        \gamma_0 : \mathcal{D}(\bar{\Omega}) \to C^\infty(\partial\Omega), \quad \gamma_0 u := u|_{\partial\Omega} \text{}
+        \gamma_0 : \mathcal{D}(\bar{\Omega}) \to C(\partial\Omega), \quad \gamma_0 u := u|_{\partial\Omega}
     \]
 
     \begin{block}{}
         \textbf{Trace Inequality:} There exists $C > 0$ such that:
         \[
-            \|\gamma_0 f\|_{0,\partial\Omega} \le C\|f\|_{1,\Omega} \quad \forall f \in \mathcal{D}(\bar{\Omega}) \text{}
+            \|\gamma_0 f\|_{0,\partial\Omega} \le C\|f\|_{1,\Omega} \quad \forall f \in \mathcal{D}(\bar{\Omega})
         \]
     \end{block}
 
@@ -66,7 +66,7 @@
     \vspace{0.2cm}
     \textbf{Proof Steps:}
     \begin{enumerate}
-        \item<1-> \textbf{Density:} Let $v \in H^1(\Omega)$. Since $\mathcal D(\bar{\Omega})$ is dense in $H^1(\Omega)$ (Meyers-Serrin Thm), there exists a Cauchy sequence $\{\phi_i\}_{i} \in \mathcal D(\bar{\Omega})$ such that $\phi_i \to v$ in $H^1(\Omega)$.
+        \item<1-> \textbf{Density:} Let $v \in H^1(\Omega)$. Since $\mathcal D(\bar{\Omega})$ is dense in $H^1(\Omega)$ (Meyers-Serrin Thm), there exists a Cauchy sequence $\{\phi_i\}_{i} \subset \mathcal D(\bar{\Omega})$ such that $\phi_i \to v$ in $H^1(\Omega)$.
         \item<2-> \textbf{Trace Inequality:} For any $i, j$, the trace inequality $\|\gamma_0 f\|_{0,\partial\Omega} \le C\|f\|_{1,\Omega}$  implies:
         \[ \|\gamma_0\phi_i - \gamma_0\phi_j\|_{0,\partial\Omega} = \|\gamma_0(\phi_i - \phi_j)\|_{0,\partial\Omega} \le C\|\phi_i - \phi_j\|_{1,\Omega} \]
         \item<3-> \textbf{Convergence:} Thus, $\{\gamma_0\phi_i\}_{i}$ is a Cauchy sequence in $L^2(\partial\Omega)$, which converges to some limit $\xi \in L^2(\partial\Omega)$.
@@ -79,7 +79,7 @@
 \begin{frame}{Spaces with Boundary Conditions}
     We can now formally define Sobolev spaces with zero boundary conditions via the kernel of the trace operator:
     \[
-        H^1_0(\Omega) := \ker \gamma_0 = \{ u \in H^1(\Omega) : \gamma_0 u = 0 \} \text{}
+        H^1_0(\Omega) := \ker \gamma_0 = \{ u \in H^1(\Omega) : \gamma_0 u = 0 \}
     \]
     \begin{itemize}
         \item The dual space of $H^1_0(\Omega)$ is denoted $H^{-1}(\Omega)$.
@@ -98,7 +98,7 @@
         Note that this induces an inner-product, thus $H^{1/2}(\partial\Omega)$ is Hilbert.
 
         \begin{flushright}
-            \idea{Note: Infimum is attained at $-\Delta U = 0$ with $U=u$ on $\partial\Omega$}
+            \idea{Note: Infimum is attained at $-\Delta U + U = 0$ with $U=u$ on $\partial\Omega$}
         \end{flushright}
 \end{frame}
 
@@ -110,23 +110,23 @@
     \textbf{Normal Trace Theorem ($H(\text{div})$)}:
     The mapping $\gamma_N v = v|_{\partial\Omega} \cdot n$ extends to a continuous linear map $\gamma_N : H(\text{div}; \Omega) \to H^{-1/2}(\partial\Omega)$.
     \[
-        \langle \gamma_N v, \phi \rangle_{-1/2, 1/2} = (v, \nabla \phi) + (\text{div } v, \phi) \quad \forall v \in H(\text{div}; \Omega), \phi \in H^1(\Omega) \text{}
+        \langle \gamma_N v, \gamma_0 \phi \rangle_{-1/2, 1/2} = (v, \nabla \phi) + (\text{div } v, \phi) \quad \forall v \in H(\text{div}; \Omega), \phi \in H^1(\Omega)
     \]
 
     \vspace{0.2cm}
     \textbf{Tangential Trace Theorem ($H(\text{curl})$)}:
-    The extension $\gamma_t v = n \times v$ maps continuously: $\gamma_t : H(\text{curl}; \Omega) \to H^{-1/2}(\partial\Omega)$.
+    The extension $\gamma_t v = n \times v$ maps continuously: $\gamma_t : H(\text{curl}; \Omega) \to [H^{-1/2}(\partial\Omega)]^3$.
     \[
-        (\text{curl } v, \phi) - (v, \text{curl } \phi) = \langle \gamma_t v, \phi \rangle \quad \forall v \in H(\text{curl}; \Omega), \phi \in H^1(\Omega) \text{}
+        (\text{curl } v, \bm{\phi}) - (v, \text{curl } \bm{\phi}) = \langle \gamma_t v, \gamma_0 \bm{\phi} \rangle \quad \forall v \in H(\text{curl}; \Omega), \bm{\phi} \in [H^1(\Omega)]^3
     \]
 \end{frame}
 
 \section{Poincar\'e Inequalities}
 
 \begin{frame}{The Poincar\'e Inequality}
-    \textbf{Lemma (Poincar\'e inequality):} Let $\Omega \subset \mathbb{R}^n$ be a bounded Lipschitz domain. There exists $C > 0$ such that:
+    \textbf{Lemma (Poincar\'e inequality):} Let $\Omega \subset \mathbb{R}^n$ be a bounded, connected Lipschitz domain. There exists $C > 0$ such that:
     \[
-        \|u\|_{0,\Omega} \le C\|\nabla u\|_{0,\Omega} \quad \forall u \in H^1_0(\Omega) \text{}
+        \|u\|_{0,\Omega} \le C\|\nabla u\|_{0,\Omega} \quad \forall u \in H^1_0(\Omega)
     \]
 
 
@@ -137,12 +137,12 @@
 \begin{frame}{Step 1: Setup Contradiction}
     Assume the inequality is false.
     \[
-        \|u\|_{0,\Omega} \le C\|\nabla u\|_{0,\Omega} \quad \forall u \in H^1_0(\Omega) \text{}
+        \|u\|_{0,\Omega} \le C\|\nabla u\|_{0,\Omega} \quad \forall u \in H^1_0(\Omega)
     \]
 
     There exists a sequence $(v_n)_n \subset C^\infty_0(\Omega) \subset H^1_0(\Omega)$ such that:
     \[
-        \|v_n\|_{0,\Omega} = 1 \quad \text{and} \quad \|\nabla v_n\|_{0,\Omega} < \frac{1}{n} \quad \forall n \in \mathbb{N} \text{}
+        \|v_n\|_{0,\Omega} = 1 \quad \text{and} \quad \|\nabla v_n\|_{0,\Omega} < \frac{1}{n} \quad \forall n \in \mathbb{N}
     \]
 
     \textbf{Analysis of the sequence:}
@@ -158,7 +158,7 @@
     \vspace{0.3cm}
     By the \textit{Rellich-Kondrachov Theorem}, the embedding $i:H^1(\Omega) \to L^2(\Omega)$ is compact.
     \begin{itemize}
-        \item Weak convergence in $H^1$ implies \textbf{strong convergence} in $i(H^1(\Omega) = L^2(\Omega)$.
+        \item Weak convergence in $H^1$ implies \textbf{strong convergence} in $i(H^1(\Omega)) \subset L^2(\Omega)$.
         \item Therefore, $v_{n_k} \to v$ strongly in $L^2(\Omega)$.
         \item This preserves the norm exactly: $\|v\|_{0,\Omega} = \lim_{k\to\infty} \|v_{n_k}\|_{0,\Omega} = 1$.
     \end{itemize}
@@ -167,14 +167,14 @@
 \begin{frame}{Step 3: The Contradiction}
     For any test vector field $\phi \in [C^\infty_0(\Omega)]^d$, weak convergence in $H^1$ gives:
     \[
-        (\nabla v, \phi) = -(v, \nabla \cdot \phi) = -\lim_{k\to\infty} (v_{n_k}, \nabla \cdot \phi) = \lim_{k\to\infty} (\nabla v_{n_k}, \phi) \text{}
+        (\nabla v, \phi) = -(v, \nabla \cdot \phi) = -\lim_{k\to\infty} (v_{n_k}, \nabla \cdot \phi) = \lim_{k\to\infty} (\nabla v_{n_k}, \phi)
     \]
     But we assumed $\|\nabla v_{n_k}\|_0 < \frac{1}{n_k} \to 0$. Therefore, $(\nabla v, \phi) = 0$, meaning $\nabla v = 0$.
 
     \vspace{0.3cm}
     \begin{itemize}
-        \item Since $\Omega$ is connected, $\nabla v = 0 \implies v = c$ (a constant) almost everywhere.
-        \item Since $v_{n_k} \in H^1_0(\Omega)$, the trace evaluates to 0. Thus, $v|_{\partial\Omega} = c = 0$.
+        \item Since $\Omega$ is connected, $\nabla v = 0 \implies v = c$ (a constant) almost everywhere (if disconnected, $v$ is constant on each connected component).
+        \item Since $v_{n_k} \in H^1_0(\Omega)$ and $\gamma_0$ is weakly continuous, $v_{n_k} \rightharpoonup v$ implies $\gamma_0 v = 0$. Thus, $v|_{\partial\Omega} = c = 0$.
         \item This implies $v \equiv 0$, which contradicts our earlier finding that $\|v\|_{0,\Omega} = 1$.
     \end{itemize}
     \qed

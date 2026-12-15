@@ -47,7 +47,29 @@ It is clearly linear and continuous (point evaluation is continuous in the topol
 \subsubsection{\texorpdfstring{Topology of $\mathcal D'$}{Topology of D'}}
 Defining the topology of the space of distributions is not a trivial affair. In fact, one could be tempted to use the topology induced by the dual norm 
 $$ \| T \|_{\mathcal D'} = \sup_{x \in \mathcal D} \frac{|\langle T, x\rangle |}{\|x\|_{\mathcal{D}}} , $$
-but the issue is that the space $\mathcal D$ is \emph{not metrizable} and thus the term $\|x\|_{\mathcal D}$ is not well-defined. You may find a proof of this in \cite{MR1157815}. For this reason, the correct topology is simply the weak$^*$ topology, meaning that a sequence $(T_n)_n$ in $\mathcal D'$ converges to $T$ in $\mathcal D'$ if $\langle T_n, \varphi\rangle \to \langle T, \varphi\rangle$ for all $\varphi$ in $\mathcal D$. 
+but the issue is that the space $\mathcal D$ is \emph{not metrizable} and thus the term $\|x\|_{\mathcal D}$ is not well-defined. You may find a proof of this in \cite{MR1157815}. For this reason, the correct topology is simply the weak$^*$ topology, meaning that a sequence $(T_n)_n$ in $\mathcal D'$ converges to $T$ in $\mathcal D'$ if $\langle T_n, \varphi\rangle \to \langle T, \varphi\rangle$ for all $\varphi$ in $\mathcal D$.
+
+\example{
+    Consider the sequence of box functions on $\R$ defined by
+    \[
+        R_n(x) \coloneqq \frac{n}{2}\,\mathbf{1}_{[-1/n, 1/n]}(x) =
+        \begin{cases}
+            n/2 & \text{if } |x| \le 1/n, \\
+            0 & \text{otherwise},
+        \end{cases}
+    \]
+    illustrated in Figure~\ref{fig:dirac-delta-approx}. Each $R_n \in L^1_{\text{loc}}(\R)$ has unit integral $\int_\R R_n(x)\,dx = 1$, and for every test function $\phi \in \mathcal D(\R)$, the mean value theorem for integrals yields a point $\xi_n \in [-1/n, 1/n]$ such that
+    \[
+        \langle T_{R_n}, \phi \rangle = \frac{n}{2}\int_{-1/n}^{1/n} \phi(x)\,dx = \phi(\xi_n) \xrightarrow{n\to\infty} \phi(0) = \langle \delta_0, \phi \rangle.
+    \]
+    Hence $T_{R_n} \to \delta_0$ in $\mathcal D'(\R)$, showing that the singular Dirac delta distribution is a distributional limit of regular distributions.
+}
+\begin{figure}[ht!]
+    \centering
+    \input{figures/dirac-delta-approx.tex}
+    \caption{Approximation of the Dirac delta distribution $\delta_0$ by unit-area box functions $R_n(x) = \frac{n}{2}\mathbf{1}_{[-1/n,1/n]}(x)$ as $n \to \infty$.}
+    \label{fig:dirac-delta-approx}
+\end{figure}
 
 
 \subsubsection{Distributional derivatives}
@@ -139,6 +161,15 @@ and (for $d=3$)
     H(\curl; \Omega) = \left\{\vec f\in [L^2(\Omega)]^3: \curl \vec f \in [L^2(\Omega)]^3\right\}.
 \end{equation}
 Their application depends on the context, so we only keep here their definition. They are also Hilbert spaces, with the inner product defined as in $H^1$ using the corresponding differential operators (inducing the norms $\|\vec v\|_{\dive} \coloneqq (\|\vec v\|_{0,\Omega}^2 + \|\dive\vec v\|_{0,\Omega}^2)^{1/2}$ and $\|\vec v\|_{H(\curl)} \coloneqq (\|\vec v\|_{0,\Omega}^2 + \|\curl\vec v\|_{0,\Omega}^2)^{1/2}$). Note that $\vec H^1(\Omega)$ functions belong to both $H(\dive;\Omega)$ and $H(\curl;\Omega)$, whereas neither $H(\dive;\Omega)$ nor $H(\curl;\Omega)$ is contained in the other. Further, vector-valued Sobolev spaces are constructed component-wise, and we will often encounter special cases of $[W^{m,p}(\Omega)]^d$, such as $[H^m(\Omega)]^d$, which appear when studying the regularity needed in elasticity and fluid equations. We will often use bold notation for the vector-valued space, i.e. $\vec H^m(\Omega) \coloneqq [H^m(\Omega)]^d$.
+
+A foundational density property of Sobolev spaces is that smooth functions are dense in $W^{m,p}(\Omega)$ for all finite $p$, which allows many identities and inequalities to be proved first on smooth functions and then extended by continuity.
+\begin{theorem}[Meyers--Serrin]\label{thm:meyers-serrin}
+    Let $\Omega \subset \R^d$ be an open set, $m \in \N$, and $1 \le p < \infty$. Then $C^\infty(\Omega) \cap W^{m,p}(\Omega)$ is dense in $W^{m,p}(\Omega)$, i.e.,
+    \[
+        \overline{C^\infty(\Omega) \cap W^{m,p}(\Omega)}^{\|\cdot\|_{W^{m,p}(\Omega)}} = W^{m,p}(\Omega).
+    \]
+\end{theorem}
+Notice that the theorem fails for $p = \infty$ and does not guarantee smoothness up to $\partial\Omega$; density of $C^\infty(\bar\Omega)$ additionally requires boundary regularity (such as a Lipschitz boundary).
 
 We conclude this section with the celebrated Sobolev embedding results, which allow us to obtain certain inclusions (embeddings) between Sobolev spaces, and the compactness of those embeddings: 
 \begin{theorem}[Sobolev embeddings (continuous)]

@@ -1,0 +1,9 @@
+\begin{tikzpicture}[node distance=2.5cm, auto, thick]
+    \node[draw, rectangle, fill=blue!10, rounded corners, minimum height=1cm] (control) {Control $z$};
+    \node[draw, rectangle, fill=red!10, rounded corners, right of=control, node distance=3.8cm, minimum height=1cm] (state) {State $v(z)$ (PDE)};
+    \node[draw, rectangle, fill=green!10, rounded corners, right of=state, node distance=4.2cm, minimum height=1cm] (cost) {Cost $\tilde J(v,z)=J(v(z))+\alpha\|z\|^2$};
+
+    \draw[->] (control) -- node[above] {PDE} (state);
+    \draw[->] (state) -- (cost);
+    \draw[->] (control) to[bend right=25] node[below] {Regularization} (cost);
+\end{tikzpicture}

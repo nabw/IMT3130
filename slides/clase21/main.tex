@@ -17,7 +17,7 @@
 \newcommand{\ten}{\tensorsym}
 \renewcommand{\vec}{\vectorsym}
 
-\title{Guided Exercise: \\ Thermomechanical Modeling of Rubber}
+\title[Thermomechanical Rubber]{Guided Exercise: \\ Thermomechanical Modeling of Rubber}
 \author{Nicol\'as A. Barnafi}
 \date{}
 
@@ -33,15 +33,15 @@
     We aim to model a rubber band being rapidly stretched. The process is non-isothermal due to the \textbf{Gough-Joule effect} (rubber heats up when stretched). 
     
     \begin{align*}
-        \rho_0 \ddot{\bm{u}} - \text{Div}_{\bm{X}} P &= \rho_0 \bm{b}_0 \tag{Linear Momentum} \\
-        \rho_0 \theta \dot{\eta}_m + \text{Div}_{\bm{X}} \bm{q}_0 &= \rho_0 r_0 \tag{Entropy Balance}
+        \rho_0 \ddot{\bm{u}} - \text{Div}_{\bm{X}} \ten P &= \rho_0 \bm{b}_0 \tag{Linear Momentum} \\
+        \rho_0 \theta \dot{\eta}_m + \text{Div}_{\bm{X}} \bm{q}_0 &= r_0 \tag{Entropy Balance}
     \end{align*}
     
     \textbf{Expanding the Entropy Rate:}
-    Recall $\eta_m = - \frac{\partial \Psi}{\partial \theta}$. By the chain rule, $\dot{\eta}_m = - \frac{\partial^2 \Psi}{\partial \theta^2} \dot{\theta} - \frac{\partial^2 \Psi}{\partial \theta \partial F} : \dot{F}$. 
-    Defining the specific heat capacity $c_v = - \theta \frac{\partial^2 \Psi}{\partial \theta^2}$ and substituting Fourier's law ($\bm{q}_0 = -\bm{\kappa} \nabla_{\bm{X}} \theta$), the energy equation becomes:
+    Recall $\rho_0 \eta_m = - \frac{\partial \Psi}{\partial \theta}$. By the chain rule, $\rho_0 \dot{\eta}_m = - \frac{\partial^2 \Psi}{\partial \theta^2} \dot{\theta} - \frac{\partial^2 \Psi}{\partial \theta \partial \ten F} : \dot{\ten F}$. 
+    Defining the specific heat capacity via $\rho_0 c_v = - \theta \frac{\partial^2 \Psi}{\partial \theta^2}$ and substituting Fourier's law ($\bm{q}_0 = -\bm{\kappa} \nabla_{\bm{X}} \theta$), the energy equation becomes:
     
-    $$ \rho_0 c_v \dot{\theta} \underbrace{- \theta \frac{\partial P}{\partial \theta} : \dot{F}}_{\text{Structural Heating}} - \text{Div}_{\bm{X}} (\bm{\kappa} \nabla_{\bm{X}} \theta) = \rho_0 r_0 $$
+    $$ \rho_0 c_v \dot{\theta} \underbrace{- \theta \frac{\partial \ten P}{\partial \theta} : \dot{\ten F}}_{+ \mathcal{H}_{\mathrm{mech}} \text{ (Structural Heating)}} - \text{Div}_{\bm{X}} (\bm{\kappa} \nabla_{\bm{X}} \theta) = r_0 $$
 \end{frame}
 
 \section{Constitutive Model}
@@ -55,7 +55,7 @@
     \textbf{Derived Quantities:}
     \begin{align*}
         P(F, \theta) &= \frac{\partial \Psi}{\partial F} = \mu F + (\lambda \ln J - \mu - 3\alpha K (\theta - \theta_0)) F^{-T} \tag{First Piola Stress} \\
-        \mathcal{H}_{mech} &= - \theta \frac{\partial P}{\partial \theta} : \dot{F} = \theta (3\alpha K) F^{-T} : \dot{F} = 3\alpha K \theta \text{tr}(\dot{F} F^{-1}) \tag{Coupling Term}
+        \mathcal{H}_{\mathrm{mech}} &= - \theta \frac{\partial \ten P}{\partial \theta} : \dot{\ten F} = \theta (3\alpha K) \ten F^{-\top} : \dot{\ten F} = 3\alpha K \theta \text{tr}(\dot{\ten F} \ten F^{-1}) \tag{Coupling Term}
     \end{align*}
 \end{frame}
 
@@ -82,22 +82,18 @@
 \section{Time Discretization}
 
 \begin{frame}{Step 4: Time Discretization (Backward Euler)}
-    Let $t^n = n \Delta t$. We approx. time with implicit Backward Euler scheme to obtain unconditional stability for this stiff, coupled non-linear system.
-    
-    Given states at $t^n$, find the unknowns $(\bm{\varphi}^{n+1}, \theta^{n+1})$ at $t^{n+1}$.
-    
-    \vspace{0.2cm}
+    \small
+    Let $t^n = n \Delta t$. We approximate time with implicit Backward Euler for unconditional stability of this stiff, coupled nonlinear system. Given states at $t^n$, find $(\bm{u}^{n+1}, \theta^{n+1})$ at $t^{n+1}$, where $\bm{\varphi}^{n+1} = \bm{X} + \bm{u}^{n+1}$ and $\ten F^{n+1} = \ten I + \nabla_{\bm{X}} \bm{u}^{n+1}$.
+
     \textbf{Kinematic Updates:}
+    $$ \bm{V}^{n+1} \approx \frac{\bm{u}^{n+1} - \bm{u}^n}{\Delta t}, \qquad \bm{A}^{n+1} \approx \frac{\bm{V}^{n+1} - \bm{V}^n}{\Delta t} = \frac{\bm{u}^{n+1} - 2\bm{u}^n + \bm{u}^{n-1}}{\Delta t^2} $$
+
+    \textbf{Semi-Discrete Strong Form (at $t^{n+1}$, with $\dot{\ten F}^{n+1} \approx \frac{\ten F^{n+1} - \ten F^n}{\Delta t}$):}
     \begin{align*}
-        \bm{V}^{n+1} &\approx \frac{\bm{\varphi}^{n+1} - \bm{\varphi}^n}{\Delta t} \\
-        \bm{A}^{n+1} &\approx \frac{\bm{V}^{n+1} - \bm{V}^n}{\Delta t} = \frac{\bm{\varphi}^{n+1} - 2\bm{\varphi}^n + \bm{\varphi}^{n-1}}{\Delta t^2}
+        \rho_0 \left( \frac{\bm{u}^{n+1} - 2\bm{u}^n + \bm{u}^{n-1}}{\Delta t^2} \right) - \text{Div}_{\bm{X}} \ten P(\ten F^{n+1}, \theta^{n+1}) &= \rho_0 \bm{b}_0^{n+1} \\
+        \rho_0 c_v \left( \frac{\theta^{n+1} - \theta^n}{\Delta t} \right) - \text{Div}_{\bm{X}} (\bm{\kappa} \nabla_{\bm{X}} \theta^{n+1}) + \mathcal{H}_{\mathrm{mech}}^{n+1} &= r_0^{n+1}
     \end{align*}
-    
-    \textbf{Semi-Discrete Strong Form (evaluated at $t^{n+1}$):}
-    \begin{align*}
-        \rho_0 \left( \frac{\bm{u}^{n+1} - 2\bm{u}^n + \bm{u}^{n-1}}{\Delta t^2} \right) - \text{Div}_{\bm{X}} P(\ten F^{n+1}, \theta^{n+1}) &= \rho_0 \bm{b}_0^{n+1} \\
-        \rho_0 c_v \left( \frac{\theta^{n+1} - \theta^n}{\Delta t} \right) - \text{Div}_{\bm{X}} (\bm{\kappa} \nabla_{\bm{X}} \theta^{n+1}) - \mathcal{H}_{mech}(\ten F^{n+1}, \theta^{n+1}) &= \rho_0 r_0^{n+1}
-    \end{align*}
+    where $\mathcal{H}_{\mathrm{mech}}^{n+1} = 3\alpha K \theta^{n+1} \text{tr}\!\left(\frac{\ten F^{n+1} - \ten F^n}{\Delta t} (\ten F^{n+1})^{-1}\right)$.
 \end{frame}
 
 \section{Weak Formulation}
@@ -108,12 +104,12 @@
     Integrate against test functions $\bm{w} \in \bm{W}$ and $q \in Q$:
     
     \vspace{0.2cm}
-    \textbf{Find $\bm{u}^{n+1} \in [H^1(\Omega_0)]^d$ (with $\bm{\varphi}^{n+1}|_{\Gamma_D} = \bm{g}$) and $\theta^{n+1} \in Q$ such that:}
+    \textbf{Find $\bm{u}^{n+1} \in [H^1(\Omega_0)]^d$ (with $\bm{\varphi}^{n+1}|_{\Gamma_D} = (\bm{X} + \bm{u}^{n+1})|_{\Gamma_D} = \bm{g}^{n+1}$) and $\theta^{n+1} \in Q$ such that:}
     
     \begin{footnotesize}
     \begin{align*}
-        \int_{\Omega_0} \rho_0 \frac{\bm{u}^{n+1} - 2\bm{u}^n + \bm{u}^{n-1}}{\Delta t^2} \cdot \bm{w} \, dV + \int_{\Omega_0} P(\ten F^{n+1}, \theta^{n+1}) : \nabla_{\bm{X}} \bm{w} \, dV &= \int_{\Omega_0} \rho_0 \bm{b}_0^{n+1} \cdot \bm{w} \, dV \\
-        \int_{\Omega_0} \rho_0 c_v \frac{\theta^{n+1} - \theta^n}{\Delta t} q \, dV + \int_{\Omega_0} \bm{\kappa} \nabla_{\bm{X}} \theta^{n+1} \cdot \nabla_{\bm{X}} q \, dV - \int_{\Omega_0} \mathcal H(\ten F^{n+1}, \theta^{n+1}) q\,dV &= \int_{\Omega_0} \rho_0 r_0^{n+1} q \, dV
+        \int_{\Omega_0} \rho_0 \frac{\bm{u}^{n+1} - 2\bm{u}^n + \bm{u}^{n-1}}{\Delta t^2} \cdot \bm{w} \, dV + \int_{\Omega_0} \ten P(\ten F^{n+1}, \theta^{n+1}) : \nabla_{\bm{X}} \bm{w} \, dV &= \int_{\Omega_0} \rho_0 \bm{b}_0^{n+1} \cdot \bm{w} \, dV \\
+        \int_{\Omega_0} \rho_0 c_v \frac{\theta^{n+1} - \theta^n}{\Delta t} q \, dV + \int_{\Omega_0} \bm{\kappa} \nabla_{\bm{X}} \theta^{n+1} \cdot \nabla_{\bm{X}} q \, dV + \int_{\Omega_0} \mathcal{H}_{\mathrm{mech}}^{n+1} q\,dV &= \int_{\Omega_0} r_0^{n+1} q \, dV
     \end{align*}
     \end{footnotesize}
 \end{frame}
@@ -130,13 +126,9 @@
     
     \vspace{0.2cm}
     \textbf{Solution Strategy:}
-    Solve coupled nonlinear algebraic system $\bm{R}(\bm{U}_h^{n+1}, \vec \theta_h^{n+1}) = \bm{0}$ with \textbf{Newton-Raphson method}, requiring the exact derivation of the Jacobian (tangent matrix) $\bm{J} = \frac{\partial \bm{R}}{\partial \bm{X}}$: Solve
-    $$ \bm{J}(\vec X^k) \delta \vec X^{k+1} = - \vec R(\vec X^k), $$
-    and update $\vec X^{k+1} = \vec X^k + \delta \vec X^{k+1}. $
-\end{frame}
-
-\begin{frame}
-    \titlepage
+    Let $\mathsf{Y} = (\bm{U}_h^{n+1}, \vec{\theta}_h^{n+1})$ denote the discrete unknown vector. Solve the coupled nonlinear algebraic system $\bm{R}(\mathsf{Y}) = \bm{0}$ with the \textbf{Newton-Raphson method}, requiring the exact derivation of the Jacobian (tangent matrix) $\mathsf{J} = \frac{\partial \bm{R}}{\partial \mathsf{Y}}$: solve
+    $$ \mathsf{J}(\mathsf{Y}^k) \, \delta \mathsf{Y}^{k+1} = - \bm{R}(\mathsf{Y}^k), $$
+    and update $\mathsf{Y}^{k+1} = \mathsf{Y}^k + \delta \mathsf{Y}^{k+1}$.
 \end{frame}
 
 \end{document}

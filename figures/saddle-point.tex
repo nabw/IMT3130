@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=0.8]
+    \begin{axis}[
+        hide axis, colormap/viridis,
+        view={45}{35}, width=6cm, height=6cm
+    ]
+        \addplot3[surf, domain=-2:2, y domain=-2:2, opacity=0.8] {x^2 - y^2};
+        \fill[red] (axis cs:0,0,0) circle (3pt);
+    \end{axis}
+\end{tikzpicture}

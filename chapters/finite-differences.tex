@@ -335,7 +335,7 @@ Let us analyze both methods for solving this problem.
         \vec u_h^{k+1} &= \vec{u}^k_h + \vec{\delta u}_h^{k+1}.
     \end{tightalign*}
 \end{enumerate}
-Both fixed point and Newton-Raphson methods are commonly used strategies, and in general there is no universally better choice. We study these nonlinear methods more thoroughly in Chapter~\ref{chapter:nonlinear}.
+Both fixed point and Newton-Raphson methods are commonly used strategies, and in general there is no universally better choice: Newton-Raphson exhibits local quadratic convergence when the initial guess is sufficiently close to the solution, whereas fixed-point (Picard) iterations are simpler to assemble and often have a wider basin of attraction. We also note a practical distinction between \emph{discretize-then-linearize} (as done above, where we first discretize the nonlinear PDE and then compute the discrete Jacobian) and \emph{linearize-then-discretize} (where one linearizes the continuous PDE via Fr\'echet/G\^ateaux derivatives and then discretizes the resulting linear PDE); for standard finite difference and Galerkin discretizations of smooth nonlinearities, both approaches typically coincide. We study these nonlinear methods more thoroughly in Chapter~\ref{chapter:nonlinear}.
 
 \section{Finite differences in 2D and 3D}\label{sec:fd-high-dimensions}
 In this section we hint on how to address numerically higher dimensional problems, and also how to include time. The stability of such schemes will be studied further ahead with the von Neumann stability analysis. In typical 1D examples, one has a domain $(a,b)$ and an associated grid given by some points $\{x_i\}_i^N$ such that each index $i$ corresponds to an order of the domain, and thus naturally a finite difference operator is going to involve something like $i$ and its neighbors. This scenario would be different if, for example, one had a random ordering of the grid points such as
@@ -352,7 +352,14 @@ Let us now consider the 2D case. Consider $\Omega = (a_x, b_x) \times (a_y, b_y)
 \begin{equation}
     \vec X_{ij} \coloneqq (x_i, y_j) \qquad \forall i,j \in \{0,\hdots, N_x-1\}\times \{0,\hdots, N_y-1\},
 \end{equation}
-and analogously we can define a (matrix) grid function associated to some continuous function $f:\Omega\to \R$ as 
+as illustrated in Figure~\ref{fig:fd-2d-stencil}.
+\begin{figure}[ht!]
+    \centering
+    \input{figures/fd-2d-stencil.tex}
+    \caption{A 2D Cartesian collocation grid with nodes $\vec X_{ij} = (x_i, y_j)$ and the centered 5-point finite difference stencil around $\vec X_{ij}$.}
+    \label{fig:fd-2d-stencil}
+\end{figure}
+Analogously, we can define a (matrix) grid function associated to some continuous function $f:\Omega\to \R$ as 
 \begin{equation*}
     \vec f^{ij} \coloneqq f(\vec X_{ij}) = f(x_i, y_j) \in \R^{N_x}\times \R^{N_y}
 \end{equation*}
@@ -434,7 +441,25 @@ which is a matrix equation since $u(\vec X)$ is a 2D grid array. Using the index
         \end{bmatrix}. \\
     \end{aligned}
 \end{equation*}
-Note that the meaning of $\otimes$ in this context is different from the tensor product defined in~\eqref{eq:tensor-product-definition}. This operation is needed to correctly define the operator matrix, as shown by the following lemma. 
+Note that the meaning of $\otimes$ in this context is different from the tensor product defined in~\eqref{eq:tensor-product-definition}.
+\example{
+    Let $\mat I_2 \in \R^{2\times 2}$ be the identity matrix and $\mat B = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$. Then
+    \begin{equation*}
+        \mat I_2 \otimes \mat B =
+        \begin{bmatrix}
+            1\cdot\mat B & 0\cdot\mat B \\
+            0\cdot\mat B & 1\cdot\mat B
+        \end{bmatrix}
+        =
+        \begin{bmatrix}
+            1 & 2 & 0 & 0 \\
+            3 & 4 & 0 & 0 \\
+            0 & 0 & 1 & 2 \\
+            0 & 0 & 3 & 4
+        \end{bmatrix}.
+    \end{equation*}
+}
+This operation is needed to correctly define the operator matrix, as shown by the following lemma. 
 \begin{lemma}
     Let $\mat A\in \R^{m\times n}$, $\mat B\in \R^{p\times q}$ and $\mat X\in \R^{q\times n}$. Denote the column-stacked vectorization of a matrix $\mat X$ as $\vec X^I \in \R^{qn}$, $\vec A_r \in \R^{1\times n}$ the $r$-th row of $\mat A$, and $\vec X_c\in \R^q$ the $c$-th column of $\mat X$. Then, 
     \begin{equation*}
@@ -477,7 +502,27 @@ Now, we take the 1D vector form of the discrete Poisson equation and invoke the 
     &= (\mat A_h u(\vec X) \mat I)^I + (\mat I u(\vec X)\mat A_h^\top)^I\\
     &= (\mat I\otimes \mat A_h)\vec u^I + (\mat A_h \otimes \mat I)\vec u^I,
 \end{tightalign*}
-where we noted $(\mat A_h^\top)^\top = \mat A_h$ in the second term (and $\mat A_h$ is symmetric). Thus, our 2D discrete Laplacian matrix is $\mat D^2_h = \mat A_h\otimes \mat I + \mat I\otimes \mat A_h$, and the discrete Poisson equation reduces to the sparse linear system $\mat D^2_h \vec u^I = \vec f^I$. We can use the same methods as before to prove the stability of the scheme.  
+where we noted $(\mat A_h^\top)^\top = \mat A_h$ in the second term (and $\mat A_h$ is symmetric). Thus, our 2D discrete Laplacian matrix is $\mat D^2_h = \mat A_h\otimes \mat I + \mat I\otimes \mat A_h$, and the discrete Poisson equation reduces to the sparse linear system $\mat D^2_h \vec u^I = \vec f^I$. We can use the same methods as before to prove the stability of the scheme.
+
+\paragraph{Extension to 3D}
+The same tensor-product construction extends naturally to a 3D box domain $\Omega = (a_x, b_x)\times(a_y, b_y)\times(a_z, b_z)$ discretized with nodes $\vec X_{ijk} = (x_i, y_j, z_k)$ for $i\in\{0,\dots,N_x-1\}$, $j\in\{0,\dots,N_y-1\}$, and $k\in\{0,\dots,N_z-1\}$. The 3D index map flattening the grid into a 1D vector is
+\begin{equation*}
+    I(i,j,k) = i + j N_x + k N_x N_y.
+\end{equation*}
+For a uniform grid with spacing $h_x = h_y = h_z = h$, the centered second-order discretization of $-\Delta u = -(u_{xx} + u_{yy} + u_{zz})$ at an interior node $\vec X_{ijk}$ yields the 7-point stencil shown in Figure~\ref{fig:fd-3d-stencil}:
+\begin{equation*}
+    -\Delta u(\vec X_{ijk}) \approx \frac{1}{h^2}\Big(6 u_{ijk} - u_{i+1,j,k} - u_{i-1,j,k} - u_{i,j+1,k} - u_{i,j-1,k} - u_{i,j,k+1} - u_{i,j,k-1}\Big).
+\end{equation*}
+\begin{figure}[ht!]
+    \centering
+    \input{figures/fd-3d-stencil.tex}
+    \caption{The 3D 7-point finite difference stencil centered at $\vec X_{ijk}$, coupling each interior node with its six nearest neighbors along the $x$, $y$, and $z$ directions.}
+    \label{fig:fd-3d-stencil}
+\end{figure}
+In matrix form, applying the Kronecker product identity across the three coordinate directions produces the sparse 3D discrete Laplacian
+\begin{equation*}
+    \mat D_h^2 = \mat I \otimes \mat I \otimes \mat A_h + \mat I \otimes \mat A_h \otimes \mat I + \mat A_h \otimes \mat I \otimes \mat I.
+\end{equation*}
 
 \section{Time discretization}\label{sec:fd-time-discretization}
 Time discretization is an enormous topic, so here we provide simple strategies and ways to think about them. We will dedicate an entire section to their analysis using the von Neumann stability analysis. We consider a more general setting with Bochner spaces in Chapter~\ref{chapter:dependent}. 

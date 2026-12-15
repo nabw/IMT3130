@@ -1,0 +1,34 @@
+\begin{tikzpicture}[node distance=3cm, auto]
+    % Continuous Spaces (Top Row)
+    \node (H1) {$H^1(\Omega)$};
+    \node (Hcurl) [right of=H1] {$\boldsymbol{H}(\operatorname{curl}, \Omega)$};
+    \node (Hdiv) [right of=Hcurl] {$\boldsymbol{H}(\operatorname{div}, \Omega)$};
+    \node (L2) [right of=Hdiv] {$L^2(\Omega)$};
+
+    % Discrete Spaces (Bottom Row)
+    \node (V1) [below of=H1, node distance=2.2cm] {$\mathcal{P}_k$};
+    \node (V2) [below of=Hcurl, node distance=2.2cm] {$\mathcal{N}_{k-1}$};
+    \node (V3) [below of=Hdiv, node distance=2.2cm] {$\mathcal{RT}_{k-1}$};
+    \node (V4) [below of=L2, node distance=2.2cm] {$\mathcal{P}_{k-1}^{\mathrm{disc}}$};
+
+    % Continuous Operators
+    \draw[->, thick] (H1) -- node {$\nabla$} (Hcurl);
+    \draw[->, thick] (Hcurl) -- node {$\operatorname{curl}$} (Hdiv);
+    \draw[->, thick] (Hdiv) -- node {$\operatorname{div}$} (L2);
+
+    % Discrete Operators
+    \draw[->, thick] (V1) -- node[below] {$\nabla$} (V2);
+    \draw[->, thick] (V2) -- node[below] {$\operatorname{curl}$} (V3);
+    \draw[->, thick] (V3) -- node[below] {$\operatorname{div}$} (V4);
+
+    % Interpolation Operators (Vertical)
+    \draw[->, thick, blue] (H1) -- node[left] {$\Pi^{\mathrm{grad}}$} (V1);
+    \draw[->, thick, blue] (Hcurl) -- node[left] {$\Pi^{\mathrm{curl}}$} (V2);
+    \draw[->, thick, blue] (Hdiv) -- node[left] {$\Pi^{\mathrm{div}}$} (V3);
+    \draw[->, thick, blue] (L2) -- node[left] {$\Pi^{L^2}$} (V4);
+
+    % Commuting Symbols
+    \node[blue] at (1.5, -1.1) {$\circlearrowright$};
+    \node[blue] at (4.5, -1.1) {$\circlearrowright$};
+    \node[blue] at (7.5, -1.1) {$\circlearrowright$};
+\end{tikzpicture}

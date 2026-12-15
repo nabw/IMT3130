@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=2]
+    \draw[thick] (0,0) rectangle (1,1);
+    \draw[thick] (0,0) -- (1,1);
+
+    \fill[color=red] (0,0) circle (1.5pt) node[below left] {1};
+    \fill (1,0) circle (1.5pt) node[below right] {2};
+    \fill (1,1) circle (1.5pt) node[above right] {3};
+    \fill[color=red] (0,1) circle (1.5pt) node[above left] {4};
+
+    \node at (0.7, 0.3) {1};
+    \node at (0.3, 0.7) {2};
+\end{tikzpicture}

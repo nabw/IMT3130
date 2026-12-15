@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.2]
+    % Axes
+    \draw[->, thick] (-2,0) -- (2,0) node[anchor=north] {$x$};
+    \draw[->, thick] (0,-0.2) -- (0,2.8) node[anchor=east] {$R_n(x)$};
+
+    % n=1
+    \draw[blue, thick] (-1,0) -- (-1,0.5) -- (1,0.5) -- (1,0);
+    \node[blue, anchor=south] at (1,0.5) {\tiny $n=1$};
+
+    % n=2
+    \draw[red, thick] (-0.5,0) -- (-0.5,1) -- (0.5,1) -- (0.5,0);
+    \node[red, anchor=south] at (0.5,1) {\tiny $n=2$};
+
+    % n=4
+    \draw[green!60!black, thick] (-0.25,0) -- (-0.25,2) -- (0.25,2) -- (0.25,0);
+    \node[green!60!black, anchor=south] at (0.25,2) {\tiny $n=4$};
+\end{tikzpicture}

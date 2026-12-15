@@ -10,9 +10,8 @@
 \DeclareMathOperator{\grad}{\nabla}
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\ttag}[1]{(#1)}
 
-\title[Finite Elements I]{Finite Elements Theory}
+\title[Finite Elements Theory II]{Finite Elements Theory II}
 \author{Nicol\'as A. Barnafi}
 \date{}
 
@@ -36,7 +35,9 @@
     \begin{block}{Theorem}
         \textbf{Linear 1D FE is a Finite Element.}
 
-        Let $K = [0, 1]$, $\mathcal{P} = \mathbb{P}_1(K)$, and $\Sigma = \{ \ell_1(v)=v(0), \ell_2(v)=v(1) \}$. \qed
+        Let $K = [0, 1]$, $\mathcal{P} = \mathbb{P}_1(K)$, and $\Sigma = \{ \ell_1(v)=v(0), \ell_2(v)=v(1) \}$.
+
+        \emph{Proof:} $\dim \mathcal{P} = 2 = |\Sigma|$. If $v(x) = a + bx \in \mathcal{P}$ satisfies $v(0) = v(1) = 0$, then $a = b = 0$, so $v \equiv 0$; hence $\Sigma$ is a basis of $\mathcal{P}'$. \qed
     \end{block}
 \end{frame}
 
@@ -47,8 +48,9 @@
         \begin{column}{0.6\textwidth}
             \textbf{Triple:}
             \begin{itemize}
-                \item $K = [-1,1]$, with midpoint $0$.
-                \item $\mathcal{P} = \mathbb{P}_2(K) = \text{span}\{\frac 1 2\xi(\xi-1),1-\xi^2, \frac 1 2 \xi(\xi+1)\}$.
+                \item $K = [-1,1]$, with nodes $x_0 = -1,\; x_1 = 0,\; x_2 = 1$.
+                \item $\mathcal{P} = \mathbb{P}_2(K) = \text{span}\{\varphi_0, \varphi_1, \varphi_2\}$:
+                      $\varphi_0(\xi) = \frac{1}{2}\xi(\xi-1)$, $\varphi_1(\xi) = 1-\xi^2$, $\varphi_2(\xi) = \frac{1}{2}\xi(\xi+1)$.
                 \item $\Sigma = \{ v(x_0), v(x_1), v(x_2) \}$.
             \end{itemize}
             \textbf{Unisolvence:} A polynomial of degree 2 with 3 roots is identically zero.
@@ -63,14 +65,7 @@
         \end{column}
         \begin{column}{0.39\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=0.8]
-                \begin{axis}[axis lines=middle, ymin=-0.2, ymax=1.2, xtick={-1,0,1}, xticklabels={$x_0$,$x_1$,$x_2$}, ytick={1}]
-                    \addplot[blue, thick, domain=-1:1] {0.5*x*(x-1)} node[blue, pos=0.7, anchor=south, font=\small] {$\varphi_1(\xi)$};
-                    \addplot[red, thick, domain=-1:1] {1-x^2}node[red, pos=0.5, anchor=south, font=\small] {$\varphi_2(\xi)$};
-                    \addplot[green!60!black, thick, domain=-1:1] {0.5*x*(x+1)}node[green!60!black, pos=0.3, anchor=south, font=\small] {$\varphi_3(\xi)$};
-                    \addplot[black, thick, domain=-1:1] {1};
-                \end{axis}
-            \end{tikzpicture}
+                \resizebox{\linewidth}{!}{\input{../../figures/fem-1d-p2.tex}}
             \end{center}
         \end{column}
     \end{columns}
@@ -96,13 +91,7 @@
         \end{column}
         \begin{column}{0.55\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=2]
-                \draw[thick, fill=blue!5] (0,0) -- (1,0) -- (0,1) -- cycle;
-                \fill[blue] (0,0) circle (2pt) node[below left] {$\phi_1$};
-                \fill[blue] (1,0) circle (2pt) node[below right] {$\phi_2$};
-                \fill[blue] (0,1) circle (2pt) node[above left] {$\phi_3$};
-                \node at (0.33, 0.33) {$K$};
-            \end{tikzpicture}
+                \input{../../figures/fem-2d-p1-triangle.tex}
             \end{center}
             \textbf{Conformity:} $V_h \subset H^1(\Omega)$ \\
             (Continuous across element interfaces).
@@ -135,14 +124,7 @@
         \end{column}
         \begin{column}{0.55\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=2]
-                \draw[thick, fill=red!5] (0,0) rectangle (1,1);
-                \fill[red] (0,0) circle (2pt) node[below left] {$\phi_1$};
-                \fill[red] (1,0) circle (2pt) node[below right] {$\phi_2$};
-                \fill[red] (1,1) circle (2pt) node[above right] {$\phi_3$};
-                \fill[red] (0,1) circle (2pt) node[above left] {$\phi_4$};
-                \node at (0.5, 0.5) {$K$};
-            \end{tikzpicture}
+                \input{../../figures/fem-2d-q1-square.tex}
             \end{center}
             \textbf{Conformity:} $V_h \subset H^1(\Omega)$ \\
             (Bilinear interpolation ensures $C^0$).
@@ -172,13 +154,7 @@
         \end{column}
         \begin{column}{0.5\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=2]
-                \draw[thick] (0,0) -- (1,0) -- (0.5,0.86) -- cycle;
-                \draw[->, ultra thick, blue] (0.5,0) -- (0.5,-0.3);
-                \draw[->, ultra thick, blue] (0.75,0.43) -- (1.0,0.58);
-                \draw[->, ultra thick, blue] (0.25,0.43) -- (0.0,0.58);
-                \node at (0.5, -0.5) {DOFs: Normal flux};
-            \end{tikzpicture}
+                \input{../../figures/fem-rt0-triangle.tex}
             \end{center}
             \textbf{Conformity:} $H(\text{div}; \Omega)$.
 
@@ -200,12 +176,7 @@
     \end{itemize}
 
     \begin{center}
-    \begin{tikzpicture}[scale=2.0]
-        \draw[thick, fill=blue!5] (0,0) -- (1,0) -- (1,1) -- cycle;
-        \draw[thick, fill=blue!5] (1,0) -- (1,1) -- (2,0) -- cycle;
-        \draw[ultra thick, red, ->] (0.9,0.5) -- (1.1,0.5) node[right] {Continuous $\bm{u} \cdot \bm{n}$};
-        \node at (0.6, 0.3) {$K_1$}; \node at (1.4, 0.3) {$K_2$};
-    \end{tikzpicture}
+        \input{../../figures/fem-rt0-continuity.tex}
     \end{center}
     Nodal values are useless for $H(\text{div})$. We must define DoFs as \textbf{integral fluxes}.
 \end{frame}
@@ -221,13 +192,7 @@
         \end{column}
         \begin{column}{0.5\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=2]
-                \draw[thick] (0,0) -- (1,0) -- (0.5,0.86) -- cycle;
-                \draw[->, ultra thick, red] (0.2,0) -- (0.8,0);
-                \draw[->, ultra thick, red] (0.9,0.17) -- (0.6,0.69);
-                \draw[->, ultra thick, red] (0.4,0.69) -- (0.1,0.17);
-                \node at (0.5, -0.5) {DOFs: Tangential circulation};
-            \end{tikzpicture}
+                \input{../../figures/fem-n0-triangle.tex}
             \end{center}
 
             \textbf{Conformity:} $H(\text{curl}; \Omega)$.
@@ -248,12 +213,7 @@
     \end{itemize}
 
     \begin{center}
-    \begin{tikzpicture}[scale=1.5]
-        \draw[thick, fill=red!5] (0,0) -- (1,0) -- (0.5,0.86) -- cycle;
-        \draw[thick, fill=red!5] (0.5,0.86) -- (1,0) -- (1.5,0.86) -- cycle;
-        \draw[ultra thick, blue, ->] (0.875, 0.215) -- (0.625, 0.645) node[midway, left] {$\bm{u} \cdot \bm{\tau}$};
-        \node at (0.4, 0.3) {$K_1$}; \node at (1.1, 0.6) {$K_2$};
-    \end{tikzpicture}
+        \input{../../figures/fem-n0-continuity.tex}
     \end{center}
     \textbf{Conclusion:} We assign DOFs to the \textbf{edge moments} of the mesh.
 \end{frame}
@@ -261,48 +221,15 @@
 \section{The Big Picture}
 
 \begin{frame}{The Discrete De Rham Complex and Commutativity}
-    These families ($\mathbb{P}, \mathbb{ND}, \mathbb{RT}$) is that they form a discrete complex that mimics the continuous one. The interpolation operators connect both worlds.
+    The key property of these families ($\mathbb{P}, \mathbb{ND}, \mathbb{RT}$) is that they form a discrete complex that mimics the continuous one. The interpolation operators connect both worlds.
 
     \begin{center}
-    \begin{tikzpicture}[node distance=3cm, auto]
-        % Continuous Spaces (Top Row)
-        \node (H1) {$H^1(\Omega)$};
-        \node (Hcurl) [right of=H1] {$\bm{H}(\text{curl}, \Omega)$};
-        \node (Hdiv) [right of=Hcurl] {$\bm{H}(\text{div}, \Omega)$};
-        \node (L2) [right of=Hdiv] {$L^2(\Omega)$};
-
-        % Discrete Spaces (Bottom Row)
-        \node (V1) [below of=H1, node distance=2.2cm] {$\mathcal{P}_k$};
-        \node (V2) [below of=Hcurl, node distance=2.2cm] {$\mathcal{N}_{k-1}$};
-        \node (V3) [below of=Hdiv, node distance=2.2cm] {$\mathcal{RT}_{k-1}$};
-        \node (V4) [below of=L2, node distance=2.2cm] {$\mathcal{P}_{k-1}^{disc}$};
-
-        % Continuous Operators
-        \draw[->, thick] (H1) -- node {$\nabla$} (Hcurl);
-        \draw[->, thick] (Hcurl) -- node {$\text{curl}$} (Hdiv);
-        \draw[->, thick] (Hdiv) -- node {$\text{div}$} (L2);
-
-        % Discrete Operators
-        \draw[->, thick] (V1) -- node[below] {$\nabla$} (V2);
-        \draw[->, thick] (V2) -- node[below] {$\text{curl}$} (V3);
-        \draw[->, thick] (V3) -- node[below] {$\text{div}$} (V4);
-
-        % Interpolation Operators (Vertical)
-        \draw[->, thick, blue] (H1) -- node[left] {$\Pi^{\text{grad}}$} (V1);
-        \draw[->, thick, blue] (Hcurl) -- node[left] {$\Pi^{\text{curl}}$} (V2);
-        \draw[->, thick, blue] (Hdiv) -- node[left] {$\Pi^{\text{div}}$} (V3);
-        \draw[->, thick, blue] (L2) -- node[left] {$\Pi^{L^2}$} (V4);
-
-        % Commuting Symbols
-        \node[blue] at (1.5, -1.1) {$\circlearrowright$};
-        \node[blue] at (4.5, -1.1) {$\circlearrowright$};
-        \node[blue] at (7.5, -1.1) {$\circlearrowright$};
-    \end{tikzpicture}
+        \input{../../figures/fem-de-rham.tex}
     \end{center}
 
     \textbf{The Commuting Diagram Property:}
-    $$ \text{curl}(\Pi^{\text{curl}} \bm{v}) = \Pi^{\text{div}}(\text{curl} \bm{v}) \quad \forall \bm{v} \in \bm{H}(\text{curl}, \Omega) $$
-    This guarantees that the discrete operators preserve the exact kernels.
+    $$ \text{curl}(\Pi^{\text{curl}} \bm{v}) = \Pi^{\text{div}}(\text{curl} \bm{v}) $$
+    This guarantees that the discrete operators preserve the exact kernels (note: the canonical interpolators act on sufficiently smooth subspaces).
 \end{frame}
 
 \end{document}

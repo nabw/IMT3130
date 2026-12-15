@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=2]
+    \draw[->, thick] (-0.2,0) -- (1.5,0) node[right] {$\xi_1$};
+    \draw[->, thick] (0,-0.2) -- (0,1.5) node[above] {$\xi_2$};
+    \draw[thick, fill=green!20, opacity=0.8] (0,0) -- (1,0) -- (0,1) -- cycle;
+    \fill (0,0) circle (1pt) node[below left] {$\hat{\boldsymbol{x}}_0 = (0,0)$};
+    \fill (1,0) circle (1pt) node[below right] {$\hat{\boldsymbol{x}}_1 = (1,0)$};
+    \fill (0,1) circle (1pt) node[above left] {$\hat{\boldsymbol{x}}_2 = (0,1)$};
+    \node at (0.3, 0.3) {$\hat{K}$};
+\end{tikzpicture}

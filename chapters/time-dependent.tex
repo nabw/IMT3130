@@ -206,7 +206,11 @@ With Carathéodory's theorem at hand, we establish well-posedness via the Faedo-
         \begin{equation*}
             \langle \partial_t u(s), w\rangle_{V'\times V} = \langle f(s), w\rangle_{V'\times V} - a(u(s), w) \qquad \forall w\in V,\; \text{for a.e. } s\in (0,T).
         \end{equation*}
-        Moreover, $|\langle \partial_t u(s), w\rangle| \leq (\|f(s)\|_{V'} + C_a\|u(s)\|_V)\|w\|_V$ implies $\|\partial_t u\|_{L^2(0,T;V')} \leq \|f\|_{L^2(0,T;V')} + C_a\|u\|_{L^2(0,T;V)} < \infty$, so $\partial_t u \in L^2(0,T; V')$ and thus $u \in C^0([0,T]; L^2(\Omega))$. Integrating $\int_0^T \langle \partial_t u(s), w\rangle\Psi(s)\,ds$ by parts for $\Psi\in C^1([0,T])$ with $\Psi(T)=0$ and $\Psi(0)=1$ and comparing with the limit identity above yields $(u(0) - u_0, w)_{0,\Omega} = 0$ for all $w\in V$, whence $u(0) = u_0$ by density of $V$ in $L^2(\Omega)$. Weak lower semicontinuity of the norms transfers the discrete energy bound to $u$. Finally, if $u_1, u_2$ are two solutions, their difference $e = u_1 - u_2$ solves~\eqref{eq:weak-form-continuous-parabolic-IBVP} with $f=0$ and $e(0)=0$, so the energy estimate gives $\|e(t)\|_{0,\Omega}^2 = 0$ for all $t\in [0,T]$, proving uniqueness.
+        Moreover, $|\langle \partial_t u(s), w\rangle| \leq (\|f(s)\|_{V'} + C_a\|u(s)\|_V)\|w\|_V$ implies
+        \begin{equation*}
+            \|\partial_t u\|_{L^2(0,T;V')} \leq \|f\|_{L^2(0,T;V')} + C_a\|u\|_{L^2(0,T;V)} < \infty,
+        \end{equation*}
+        so $\partial_t u \in L^2(0,T; V')$ and thus $u \in C^0([0,T]; L^2(\Omega))$. Integrating $\int_0^T \langle \partial_t u(s), w\rangle\Psi(s)\,ds$ by parts for $\Psi\in C^1([0,T])$ with $\Psi(T)=0$ and $\Psi(0)=1$ and comparing with the limit identity above yields $(u(0) - u_0, w)_{0,\Omega} = 0$ for all $w\in V$, whence $u(0) = u_0$ by density of $V$ in $L^2(\Omega)$. Weak lower semicontinuity of the norms transfers the discrete energy bound to $u$. Finally, if $u_1, u_2$ are two solutions, their difference $e = u_1 - u_2$ solves~\eqref{eq:weak-form-continuous-parabolic-IBVP} with $f=0$ and $e(0)=0$, so the energy estimate gives $\|e(t)\|_{0,\Omega}^2 = 0$ for all $t\in [0,T]$, proving uniqueness.
     \end{proof}
 \end{theorem}
 

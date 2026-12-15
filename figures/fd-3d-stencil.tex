@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.8, z=-0.6cm]
+    % Axes hints
+    \draw[->, gray, thin] (-1.5,0,0) -- (-1.2,0,0) node[anchor=south] {\tiny $x$};
+    \draw[->, gray, thin] (0,-1.5,0) -- (0,-1.2,0) node[anchor=west] {\tiny $y$};
+    \draw[->, gray, thin] (0,0,-1.5) -- (0,0,-1.2) node[anchor=south] {\tiny $z$};
+
+    % Central node
+    \fill[blue] (0,0,0) circle (0.05) node[anchor=north west] {\tiny $\boldsymbol{X}_{i,j,k}$};
+
+    % X axis
+    \draw[thick, red] (-1,0,0) -- (1,0,0);
+    \fill[red] (-1,0,0) circle (0.05) node[anchor=north] {\tiny $\boldsymbol{X}_{i-1,j,k}$};
+    \fill[red] (1,0,0) circle (0.05) node[anchor=north] {\tiny $\boldsymbol{X}_{i+1,j,k}$};
+
+    % Y axis
+    \draw[thick, red] (0,-1,0) -- (0,1,0);
+    \fill[red] (0,-1,0) circle (0.05) node[anchor=west] {\tiny $\boldsymbol{X}_{i,j-1,k}$};
+    \fill[red] (0,1,0) circle (0.05) node[anchor=west] {\tiny $\boldsymbol{X}_{i,j+1,k}$};
+
+    % Z axis
+    \draw[thick, red] (0,0,-1) -- (0,0,1);
+    \fill[red] (0,0,-1) circle (0.05) node[anchor=south east] {\tiny $\boldsymbol{X}_{i,j,k-1}$};
+    \fill[red] (0,0,1) circle (0.05) node[anchor=south west] {\tiny $\boldsymbol{X}_{i,j,k+1}$};
+\end{tikzpicture}

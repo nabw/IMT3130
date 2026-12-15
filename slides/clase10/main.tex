@@ -8,7 +8,7 @@
 \usepackage{bm}
 \DeclareMathOperator{\grad}{\nabla}
 
-\title[Traces and Poincar\'e]{Weak formulations and Galerkin schemes}
+\title[Weak Formulations \& Galerkin]{Weak formulations and Galerkin schemes}
 \author{Nicol\'as A. Barnafi}
 \date{}
 
@@ -52,20 +52,7 @@
         \end{column}
         \begin{column}{0.34\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=1.2]
-                % Domain
-                \draw[thick, fill=blue!10] (0,0) to[out=90,in=180] (1.5,1.5) to[out=0,in=90] (3,0) to[out=270,in=0] (1.5,-1.5) to[out=180,in=270] (0,0);
-
-                % Dirichlet Boundary
-                \draw[very thick, red] (0,0) to[out=90,in=180] (1.5,1.5);
-                \node[red, left] at (0.3, 1) {$\Gamma_D$ ($v=0$)};
-
-                % Neumann Boundary
-                \draw[very thick, green!60!black] (1.5,1.5) to[out=0,in=90] (3,0) to[out=270,in=0] (1.5,-1.5) to[out=180,in=270] (0,0);
-                \node[green!60!black, right] at (2.2, -0.5) {$\Gamma_N$};
-
-                \node at (1.5, 0) {$\Omega$};
-            \end{tikzpicture}
+                \input{../../figures/mixed-bc-domain.tex}
             \end{center}
         \end{column}
     \end{columns}
@@ -77,7 +64,8 @@
     Consider the Poisson problem where the Dirichlet condition is not zero:
     \begin{align*}
         -\Delta u &= f \quad \text{in } \Omega, \\
-        \gamma_0 u &= g \quad \text{on } \Gamma_D.
+        \gamma_0 u &= g \quad \text{on } \Gamma_D, \\
+        \nabla u \cdot n &= 0 \quad \text{on } \Gamma_N.
     \end{align*}
 
     To formulate this weakly, we must separate the solution space from the test space.
@@ -98,7 +86,7 @@
     To apply Lax-Milgram, we must shift the problem back to the vector space $V_0$. We do this via a \textbf{lifting function}.
 
     \vspace{0.2cm}
-    As the trace operator is surjective onto $H^{1/2}(\Gamma_D)$, if $g \in H^{1/2}(\Gamma_D)$, there exists a lifting $u_g \in H^1(\Omega)$ such that $\gamma_0 u_g = g$.
+    As the trace operator is surjective onto $H^{1/2}(\Gamma_D)$, if $g \in H^{1/2}(\Gamma_D)$, there exists a lifting $u_g \in H^1(\Omega)$ such that $\gamma_0 u_g = g$ on $\Gamma_D$.
 
     \vspace{0.2cm}
     \textbf{Decomposition:} We write the solution as $u = u_0 + u_g$, where $u_0 \in V_0$. Substituting this into the weak formulation yields:
@@ -118,7 +106,7 @@
     To recover the strong PDE from the integral equation, we rely on localization.
 
     \begin{block}{Fundamental Lemma of Calculus of Variations}
-        Let $\Omega \subset \mathbb{R}^d$ be bounded and $f \in L^1(\Omega)$. If
+        Let $\Omega \subset \mathbb{R}^d$ be bounded and $f \in L^1_{\mathrm{loc}}(\Omega)$. If
         $$ \int_\Omega f \phi \, dx = 0 \quad \forall \phi \in C_0^\infty(\Omega) $$
         then $f = 0$ almost everywhere.
     \end{block}
@@ -196,7 +184,7 @@
         &= a(u - u_h, u - z_h) \quad \text{(Galerkin Orthogonality)} \\
         &\le C \|u - u_h\|_V \|u - z_h\|_V \quad \text{(Continuity)}
     \end{align*}
-    Dividing by $\|u - u_h\|_V$ and taking the infimum over $z_h \in V_h$ yields the result. \qed
+    Dividing by $\alpha\|u - u_h\|_V$ (the case $u = u_h$ is trivial) and taking the infimum over $z_h \in V_h$ yields the result. \qed
 \end{frame}
 
 

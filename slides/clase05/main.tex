@@ -55,33 +55,7 @@
         \begin{column}{0.55\textwidth}
 
             \begin{center}
-            \begin{tikzpicture}[scale=1.1]
-                % Grid
-                \draw[step=1cm,gray,very thin, dashed] (0,0) grid (4,3);
-                
-                % Axes
-                \draw[->, thick] (0,0) -- (4.5,0) node[anchor=north] {$x$};
-                \draw[->, thick] (0,0) -- (0,3.5) node[anchor=east] {$y$};
-                
-                % Ticks
-                \foreach \x in {0,1,2,3,4} \draw (\x, 1pt) -- (\x, -1pt) node[anchor=north] {\tiny $x_{\x}$};
-                \foreach \y in {0,1,2,3} \draw (1pt, \y) -- (-1pt, \y) node[anchor=east] {\tiny $y_{\y}$};
-                \foreach \y in {0,1,2,3} \draw (1pt, \y) -- (-1pt, \y) node[anchor=east] {\tiny $y_{\y}$};
-                
-                % Nodes & Stencil
-                \fill[blue] (2,1) circle (0.06) node[anchor=south west] {\tiny $X_{i,j}$};
-                \fill[red] (1,1) circle (0.06) node[anchor=north] {\tiny $X_{i-1,j}$};
-                \fill[red] (3,1) circle (0.06) node[anchor=north] {\tiny $X_{i+1,j}$};
-                \fill[red] (2,0.2) circle (0.00) node[anchor=west] {\tiny $X_{i,j-1}$};
-                \fill[red] (2,2.2) circle (0.00) node[anchor=west] {\tiny $X_{i,j+1}$};
-
-                \fill[red] (2,0) circle (0.06) node[anchor=west] {};
-                \fill[red] (2,2) circle (0.06) node[anchor=west] {};
-        
-                % Connections
-                \draw[thick, blue] (1,1) -- (3,1);
-                \draw[thick, blue] (2,0) -- (2,2);
-            \end{tikzpicture}
+                \input{../../figures/fd-2d-stencil.tex}
             \end{center}
         \end{column}
     \end{columns}
@@ -92,7 +66,7 @@
     Given a discrete mesh: 
     \begin{block}{Matrix grid function}
     A matrix grid function of function $f: \Omega \to \mathbb{R}$ is
-        $$f_{i,j} := f(X_{i,j}) \in \mathbb{R}^{N_x \times N_y}$$
+        $$F_{i,j} := f(X_{i,j}), \quad F \in \mathbb{R}^{N_x \times N_y}$$
     \end{block}
 
     \alert{Note that it is a \emph{matrix}}
@@ -117,19 +91,19 @@
 \end{frame}
 
 \begin{frame}{Discrete Differential Operators in 2D}
-    Applying the standard centered difference scheme in each direction independently:
+    Applying the standard centered difference scheme in each direction independently (with $h_x = h_y = h$):
     \begin{align*}
-        D_{xx} f(X_{i,j}) &= \frac{1}{h_x^2} \left( f_{i+1,j} - 2 f_{i,j} + f_{i-1,j} \right) = [A_h f(X_{i,j})]_{i,j} \\
-        D_{yy} f(X_{i,j}) &= \frac{1}{h_y^2} \left( f_{i,j+1} - 2 f_{i,j} + f_{i,j-1} \right) = [f(X_{i,j}) A_h^\top]_{i,j}
+        -D_{xx} f(X_{i,j}) &= \frac{1}{h^2} \left( -f_{i+1,j} + 2 f_{i,j} - f_{i-1,j} \right) = [A_h f(X)]_{i,j} \\
+        -D_{yy} f(X_{i,j}) &= \frac{1}{h^2} \left( -f_{i,j+1} + 2 f_{i,j} - f_{i,j-1} \right) = [f(X) A_h^\top]_{i,j}
     \end{align*}
     
-    where $A_h$ is the standard 1D discrete second derivative matrix. 
+    where $A_h$ is the standard 1D discrete negative second derivative matrix (with $2/h^2$ on the diagonal). 
     
     \pause
     \begin{example}
     For the Poisson problem $-\Delta u = f$, the matrix equation before vectorization is:
     \[
-        -\Delta u(X_{i,j}) \approx A_h U_h + U_h A_h^\top = F
+        -\Delta u(X) \approx A_h U_h + U_h A_h^\top = F_h
     \]
     \end{example}
 \end{frame}
@@ -187,7 +161,7 @@
 \begin{frame}{Assembling the 2D Discrete Laplacian}
     We had
     $$ A_h U_h + U_h A_h^\top = F_h $$
-    and the Vectorization Lemma: $(BXA^T)_I = (A\otimes B)X_I$ yield:
+    and the Vectorization Lemma: $(BXA^\top)_I = (A\otimes B)X_I$ yield:
     \begin{align*}
         (A_h U_h + U_h A_h^\top)_I &= (F_h)_I \\ 
         (A_h U_h I_h + I_h U_h A_h^\top)_I &= (F_h)_I \\ 
@@ -209,30 +183,7 @@
         I(i,j,k) = i + j N_x + k N_x N_y
     \]
     \begin{center}
-    \begin{tikzpicture}[scale=2, z=-0.6cm]
-        % Axes hints
-        \draw[->, gray, thin] (-1.5,0,0) -- (-1.2,0,0) node[anchor=south] {\tiny $x$};
-        \draw[->, gray, thin] (0,-1.5,0) -- (0,-1.2,0) node[anchor=west] {\tiny $y$};
-        \draw[->, gray, thin] (0,0,-1.5) -- (0,0,-1.2) node[anchor=south] {\tiny $z$};
-
-        % Central node
-        \fill[blue] (0,0,0) circle (0.05) node[anchor=north west] {\tiny $X_{i,j,k}$};
-        
-        % X axis
-        \draw[thick, red] (-1,0,0) -- (1,0,0);
-        \fill[red] (-1,0,0) circle (0.05) node[anchor=north] {\tiny $X_{i-1,j,k}$};
-        \fill[red] (1,0,0) circle (0.05) node[anchor=north] {\tiny $X_{i+1,j,k}$};
-        
-        % Y axis
-        \draw[thick, red] (0,-1,0) -- (0,1,0);
-        \fill[red] (0,-1,0) circle (0.05) node[anchor=west] {\tiny $X_{i,j-1,k}$};
-        \fill[red] (0,1,0) circle (0.05) node[anchor=west] {\tiny $X_{i,j+1,k}$};
-        
-        % Z axis
-        \draw[thick, red] (0,0,-1) -- (0,0,1);
-        \fill[red] (0,0,-1) circle (0.05) node[anchor=south east] {\tiny $X_{i,j,k-1}$};
-        \fill[red] (0,0,1) circle (0.05) node[anchor=south west] {\tiny $X_{i,j,k+1}$};
-    \end{tikzpicture}
+        \input{../../figures/fd-3d-stencil.tex}
     \end{center}
 
 
@@ -253,14 +204,14 @@
     Often, stationary PDEs inherently possess nonlinearities. Consider a simple 1D boundary value problem:
     \begin{align*}
         -u'' + \sin(u) &= 0 \quad \text{in } (a, b) \\
-        u(a) &= u_a, \quad u(b) = u_b
+        u(a) &= 0, \quad u(b) = 0
     \end{align*}
     
     Discretizing on a grid yields the nonlinear algebraic system:
     \[
         -\frac{1}{h^2}(u_{i+1} - 2u_i + u_{i-1}) + \sin(u_i) = 0
     \]
-    with $u_0 = u_a$ and $u_N=u_b$. This is a root-finding problem $\mathcal{F}(u_h) = 0$, defined compactly as:
+    with $u_0 = u_N = 0$. This is a root-finding problem $\mathcal{F}(u_h) = 0$, defined compactly as:
     \[
         \mathcal{F}(u_h) := A_h u_h + \sin(u_h) = 0
     \]
@@ -289,11 +240,11 @@
 \begin{frame}{Newton-Raphson: The Scheme}
     We can write the Jacobian compactly as:
     \[
-        \nabla \mathcal{F}(u_h) = A_h + \text{diag}(\cos(u_h))
+        \nabla \mathcal{F}(u_h) = A_h + \operatorname{diag}(\cos(u_h))
     \]
     The resulting \textbf{tangent system} to solve at each step $k$ is:
     \[
-        \left[ A_h + \text{diag}(\cos(u_h^k)) \right] \delta u_h^{k+1} = - \left[ A_h u_h^k + \sin(u_h^k) \right]
+        \left[ A_h + \operatorname{diag}(\cos(u_h^k)) \right] \delta u_h^{k+1} = - \left[ A_h u_h^k + \sin(u_h^k) \right]
     \]
     Followed by the update:
     \[
@@ -313,7 +264,7 @@
         A_h u_h^{k+1} = - \sin(u_h^k)
     \]
     
-    At converges it yields previous $u$... But does it converge?
+    At convergence it yields the solution $u$... But does it converge?
 \end{frame}
 
 \begin{frame}{Convergence Proof of the Picard Scheme}
@@ -348,6 +299,6 @@
 \end{frame}
 
 \begin{frame}
-    \maketitle
+    \titlepage
 \end{frame}
 \end{document}

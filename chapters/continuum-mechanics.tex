@@ -40,6 +40,13 @@ With these definitions and notations, we are ready to define the vector field th
         whose components are $F_{ij}(\vec X) = \partial_j \varphi_i(\vec X) = \varphi_{i,j}(\vec X)$.
     \end{itemize}
 \end{definition}
+The relation between the reference configuration $\Omega_0$, current configuration $\Omega_t$, deformation map $\vvarphi_t$, and displacement field $\vec u_t$ is depicted in Figure~\ref{fig:cm-configurations}.
+\begin{figure}[ht!]
+    \centering
+    \input{figures/cm-configurations.tex}
+    \caption{Kinematics of a continuum body mapping a material point $\vec X \in \Omega_0$ to its spatial position $\vec x = \vvarphi_t(\vec X) = \vec X + \vec u_t(\vec X) \in \Omega_t$.}
+    \label{fig:cm-configurations}
+\end{figure}
 We now characterize some types of generic deformation maps. 
 \begin{itemize}
     \item A deformation map $\vvarphi$ is an affine deformation if $\vvarphi(\vec X) = \vec a + \ten M \vec X$, where $\vec a$ represents the translation and $\ten M$ is a fixed tensor. 
@@ -100,7 +107,28 @@ Similarly, the shear deformation in the plane $X_1-X_2$ corresponds to the angle
 \begin{equation*}
     \sin(\gamma_{12}) = \frac{2E_{12}}{\sqrt{1+2E_{11}}\sqrt{1+2E_{22}}} \implies \gamma_{12}\approx 2E_{12}\approx 2\varepsilon_{12}.
 \end{equation*}
-With this information, we conclude that for small deformations, $\ten E \approx \ten \varepsilon$, where $\varepsilon_{11}, \varepsilon_{22},\varepsilon_{33}$ represent the relative extension of the body in the corresponding direction. The remaining off-diagonal components represent the shear deformations that can be reinterpreted as angle changes. 
+With this information, we conclude that for small deformations, $\ten E \approx \ten \varepsilon$, where $\varepsilon_{11}, \varepsilon_{22},\varepsilon_{33}$ represent the relative extension of the body in the corresponding direction. The remaining off-diagonal components represent the shear deformations that can be reinterpreted as angle changes.
+
+\example{
+    \textbf{Simple shear.} Consider a 2D unit square $\Omega_0 = (0,1)^2$ subjected to the simple shear deformation $\vec x = \vvarphi(\vec X) = (X_1 + \gamma X_2,\, X_2)^\top$ with $\gamma > 0$ (Figure~\ref{fig:cm-simple-shear}), so the displacement is $\vec u(\vec X) = (\gamma X_2, 0)^\top$. Direct calculation gives
+    \begin{equation*}
+        \vX \vec u = \begin{bmatrix} 0 & \gamma \\ 0 & 0 \end{bmatrix}, \qquad
+        \tenF = \ten I + \vX\vec u = \begin{bmatrix} 1 & \gamma \\ 0 & 1 \end{bmatrix}, \qquad
+        \ten C = \tenF^\top \tenF = \begin{bmatrix} 1 & \gamma \\ \gamma & 1 + \gamma^2 \end{bmatrix},
+    \end{equation*}
+    and therefore
+    \begin{equation*}
+        \ten E = \frac{1}{2}(\ten C - \ten I) = \begin{bmatrix} 0 & \gamma/2 \\ \gamma/2 & \gamma^2/2 \end{bmatrix}, \qquad
+        \ten\varepsilon = \frac{1}{2}\big(\vX\vec u + (\vX\vec u)^\top\big) = \begin{bmatrix} 0 & \gamma/2 \\ \gamma/2 & 0 \end{bmatrix}.
+    \end{equation*}
+    Notice that for finite shear ($\gamma$ not small), the Green--Lagrange strain captures the quadratic vertical stretch $E_{22} = \gamma^2/2$ of tilted material fibers, whereas the linearized strain predicts $\varepsilon_{22} = 0$.
+}
+\begin{figure}[ht!]
+    \centering
+    \input{figures/cm-simple-shear.tex}
+    \caption{Simple shear deformation mapping the reference unit square $\Omega_0$ onto the sheared parallelogram $\Omega_t$ for $\gamma > 0$.}
+    \label{fig:cm-simple-shear}
+\end{figure}
 \paragraph{Principal directions and deformation invariants}
 Given a material line oriented in the (unit) direction $\vec m$ in the reference configuration, i.e. $d\vec X = \|d\vec X\|\vec m$, we seek to deduce how much has the actual configuration stretched from the original configuration. We define the quotient $\Delta$ as 
 \begin{equation*}
@@ -325,6 +353,12 @@ So far, we have discussed how to describe finite strain via deformation metrics,
     \end{equation}
     where we recall the Nanson-Piola formula $\vec n\, da = J\tenF^{-\top} \vec N\, dA$. 
 \end{definition}
+\begin{figure}[ht!]
+    \centering
+    \input{figures/cm-cauchy-postulate.tex}
+    \caption{Cauchy's postulate: across an imaginary internal cut through $\vec x$ with unit normal $\vec n$, the internal contact force density is given by the traction vector $\vec t(\vec x, t, \vec n)$.}
+    \label{fig:cm-cauchy-postulate}
+\end{figure}
 
 To relate traction vectors to deformation metrics, we need to define stress tensors. We do this by invoking a theorem that ensures the uniqueness of such a tensor in the spatial frame, which we can later pull back to the material frame. This theorem assumes the conservation of linear and angular momenta, which we will discuss later on in this chapter. For now, linear momentum conservation means that body forces, traction forces and inertia are in equilibrium.
 \begin{theorem}[Cauchy's stress theorem]\label{thm:cauchy-stress-theorem}
@@ -335,7 +369,13 @@ To relate traction vectors to deformation metrics, we need to define stress tens
     \end{align}
     Here, $\ten \sigma$ is called the \emph{Cauchy stress tensor}.
     \begin{proof}
-        Applying linear momentum balance to a thin pillbox across any surface first yields Newton's action-reaction law $\vec t(\vec x, t, -\vec n) = -\vec t(\vec x, t, \vec n)$. Next, assuming $n_j > 0$ (adjusting coordinate signs $\pm\vec e_j$ in other octants), consider a small Cauchy tetrahedron $T$ with three orthogonal faces $F_j$ having outward normals $-\vec e_j$ ($j=1,2,3$) and slant face $F$ with outward normal $\vec n$, for which $|F_j|=n_j|F|$. Conservation of linear momentum on $T$ reads
+        We proceed in two geometric steps (Figure~\ref{fig:cm-cauchy-proof}). First, to establish Cauchy's reciprocal theorem (Newton's action--reaction law) $\vec t(\vec x, t, -\vec n) = -\vec t(\vec x, t, \vec n)$, consider a thin cylindrical \emph{pillbox} $V_h$ centered at $\vec x$ with top and bottom faces $A^+, A^-$ of area $A$ (normals $\pm\vec n$), lateral surface $S_{\mathrm{side}}$ of perimeter $\ell$, and height $h$ (Figure~\ref{fig:cm-pillbox}). Conservation of linear momentum on $V_h$ reads
+        \begin{equation*}
+            \int_{A^+} \vec t(\vec y, t, \vec n)\,ds + \int_{A^-} \vec t(\vec y, t, -\vec n)\,ds + \int_{S_{\mathrm{side}}} \vec t(\vec y, t, \vec n_{\mathrm{side}})\,ds = \int_{V_h} \left(\rho\frac{D\vec v}{Dt} - \vec f\right)dv.
+        \end{equation*}
+        Since the volume $|V_h| = A h$ and the lateral area $|S_{\mathrm{side}}| = \ell h$ both vanish proportionally to $h$ while $A$ is held fixed, letting $h \to 0$ (so $A^+, A^-$ collapse onto a single surface element $A_0$ containing $\vec x$) gives $\int_{A_0} \big(\vec t(\vec y, t, \vec n) + \vec t(\vec y, t, -\vec n)\big)\,ds = \vec 0$. Shrinking $A_0$ to $\vec x$ and invoking continuity yields $\vec t(\vec x, t, -\vec n) = -\vec t(\vec x, t, \vec n)$.
+
+        Next, assuming $n_j > 0$ (adjusting coordinate signs $\pm\vec e_j$ in other octants), consider a small Cauchy tetrahedron $T$ (Figure~\ref{fig:cm-cauchy-tetrahedron}) with three orthogonal faces $F_j$ having outward normals $-\vec e_j$ ($j=1,2,3$) and slant face $F$ with outward normal $\vec n$, for which $|F_j|=n_j|F|$. Conservation of linear momentum on $T$ reads
         \begin{equation*}
             \int_T \vec f(\vec x, t)\,dv + \int_{\partial T}\vec t(\vec x, t, \vec n)\,ds = \int_T \rho\frac{D\vec v}{Dt}\,dv,
         \end{equation*}
@@ -352,9 +392,27 @@ To relate traction vectors to deformation metrics, we need to define stress tens
         \begin{equation*}
             t_i(\vec x,t,\vec n) = -\sum_{j=1}^{3}t_i(\vec x,t,-\vec e_j)n_j = \sum_{j=1}^3 t_i(\vec x, t, \vec e_j) n_j.
         \end{equation*}
-        Defining $\ten \sigma(\vec x, t)$ component-wise by $\sigma_{ij}(\vec x, t) \coloneqq t_i(\vec x, t, \vec e_j) = -t_i(\vec x, t, -\vec e_j)$ gives $t_i(\vec x, t, \vec n) = \sigma_{ij}(\vec x, t)n_j$, i.e. $\vec t(\vec x, t, \vec n) = \ten\sigma(\vec x, t)\vec n$. Symmetry of $\ten\sigma$ follows from conservation of angular momentum and is left as an exercise.
+        Defining $\ten \sigma(\vec x, t)$ component-wise by $\sigma_{ij}(\vec x, t) \coloneqq t_i(\vec x, t, \vec e_j) = -t_i(\vec x, t, -\vec e_j)$ gives $t_i(\vec x, t, \vec n) = \sigma_{ij}(\vec x, t)n_j$, i.e. $\vec t(\vec x, t, \vec n) = \ten\sigma(\vec x, t)\vec n$. Symmetry of $\ten\sigma$ follows from conservation of angular momentum (proved in Section~\ref{sec:conservation-laws}).
     \end{proof}
 \end{theorem}
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/cm-pillbox.tex}
+        \caption{Pillbox cylinder of height $h \to 0$.}
+        \label{fig:cm-pillbox}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/cm-cauchy-tetrahedron.tex}
+        \caption{Cauchy tetrahedron with slant normal $\vec n$.}
+        \label{fig:cm-cauchy-tetrahedron}
+    \end{subfigure}
+    \caption{Control volumes used in the proof of Cauchy's stress theorem: the pillbox cylinder establishing $\vec t(-\vec n) = -\vec t(\vec n)$ and the Cauchy tetrahedron establishing linearity in $\vec n$.}
+    \label{fig:cm-cauchy-proof}
+\end{figure}
 
 The traction vector in the material frame can be subject to the same derivation, and we relate both tensors as follows.
 \begin{definition}[Piola-Kirchhoff stress tensors]\label{def:PK-tensors}
@@ -439,7 +497,7 @@ where we used the incompressibility condition and the definition of the material
 \begin{equation}
     \frac{D\rho}{Dt} = 0.
 \end{equation}
-In the material frame, this condition is equivalent to $J=1$, that is, $dv$ is constant and the body does not undergo volumetric changes. 
+In the material frame, this condition is equivalent to $J=1$: since any material subvolume $B_0$ has constant volume $V(t) = \int_{B_t} dv = \int_{B_0} J\,dV = V(0) = \int_{B_0} 1\,dV$, localization gives $J(\vec X, t) = 1$, meaning $dv = dV$ and the body undergoes no local volumetric change.
 \paragraph{Conservation of linear momentum} In a 1D setting we know that Newton's second law holds, which relates a deformation metric (acceleration, $a$) to the forces $F_j$ via the mass $m$ as 
 \begin{equation*}
     ma = \sum_j F_j,
@@ -450,9 +508,13 @@ and assuming mass is constant in time, we can write $ma = m\dot{v} = \dot{mv} = 
 \end{equation}
 From the Reynolds transport theorem and conservation of mass, if $\rho(\vec x, t)$ is the spatial density field and $w(\vec x, t)$ is any smooth spatial field, the time derivative of the integral of $w\rho$ satisfies
 \begin{equation}
-    \frac{\mathrm{d}}{\mathrm{d}t} \int_{B_t} w\rho\, dv = \int_{B_t} \rho \frac{Dw}{Dt}\, dv,
+    \frac{\mathrm{d}}{\mathrm{d}t} \int_{B_t} w\rho\, dv = \int_{B_t} \rho \frac{Dw}{Dt}\, dv.
 \end{equation}
-and thus taking $w=v_i$, where $v_i$ are the components of the spatial velocity field $\vec v$, we obtain
+Indeed, applying the Reynolds transport theorem to $\psi = \rho w$ and expanding via the product rule yields
+\begin{equation*}
+    \frac{\mathrm{d}}{\mathrm{d}t} \int_{B_t} \rho w\, dv = \int_{B_t} \left(\frac{D(\rho w)}{Dt} + \rho w \dive\vec v\right)dv = \int_{B_t} \left(\rho\frac{Dw}{Dt} + w\underbrace{\left(\frac{D\rho}{Dt} + \rho\dive\vec v\right)}_{=\,0}\right)dv = \int_{B_t} \rho\frac{Dw}{Dt}\,dv,
+\end{equation*}
+where the underbraced term vanishes by Eulerian mass conservation. Thus taking $w=v_i$, where $v_i$ are the components of the spatial velocity field $\vec v$, we obtain
 \begin{equation}
     \frac{\mathrm{d}}{\mathrm{d}t} \int_{B_t} v_i\rho\, dv = \int_{B_t} \rho \frac{Dv_i}{Dt}\, dv,
 \end{equation}
@@ -517,10 +579,17 @@ Since $\frac{D\vec x}{Dt} = \vec v$ and $\vec v \times \vec v = \vec 0$, the mat
     \frac{D(\vec x\times \vec v)}{Dt} = \vec x \times \frac{D\vec v}{Dt},
 \end{equation}
 and thus conservation of angular momentum (rate of change of angular momentum equals total torque of body and surface traction forces) reads
-\begin{equation}
+\begin{equation}\label{eq:angular-momentum-integral}
     \frac{\mathrm{d}\vec H(t)}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}\int_{B_t} \vec x \times \rho\vec v\, dv = \int_{B_t} \vec x \times \rho\frac{D\vec v}{Dt}\,dv = \int_{B_t} \vec x\times\vec f\,dv + \int_{\partial B_t} \vec x\times\vec t(\vec x, t, \vec n)\,ds,
 \end{equation}
-which is the integral form of the conservation of angular momentum in the spatial frame. Substituting $\vec t = \ten\sigma\vec n$, applying the divergence theorem, and cancelling the linear momentum terms shows that angular momentum is conserved if and only if the Cauchy stress tensor is symmetric:
+which is the integral form of the conservation of angular momentum in the spatial frame. Substituting $\vec t = \ten\sigma\vec n$ and writing the $i$-th component of the surface torque using the Levi-Civita symbol $\epsilon_{ijk}$ and the divergence theorem yields
+\begin{tightalign*}
+    \int_{\partial B_t} \epsilon_{ijk} x_j \sigma_{kl} n_l\,ds
+    &= \int_{B_t} \frac{\partial}{\partial x_l}\big(\epsilon_{ijk} x_j \sigma_{kl}\big)\,dv \\
+    &= \int_{B_t} \epsilon_{ijk} \delta_{jl} \sigma_{kl}\,dv + \int_{B_t} \epsilon_{ijk} x_j \frac{\partial \sigma_{kl}}{\partial x_l}\,dv \\
+    &= \int_{B_t} \epsilon_{ijk} \sigma_{kj}\,dv + \int_{B_t} \big(\vec x \times \dive\ten\sigma\big)_i\,dv.
+\end{tightalign*}
+Substituting this into~\eqref{eq:angular-momentum-integral} and cancelling $\int_{B_t} \vec x \times \big(\rho\frac{D\vec v}{Dt} - \vec f - \dive\ten\sigma\big)\,dv = \vec 0$ by linear momentum balance leaves $\int_{B_t} \epsilon_{ijk}\sigma_{kj}\,dv = 0$ for every subvolume $B_t$. By the localization theorem, $\epsilon_{ijk}\sigma_{kj} = 0$ for all $i=1,2,3$, which is equivalent to the symmetry of the Cauchy stress tensor:
 \begin{equation}
     \ten\sigma(\vec x, t) = \ten\sigma^\top(\vec x, t).
 \end{equation}
@@ -665,7 +734,7 @@ known as the \emph{elastodynamics equations}. These equations are nonlinear in $
 \begin{equation}
     -\Dive (\tenF(\vec u)\ten S(\ten E(\vec u))) = \vec f_0.
 \end{equation}
-In the small-deformation regime ($\|\vX\vec u\|\ll 1$), $\Omega_t \approx \Omega_0$, $\ten E \approx \ten \varepsilon(\vec u) = \frac{1}{2}(\nabla\vec u + (\nabla\vec u)^\top)$, and $\tenF = \ten I + \vX\vec u \approx\ten I$, so for a linear elastic material,
+In the small-deformation regime ($\|\vX\vec u\|\ll 1$), $\Omega_t \approx \Omega_0$, $\ten E \approx \ten \varepsilon(\vec u) = \frac{1}{2}(\nabla\vec u + (\nabla\vec u)^\top)$, and $\tenF = \ten I + \vX\vec u \approx\ten I$, so $J = \det(\ten I + \vX\vec u) = 1 + \Dive\vec u + \mathcal{O}(\|\vX\vec u\|^2) \approx 1$ and $\tenF^{-\top} = \ten I - (\vX\vec u)^\top + \mathcal{O}(\|\vX\vec u\|^2) \approx \ten I$. Consequently, the three stress tensors coincide to first order ($\ten P = J\ten\sigma\tenF^{-\top} \approx \ten\sigma$ and $\ten S = \tenF^{-1}\ten P \approx \ten\sigma$), and for a linear elastic material,
 \begin{equation}
     \tenF(\vec u)\ten S(\ten E(\vec u)) \approx \ten\sigma(\ten \varepsilon(\vec u)) = \lambda\tr(\ten\varepsilon(\vec u)) \ten I + 2\mu\ten\varepsilon(\vec u).
 \end{equation}
@@ -697,6 +766,37 @@ The Coleman-Noll argument is that it is always possible to construct possible pr
     \ten S = \rho_0 \frac{\partial\psi_m}{\partial\ten E},\qquad \eta_m = -\frac{\partial\psi_m}{\partial\theta_m},
 \end{equation}
 that is, from the constitutive model of the Helmholtz free energy $\psi_m$ we can derive constitutive models for $\ten S$ and $\eta_m$.
+
+Equivalently, introducing the \emph{strain energy density per unit reference volume} $\Psi(\tenF, \theta_m) \coloneqq \rho_0 \psi_m(\ten E(\tenF), \theta_m)$, the chain rule $\frac{\partial\Psi}{\partial\tenF} = \rho_0 \tenF \frac{\partial\psi_m}{\partial\ten E} = \tenF \ten S$ directly yields the \emph{hyperelastic constitutive law} for the first Piola--Kirchhoff stress tensor:
+\begin{equation}
+    \ten P = \frac{\partial \Psi(\tenF, \theta_m)}{\partial \tenF}, \qquad \rho_0 \eta_m = -\frac{\partial \Psi(\tenF, \theta_m)}{\partial \theta_m}.
+\end{equation}
+The remaining term in the Clausius--Duhem inequality is the \emph{thermal dissipation inequality} $-\frac{1}{\theta_m}\vec q_0 \cdot \vX\theta_m \ge 0$, which is satisfied unconditionally by \emph{Fourier's law}
+\begin{equation}
+    \vec q_0 = -\ten\kappa \vX\theta_m,
+\end{equation}
+where $\ten\kappa$ is a positive semi-definite thermal conductivity tensor ($\vec w^\top \ten\kappa \vec w \ge 0$ for all $\vec w \in \R^3$). Together with $e_m = \psi_m + \theta_m \eta_m$, these relations close the coupled thermomechanical PDE system for the displacement $\vec u$ and temperature $\theta_m$:
+\begin{equation}
+    \begin{aligned}
+        \rho_0 \ddot{\vec u} - \Dive\ten P(\tenF, \theta_m) &= \vec f_0, \\
+        \rho_0 \dot{e}_m - \ten P : \dot{\tenF} + \Dive\vec q_0 &= r_0.
+    \end{aligned}
+\end{equation}
+
+\paragraph{Variational principles, polyconvexity, and incompressibility in nonlinear elasticity}
+In static isothermal hyperelasticity ($\Psi = \Psi(\tenF)$), equilibrium solutions $\vec u$ correspond to stationary points (and stable equilibria to minimizers) of the total potential energy functional
+\begin{equation}
+    \Pi(\vec u) = \int_{\Omega_0} \Psi(\tenF(\vec u))\,dV - \int_{\Omega_0} \vec f_0 \cdot \vec u\,dV - \int_{\Gamma_N} \vec T_0 \cdot \vec u\,dA.
+\end{equation}
+Standard convexity of $\Psi(\tenF)$ is physically incompatible with frame indifference and buckling. In a landmark result, J.~M.~Ball (1977) showed that existence of energy minimizers holds under \emph{polyconvexity}: $\Psi(\tenF) = W(\tenF, \Cof\tenF, \det\tenF)$ where $W$ is convex in all three arguments (the deformation gradient, cofactor, and Jacobian), accompanied by appropriate coercivity and growth conditions ($\Psi(\tenF) \to +\infty$ as $\det\tenF \to 0^+$).
+
+For \emph{incompressible nonlinear elastic solids} (such as rubber or soft biological tissue), the kinematic constraint $J = \det\tenF = 1$ is enforced via a Lagrange multiplier $p$ (hydrostatic pressure), leading to the modified stress $\ten P(\tenF, p) = \frac{\partial\Psi}{\partial\tenF} - p\tenF^{-\top}$ and the nonlinear saddle-point system
+\begin{equation}
+    \begin{aligned}
+        -\Dive\left(\frac{\partial\Psi}{\partial\tenF} - p\tenF^{-\top}\right) &= \vec f_0 && \tin \Omega_0, \\
+        \det\tenF - 1 &= 0 && \tin \Omega_0.
+    \end{aligned}
+\end{equation}
 
 \paragraph{Constitutive modeling of fluids} Unlike solids, fluid stress only depends on the movement velocity. More precisely, the stress only depends on the (symmetric) strain rate tensor
 \begin{equation}
@@ -759,6 +859,14 @@ Simplifying the energy conservation equation in this Boussinesq setting, we obta
 \begin{equation}
     \rho_0 c_P\left(\frac{\partial \theta}{\partial t} + \vec v \cdot\vx\theta\right) = k\vx^2\theta + r_0.
 \end{equation}
+
+\paragraph{Other classical continuum models}
+The same conservation-law and constitutive framework generates several other canonical PDEs of mathematical physics:
+\begin{itemize}
+    \item \emph{Porous media (Darcy flow)}: In a rigid porous medium saturated with an incompressible viscous fluid under creeping flow (neglecting inertia and macroscopic viscous shear), the fluid experiences a linear drag force $\vec f_{\mathrm{drag}} = -\mu \ten K^{-1}\vec v$ proportional to the viscosity $\mu$ and inverse permeability tensor $\ten K$. Balancing drag against the pressure gradient ($\vec 0 = -\vx p - \mu \ten K^{-1}\vec v$) yields \emph{Darcy's law} $\vec v = -\frac{1}{\mu}\ten K \vx p$, which combined with incompressibility $\dive\vec v = 0$ gives the elliptic pressure equation $-\dive\big(\frac{1}{\mu}\ten K \vx p\big) = 0$.
+    \item \emph{Heat equation}: For a rigid heat-conducting solid ($\tenF = \ten I$, $\ten S : \dot{\ten E} = 0$) with linear internal energy $e_m = c_v \theta_m$ and isotropic Fourier law $\vec q_0 = -k \vX\theta_m$ ($k > 0$ constant), the first law of thermodynamics simplifies directly to the parabolic heat equation $\rho_0 c_v \dot{\theta}_m - k \Delta \theta_m = r_0$.
+    \item \emph{Advection--diffusion--reaction (ADR)}: Tracking the concentration $c(\vec x, t)$ of a chemical species carried by a velocity field $\vec v$ with diffusive flux given by Fick's law $\vec q_c = -\mathcal{D}\vx c$ ($\mathcal{D} > 0$) and volumetric reaction rate $R(c)$ yields the transport balance $\frac{\partial c}{\partial t} + \dive(\vec v c - \mathcal{D}\vx c) = R(c)$.
+\end{itemize}
 We can equip these equations with the incompressibility condition $\vx\cdot\vec v = 0$, yielding a 5-equation system for $\vec v$, $p$, and $\theta$.
 
 Other thermal and non-thermal fluid models are used in practice for biofluid modeling, atmospheric physics, and oceanography. For instance, formulating the horizontal momentum equations in a rotating (non-inertial) frame on a sphere introduces a Coriolis acceleration term $2\Omega \sin(\phi)\,\vec e_z \times \vec v$ (where $\Omega$ is Earth's angular speed and $\phi$ is latitude) and bottom drag $-k\vec v$. Depth-averaging over a thin fluid layer of free-surface perturbation $h(x,y,t)$ above mean ocean depth $H(x,y)$ (total depth $H+h$) yields the depth-averaged mass conservation equation

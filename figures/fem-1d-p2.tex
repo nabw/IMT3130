@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=0.8]
+    \begin{axis}[axis lines=middle, ymin=-0.2, ymax=1.2, xtick={-1,0,1}, xticklabels={$x_0$,$x_1$,$x_2$}, ytick={1}]
+        \addplot[blue, thick, domain=-1:1] {0.5*x*(x-1)} node[blue, pos=0.7, anchor=south, font=\small] {$\varphi_0(\xi)$};
+        \addplot[red, thick, domain=-1:1] {1-x^2} node[red, pos=0.5, anchor=south, font=\small] {$\varphi_1(\xi)$};
+        \addplot[green!60!black, thick, domain=-1:1] {0.5*x*(x+1)} node[green!60!black, pos=0.3, anchor=south, font=\small] {$\varphi_2(\xi)$};
+        \addplot[black, dashed, domain=-1:1] {1};
+    \end{axis}
+\end{tikzpicture}

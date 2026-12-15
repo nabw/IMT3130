@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=2]
+    % Right-handed 3D axes (e1 out-left, e2 right, e3 up: e1 x e2 = e3)
+    \draw[->, thick] (0,0,0) -- (0,0,1.5) node[below left] {$\boldsymbol{e}_1$};
+    \draw[->, thick] (0,0,0) -- (1.5,0,0) node[right] {$\boldsymbol{e}_2$};
+    \draw[->, thick] (0,0,0) -- (0,1.5,0) node[above] {$\boldsymbol{e}_3$};
+
+    % Faces
+    \draw[fill=gray!20, opacity=0.7] (0,0,0) -- (1,0,0) -- (0,0,1) -- cycle; % Bottom
+    \draw[fill=gray!40, opacity=0.7] (0,0,0) -- (1,0,0) -- (0,1,0) -- cycle; % Back
+    \draw[fill=gray!60, opacity=0.7] (0,0,0) -- (0,1,0) -- (0,0,1) -- cycle; % Left
+
+    % Slanted face
+    \draw[fill=blue!20, opacity=0.8, thick] (1,0,0) -- (0,1,0) -- (0,0,1) -- cycle;
+
+    % Normal vector
+    \draw[->, ultra thick, blue] (0.33,0.33,0.33) -- (0.8,0.8,0.8) node[right] {$\boldsymbol{n}, A$};
+\end{tikzpicture}

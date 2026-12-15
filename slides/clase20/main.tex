@@ -35,12 +35,12 @@
     \textbf{Kinematics:} We define the \textbf{rate of deformation tensor} $D$ as the symmetric part of the velocity gradient:
     $$ D = \frac{1}{2}(\nabla_{\bm{x}} \bm{v} + (\nabla_{\bm{x}} \bm{v})^T) $$
     
-    The total power exerted on $B_t$ by body forces $\bm{f}$ and surface tractions $\bm{t} = \bm{\sigma}\bm{n}$ is:
-    $$ \mathcal{P}(t) = \int_{B_t} \rho \bm{f} \cdot \bm{v} \, dv + \int_{\partial B_t} \bm{t} \cdot \bm{v} \, ds $$
+    The total power exerted on $B_t$ by body forces $\bm{b}$ (per unit mass) and surface tractions $\bm{t} = \bm{\sigma}\bm{n}$ is:
+    $$ \mathcal{P}(t) = \int_{B_t} \rho \bm{b} \cdot \bm{v} \, dv + \int_{\partial B_t} \bm{t} \cdot \bm{v} \, ds $$
     
-    Applying the divergence theorem and Cauchy Stress Theorem to the boundary integral:
+    Since $\bm{\sigma}$ is symmetric (Cons. Angular Momentum), $(\bm{\sigma}\bm{n})\cdot\bm{v} = (\bm{\sigma}\bm{v})\cdot\bm{n}$. Applying the divergence theorem and Cauchy Stress Theorem to the boundary integral:
     $$\int_{\partial B_t} \vec t \cdot \vec v\,ds =  \int_{\partial B_t} (\bm{\sigma}\bm{n}) \cdot \bm{v} \, ds = \int_{B_t} \text{div}_{\bm{x}}(\bm{\sigma} \bm{v}) \, dv = \int_{B_t} (\text{div}_{\bm{x}} \bm{\sigma} \cdot \bm{v} + \bm{\sigma} : \nabla_{\bm{x}} \bm{v}) \, dv $$
-    Since the Cauchy stress $\bm{\sigma}$ is symmetric (Cons. Angular Momentum), $\bm{\sigma} : \nabla_{\bm{x}} \bm{v} = \bm{\sigma} : D$.
+    Again by symmetry of $\bm{\sigma}$, $\bm{\sigma} : \nabla_{\bm{x}} \bm{v} = \bm{\sigma} : D$.
 \end{frame}
 
 \begin{frame}{The Kinetic Energy Theorem}
@@ -48,29 +48,29 @@
     
     \vspace{0.2cm}
     \textbf{Step 1: Momentum Equation.} Start with the strong form of linear momentum:
-    $$ \rho \dot{\bm{v}} = \text{div}_{\bm{x}} \bm{\sigma} + \rho \bm{f} $$
+    $$ \rho \dot{\bm{v}} = \text{div}_{\bm{x}} \bm{\sigma} + \rho \bm{b} $$
     
     \textbf{Step 2: Inner Product.} Take the dot product with $\bm{v}$ and integrate over $B_t$:
-    $$ \int_{B_t} \rho \dot{\bm{v}} \cdot \bm{v} \, dv = \int_{B_t} \text{div}_{\bm{x}} \bm{\sigma} \cdot \bm{v} \, dv + \int_{B_t} \rho \bm{f} \cdot \bm{v} \, dv $$
+    $$ \int_{B_t} \rho \dot{\bm{v}} \cdot \bm{v} \, dv = \int_{B_t} \text{div}_{\bm{x}} \bm{\sigma} \cdot \bm{v} \, dv + \int_{B_t} \rho \bm{b} \cdot \bm{v} \, dv $$
     
     \textbf{Step 3: Transport and Substitution.} 
     Notice that $\rho \dot{\bm{v}} \cdot \bm{v} = \rho \frac{D}{Dt}(\frac{1}{2}\|\bm{v}\|^2)$. Using the divergence expansion from the previous slide, we rearrange to find:
-    $$ \frac{D K(t)}{Dt} = \underbrace{\int_{B_t} \rho \bm{f} \cdot \bm{v} \, dv + \int_{\partial B_t} \bm{t} \cdot \bm{v} \, ds}_{\mathcal{P}(t)} - \int_{B_t} \bm{\sigma} : D \, dv = \mathcal P(t) - \int_{B_t}\ten\sigma : \ten D. $$
+    $$ \frac{d K(t)}{dt} = \underbrace{\int_{B_t} \rho \bm{b} \cdot \bm{v} \, dv + \int_{\partial B_t} \bm{t} \cdot \bm{v} \, ds}_{\mathcal{P}(t)} - \int_{B_t} \bm{\sigma} : D \, dv = \mathcal P(t) - \int_{B_t}\ten\sigma : \ten D \, dv. $$
     
     $\Rightarrow$ The rate of kinetic energy is mechanical power \textit{minus} the internal stress power.
 \end{frame}
 
 \begin{frame}{First Law: Eulerian Derivation}
     \textbf{Physical Law:} The rate of total energy equals the mechanical power plus the thermal power $\dot{Q}(t)$:
-    $$ \frac{D}{Dt}(K(t) + U(t)) = \mathcal{P}(t) + \dot{Q}(t) $$
+    $$ \frac{d}{dt}(K(t) + U(t)) = \mathcal{P}(t) + \dot{Q}(t) $$
     where internal energy $U$ and thermal power $\dot{Q}$ are defined by:
     \begin{itemize}
         \item $U(t) = \int_{B_t} \rho e \, dv \quad$ ($e$: specific internal energy)
         \item $\dot{Q}(t) = \int_{B_t} r \, dv - \int_{\partial B_t} \bm{q} \cdot \bm{n} \, ds \quad$ ($r$: volumetric heat source, $\bm{q}$: heat flux vector)
     \end{itemize}
     
-    Substitute the Kinetic Energy Theorem ($\frac{DK}{Dt} = \mathcal{P} - \int \bm{\sigma}:D$) into the First Law: 
-    $$ \frac{D U(t)}{Dt} = \int_{B_t} \bm{\sigma} : D \, dv + \dot{Q}(t) $$
+    Substitute the Kinetic Energy Theorem ($\frac{dK}{dt} = \mathcal{P} - \int_{B_t} \bm{\sigma}:D\,dv$) into the First Law: 
+    $$ \frac{d U(t)}{dt} = \int_{B_t} \bm{\sigma} : D \, dv + \dot{Q}(t) $$
     
     Apply Reynolds transport to $U(t)$ and the divergence theorem to $\dot{Q}(t)$, then localize:
     $$ \rho \dot{e} = \bm{\sigma} : D - \text{div}_{\bm{x}} \bm{q} + r \qquad\text{in $\Omega_t$}.$$
@@ -98,7 +98,7 @@
 
 \begin{frame}{The Clausius-Duhem Inequality}
     \textbf{Physical Postulate:} For any \emph{closed system}, the rate of change of entropy must exceed the entropy supplied by heat sources and fluxes.
-    $$ \frac{D}{Dt} \int_{B_t} \rho \eta \, dv \ge \int_{B_t} \frac{r}{\theta} \, dv - \int_{\partial B_t} \frac{1}{\theta} \bm{q} \cdot \bm{n} \, ds $$
+    $$ \frac{d}{dt} \int_{B_t} \rho \eta \, dv \ge \int_{B_t} \frac{r}{\theta} \, dv - \int_{\partial B_t} \frac{1}{\theta} \bm{q} \cdot \bm{n} \, ds $$
     \begin{itemize}
         \item $\eta(\bm{x}, t)$: Entropy per unit mass.
         \item $\theta(\bm{x}, t) > 0$: Absolute temperature.
@@ -165,7 +165,7 @@
 
     \vspace{0.2cm}
     Let $\Psi(F, \theta_m) = \rho_0 \hat \psi(\ten E(\ten F), \theta_m)$ be the \textbf{strain energy density} per unit reference volume. By the chain rule and $\ten E = \frac 1 2 (\ten F^T\ten F - \ten I)$:
-    $$ \frac{\partial \Psi}{\partial F} = \rho_0 \frac{\partial \psi_m}{\partial E} : \frac{\partial E}{\partial F} = \ten F \ten S = \ten P $$
+    $$ \frac{\partial \Psi}{\partial \ten F} = \rho_0 \frac{\partial \hat{\psi}}{\partial \ten E} : \frac{\partial \ten E}{\partial \ten F} = \ten F \ten S = \ten P $$
 
     \vspace{0.2cm}
     since $\ten P = \ten F \ten{S}$ by definition. We thus obtained: 
@@ -196,7 +196,7 @@
     \textbf{Governing PDEs (4 Equations):}
     \begin{align*}
         \rho_0 \ddot{\bm{u}} - \text{Div}_{\bm{X}} \ten P(\nabla_{\bm{X}} \bm{u}, \theta_m) &= \rho_0 \bm{b}_0 \tag{Linear Momentum (3)} \\
-        \rho_0 \dot{e}_m(\nabla_{\bm{X}} \bm{u}, \theta_m) + \text{Div}_{\bm{X}} \bm{q}_0(\theta_m) - \ten P : \dot{\ten F} &= \rho_0 r_0 \tag{Energy (1)}
+        \rho_0 \dot{e}_m(\nabla_{\bm{X}} \bm{u}, \theta_m) + \text{Div}_{\bm{X}} \bm{q}_0(\theta_m) - \ten P : \dot{\ten F} &= r_0 \tag{Energy (1)}
     \end{align*}
 
     \textbf{Constitutive Closure:}
@@ -213,7 +213,7 @@
 
 \begin{frame}{Variational Principles and Energy Minimization}
     For purely mechanical, isothermal hyperelasticity, the system reduces to minimizing:
-    $$ \Pi(\bm{u}) = \int_{\Omega_0} \Psi(\nabla_{\bm{X}} \bm{u}) \, dV - \int_{\Omega_0} \rho_0 \bm{b}_0 \cdot \bm{u} \, dV - \int_{\partial \Omega_N} \bm{t}_0 \cdot \bm{u} \, dA $$
+    $$ \Pi(\bm{u}) = \int_{\Omega_0} \Psi(\ten F(\bm{u})) \, dV - \int_{\Omega_0} \rho_0 \bm{b}_0 \cdot \bm{u} \, dV - \int_{\partial \Omega_N} \bm{t}_0 \cdot \bm{u} \, dA $$
     The Euler-Lagrange equations of $\delta \Pi(\bm{u}) = 0$ yield the strong form of linear momentum.
 
     \vspace{0.3cm}
@@ -239,7 +239,7 @@
     \end{itemize}
 
     \textbf{Resulting Model:}
-    $$ \rho \ddot{\bm{u}} - \text{div} (\mathbb{C} \bm{\varepsilon}(\bm{u})) = \bm{b} $$
+    $$ \rho \ddot{\bm{u}} - \text{div} (\mathbb{C} : \bm{\varepsilon}(\bm{u})) = \rho \bm{b} $$
 \end{frame}
 
 \begin{frame}{Model 2: Incompressible Non-Linear Elasticity}
@@ -252,9 +252,9 @@
         \item \textbf{Lagrange Multipliers:} The kinematic constraint is enforced variationally by introducing a scalar field $p$ (the hydrostatic pressure) such that $P = \frac{\partial \Psi}{\partial F} - p F^{-T}$.
     \end{itemize}
 
-    \textbf{Resulting Model (Saddle Point Problem):}
+    \textbf{Resulting Model (Saddle Point Problem, with $\bm{\varphi}(\bm{X}) = \bm{X} + \bm{u}(\bm{X})$ and $\ten F = \nabla_{\bm{X}} \bm{\varphi}$):}
     \begin{align*}
-        \rho_0 \ddot{\bm{u}} - \text{Div}_{\bm{X}} \left( \frac{\partial \Psi}{\partial F} - p F^{-T} \right) &= \rho_0 \bm{b}_0 \\
+        \rho_0 \ddot{\bm{u}} - \text{Div}_{\bm{X}} \left( \frac{\partial \Psi}{\partial \ten F} - p \ten F^{-\top} \right) &= \rho_0 \bm{b}_0 \\
         \det(\nabla_{\bm{X}} \bm{\varphi}) &= 1
     \end{align*}
 \end{frame}
@@ -285,7 +285,7 @@
     \textbf{Hypotheses:}
     \begin{itemize}
         \item \textbf{Creeping Flow:} Velocity is extremely low. Inertial and advective terms are negligible ($\rho \frac{D\bm{v}}{Dt} \approx \bm{0}$).
-        \item \textbf{Dominant Drag:} The viscous interaction with the porous matrix overwhelms internal fluid shearing ($\mu \Delta \bm{v} \approx \bm{0}$). The drag force is linearly proportional to velocity: $\bm{f}_{drag} = - \mu K^{-1} \bm{v}$ (where $K$ is permeability).
+        \item \textbf{Dominant Drag:} The viscous interaction with the porous matrix overwhelms internal fluid shearing ($\mu \Delta \bm{v} \approx \bm{0}$). The drag force is linearly proportional to velocity: $\bm{f}_{\mathrm{drag}} = -\frac{\mu}{K} \bm{v}$ (where $K > 0$ is the scalar permeability).
         \item \textbf{Incompressibility:} $\nabla \cdot \bm{v} = 0$.
     \end{itemize}
 
@@ -303,7 +303,7 @@
     \begin{itemize}
         \item \textbf{Rigid Solid:} The body is at rest and undeformed ($\bm{v} = \bm{0}$, $E = 0$). The stress power identically vanishes ($\bm{S} : \dot{E} = 0$).
         \item \textbf{Caloric Equation of State:} Internal energy is strictly proportional to temperature via constant specific heat capacity $c_v$ ($e_m = c_v \theta_m$).
-        \item \textbf{Fourier's Law:} Heat flux opposes the temperature gradient ($\bm{q}_0 = -k \nabla \theta_m$).
+        \item \textbf{Fourier's Law:} Constant isotropic conductivity $\bm{\kappa} = k\ten I$, so $\bm{q}_0 = -k \nabla_{\bm{X}} \theta_m$.
     \end{itemize}
 
     \textbf{Resulting Model:}
@@ -325,7 +325,5 @@
     \textbf{Resulting Model:}
     $$ \partial_t c + \nabla \cdot (\bm{v} c) - \nabla \cdot (\mathcal{D} \nabla c) = R(c) $$
 \end{frame}
-
-\end{document}
 
 \end{document}

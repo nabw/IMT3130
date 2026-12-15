@@ -37,9 +37,9 @@
 \end{frame}
 
 \begin{frame}{Time Discretization via Quadrature}
-    Integrate the semi-discrete equation over  $(t_n, t_{n+1})$.  Using $x(t_n) \approx x^n$, this yields an exact relation:
+    Integrate the semi-discrete equation over $(t_n, t_{n+1})$. Using $x_h(t_n) \approx x_h^n$, this yields an exact relation:
     \[
-        x^{n+1} - x^n + \int_{t_n}^{t_{n+1}} A_h x_h(s) ds = \int_{t_n}^{t_{n+1}} f_h(s) ds
+        x_h^{n+1} - x_h^n + \int_{t_n}^{t_{n+1}} A_h x_h(s) ds = \int_{t_n}^{t_{n+1}} f_h(s) ds
     \]
     The choice of time-stepping scheme is entirely determined by how we approximate 
     $$\int_{t_n}^{t_{n+1}} A_h x_h(s) ds$$ 
@@ -66,7 +66,7 @@
 \begin{frame}{The $\theta$-Method Generalization}
     A natural generalization of these three schemes is the $\theta$-method. For a fixed parameter $\theta \in [0, 1]$:
     \[
-        \int A_h x_h(s) ds \approx \theta \Delta t A_h x_h^{n+1} + (1 - \theta) \Delta t A_h x_h^n 
+        \int_{t_n}^{t_{n+1}} A_h x_h(s) ds \approx \theta \Delta t A_h x_h^{n+1} + (1 - \theta) \Delta t A_h x_h^n 
     \]
     \vspace{0.3cm}
     \begin{itemize}
@@ -95,13 +95,13 @@
     \]
     \textbf{1. Explicit Scheme:}
     \[
-        u^{n+1} = (1 - c\Delta t)u^n \implies |u^{n+1}| \le |1 - c\Delta t| |u^n| 
+        u^{n+1} = (1 - c\Delta t)u^n \implies |u^{n+1}| = |1 - c\Delta t| |u^n| 
     \]
-    The scheme is conditionally stable ($|1 - c\Delta t| < 1$) if $c > 0$ and $\Delta t < \frac{2}{c}$.
+    The scheme is conditionally stable ($|1 - c\Delta t| \le 1$) if $c > 0$ and $\Delta t \le \frac{2}{c}$.
     
     \textbf{2. Implicit Scheme:}
     \[
-        (1 + c\Delta t)u^{n+1} = u^n \implies |u^{n+1}| \le \left| \frac{1}{1 + c\Delta t} \right| |u^n| 
+        (1 + c\Delta t)u^{n+1} = u^n \implies |u^{n+1}| = \left| \frac{1}{1 + c\Delta t} \right| |u^n| 
     \]
     If $c > 0$, then $1 + c\Delta t > 1$, meaning the method is unconditionally stable.
 \end{frame}
@@ -111,11 +111,11 @@
     \[
         (1 + \theta c \Delta t)u^{n+1} = (1 - (1-\theta)c\Delta t)u^n 
     \]
-    This gives the amplification bound:
+    This gives the amplification relation:
     \[
-        |u^{n+1}| \le \left| \frac{1 - (1-\theta)c\Delta t}{1 + \theta c\Delta t} \right| |u^n| 
+        |u^{n+1}| = \left| \frac{1 - (1-\theta)c\Delta t}{1 + \theta c\Delta t} \right| |u^n| 
     \]
-    \textbf{Conclusions:}
+    \textbf{Conclusions (for $c > 0$):}
     \begin{itemize}
         \item If $\theta \ge 1/2$, the fraction is bounded by 1, making the method \textbf{unconditionally stable}.
         \item If $\theta < 1/2$, stability requires a small $\Delta t$, meaning it is \textbf{conditionally stable}.
@@ -144,7 +144,7 @@
     \[
         \frac{u_j^{n+1} - u_j^n}{\Delta t} + \frac{1}{h^2}(-u_{j+1}^n + 2u_j^n - u_{j-1}^n) = 0 
     \]
-    We introduce the ansatz $u_j^{n+1} = g(\xi) u_j^n = g(\xi) e^{i\xi(jh)}$. Substituting this into the scheme:
+    We introduce the ansatz $u_j^n = e^{i\xi(jh)}$ and $u_j^{n+1} = g(\xi) u_j^n = g(\xi) e^{i\xi(jh)}$. Substituting this into the scheme:
     \[
         g(\xi) e^{i\xi jh} = e^{i\xi jh} - \frac{\Delta t}{h^2} \left( -e^{i\xi(j-1)h} + 2e^{i\xi jh} - e^{i\xi(j+1)h} \right) 
     \]
@@ -154,13 +154,13 @@
     Dividing the entire equation by $e^{i\xi j h}$, we isolate $g(\xi)$:
     \begin{align*}
         g(\xi) &= 1 + \frac{\Delta t}{h^2}(e^{-i\xi h} + e^{i\xi h} - 2)  \\
-               &= 1 + \frac{\Delta t}{h^2}(2\cos(\xi h) - 2) \quad \text{( Euler's formula)}  \\
+               &= 1 + \frac{\Delta t}{h^2}(2\cos(\xi h) - 2) \quad \text{(Euler's formula)}  \\
                &= 1 - \frac{2\Delta t}{h^2}(1 - \cos(\xi h)) 
     \end{align*}
     For the scheme to be stable, we require $|g(\xi)| \le 1$ for all wave numbers $\xi$.
 \end{frame}
 
-\begin{frame}{Deriving the Stability Condition (CFL)}
+\begin{frame}{Deriving the Stability Condition}
     Since $\cos(\xi h) \in [-1, 1]$, the term $(1 - \cos(\xi h))$ ranges from $0$ to $2$. This yields two bounds for $g(\xi)$:
     
     \vspace{0.3cm}
@@ -176,19 +176,14 @@
     For stability, we must enforce $-1 \le g(\xi)$.
 \end{frame}
 
-\begin{frame}{Deriving the Stability Condition (CFL)}
+\begin{frame}{Stability Condition for the 1D Heat Equation}
     Solving the inequality for the lower bound:
     \begin{align*}
         1 - \frac{4\Delta t}{h^2} &\ge -1  \\
         2 &\ge \frac{4\Delta t}{h^2}  \\
         \Delta t &\le \frac{h^2}{2} 
     \end{align*}
-    This final inequality is the stability threshold for the explicit finite difference scheme of the heat equation. If the time step exceeds this upper bound, the amplification factor grows beyond $1$, and the numerical solution becomes unconditionally unstable.
+    This final inequality is the stability threshold for the explicit finite difference scheme of the heat equation. If the time step exceeds this upper bound, $|g(\xi)| > 1$, and the numerical solution becomes unstable.
 \end{frame}
 
-\end{document}
-
-\begin{frame}
-    \maketitle
-\end{frame}
 \end{document}

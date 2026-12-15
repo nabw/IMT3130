@@ -48,7 +48,13 @@ This space can be used in conjunction with Galerkin methods to approximate one-d
 \begin{equation}
     \varphi_i(x) = \begin{cases} \frac{x - x_{i-1}}{h_{i-1}} & \text{if } x \in I_{i-1}, \\ \frac{x_{i+1} - x}{h_i} & \text{if } x \in I_i, \\ 0 & \text{otherwise}, \end{cases}
 \end{equation}
-with obvious modifications if $i = 0$ or $N+1$. Clearly, $\varphi_i \in P_h^1$. These functions are often called \emph{hat functions} in reference to the shape of their graph.
+with obvious modifications if $i = 0$ or $N+1$. Clearly, $\varphi_i \in P_h^1$. These functions are often called \emph{hat functions} in reference to the shape of their graph, as shown in Figure~\ref{fig:fem-1d-hat}.
+\begin{figure}[ht!]
+    \centering
+    \input{figures/fem-1d-hat.tex}
+    \caption{A one-dimensional $\mathbb{P}_1$ hat function $\varphi_i$ supported on $[x_{i-1}, x_{i+1}]$ and attaining the value $1$ at node $x_i$.}
+    \label{fig:fem-1d-hat}
+\end{figure}
 \begin{lemma}\label{lemma:hatbasis}
     The set $\{\varphi_0, \dots, \varphi_{N+1}\}$ is a basis for $P_h^1$.
     \begin{proof}
@@ -87,6 +93,15 @@ Now we connect the polynomial approximation space we just defined with the Sobol
         It is clear that $w_h\in L^2(\Omega)$, and thus by definition we conclude $v_h\in H^1(\Omega)$.
     \end{proof}
 \end{lemma}
+\begin{figure}[ht!]
+    \centering
+    \input{figures/fem-1d-piecewise-linear.tex}
+    \caption{A continuous piecewise linear approximation $u_h \in P_h^1$ (left) of a smooth function (dashed) and its piecewise constant weak derivative $u_h' \in L^2(\Omega)$ (right).}
+    \label{fig:fem-1d-piecewise-linear}
+\end{figure}
+\begin{remark}[Non-conformity in $H^2(\Omega)$]
+    As illustrated in Figure~\ref{fig:fem-1d-piecewise-linear}, the first derivative $u_h'$ of a function $u_h \in P_h^1$ is piecewise constant with jump discontinuities at the interior mesh nodes. Consequently, its second distributional derivative $u_h''$ consists of a linear combination of Dirac deltas supported at the nodes, so $u_h'' \notin L^2(\Omega)$ and $P_h^1 \not\subset H^2(\Omega)$. This is a key reason why second-order elliptic PDEs are discretized in weak form (requiring only $H^1$ conformity) rather than in strong form.
+\end{remark}
 We now characterize the properties of the interpolation operator. 
 \begin{lemma}\label{lemma:cont1D}
     $I_h^1$ is a linear continuous mapping from $H^1(\Omega)$ to $H^1(\Omega)$, and $\|I_h^1\|_{\mathcal{L}(H^1(\Omega);H^1(\Omega))}$ is uniformly bounded with respect to $h$.
@@ -217,6 +232,21 @@ where $\hat{\xi}_m = \frac{m}{k}$. Let $\{\hat{\mathcal{L}}_0^k, \dots, \hat{\ma
 \begin{equation}
     \mathcal{I}_{\hat{K}}^k: C(\hat{K}) \ni \hat{v} \mapsto \sum_{m=0}^k \hat{\sigma}_m(\hat{v}) \hat{\theta}_m.
 \end{equation}
+\example{
+    On the symmetric reference interval $\hat{K} = [-1, 1]$ with quadratic polynomials $\mathbb{P}_2$ and equispaced nodes $x_0 = -1$, $x_1 = 0$, $x_2 = 1$, the three nodal Lagrange shape functions are
+    \begin{equation*}
+        \varphi_0(\xi) = \frac{1}{2}\xi(\xi - 1), \qquad
+        \varphi_1(\xi) = 1 - \xi^2, \qquad
+        \varphi_2(\xi) = \frac{1}{2}\xi(\xi + 1),
+    \end{equation*}
+    which satisfy $\varphi_i(x_j) = \delta_{ij}$ and the partition-of-unity identity $\sum_{i=0}^2 \varphi_i(\xi) = 1$, as shown in Figure~\ref{fig:fem-1d-p2}.
+}
+\begin{figure}[ht!]
+    \centering
+    \input{figures/fem-1d-p2.tex}
+    \caption{Quadratic ($\mathbb{P}_2$) Lagrange shape functions on the reference interval $[-1,1]$ with nodes $x_0 = -1$, $x_1 = 0$, $x_2 = 1$, together with their unit sum (dashed).}
+    \label{fig:fem-1d-p2}
+\end{figure}
 $\{\hat{K}, \hat{P}, \hat{\Sigma}\}$ is called the \emph{reference finite element} and $\mathcal{I}_{\hat{K}}^k$ the \emph{reference interpolation operator}. For $i \in \{0, \dots, N\}$, consider the affine transformations
 \begin{equation}
     T_i: \hat{K} \ni t \mapsto x = x_i + th_i \in I_i.
@@ -391,7 +421,25 @@ where $a_j$ is an arbitrary vertex in $F_i$ (the definition of $\lambda_i$ is cl
 \end{equation}
 See~\cite[Exercise 1.4]{ern2004theory} for further properties in dimension 2 and 3.
 
-\example{In the unit simplex, $\lambda_0 = 1 - x_1 - x_2$, $\lambda_1 = x_1$, and $\lambda_2 = x_2$ in dimension 2, and $\lambda_0 = 1 - x_1 - x_2 - x_3$, $\lambda_1 = x_1$, $\lambda_2 = x_2$, $\lambda_3 = x_3$ in dimension 3.}
+\example{In the unit simplex, $\lambda_0 = 1 - x_1 - x_2$, $\lambda_1 = x_1$, and $\lambda_2 = x_2$ in dimension 2 (Figure~\ref{fig:fem-ref-triangle}), and $\lambda_0 = 1 - x_1 - x_2 - x_3$, $\lambda_1 = x_1$, $\lambda_2 = x_2$, $\lambda_3 = x_3$ in dimension 3.}
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/fem-ref-triangle.tex}
+        \caption{Reference unit triangle $\hat{K}$.}
+        \label{fig:fem-ref-triangle}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/fem-2d-p1-triangle.tex}
+        \caption{$\mathbb{P}_1$ Lagrange vertex nodes on $K$.}
+        \label{fig:fem-2d-p1-triangle}
+    \end{subfigure}
+    \caption{The 2D reference unit simplex $\hat{K}$ with barycentric coordinates and the $\mathbb{P}_1$ simplicial Lagrange finite element with vertex degrees of freedom.}
+    \label{fig:fem-2d-simplices}
+\end{figure}
 
 \paragraph{\texorpdfstring{The polynomial space $\mathbb{P}_k$}{The polynomial space Pk}} Let $x = (x_1, \dots, x_d)$ and let $\mathbb{P}_k$ be the space of polynomials in the variables $x_1, \dots, x_d$, with real coefficients and of global degree at most $k$,
 \begin{equation}
@@ -412,7 +460,7 @@ One readily verifies that $\mathbb{P}_k$ is a vector space of dimension
     \end{proof}
 \end{lemma}
 
-For $k=1$, the $(d+1)$ local shape functions are the barycentric coordinates
+For $k=1$, the $(d+1)$ local shape functions are the barycentric coordinates (see Figure~\ref{fig:fem-2d-p1-triangle} in 2D)
 \begin{equation}
     \theta_i = \lambda_i, \quad 0 \le i \le d.
 \end{equation}
@@ -448,13 +496,46 @@ For $1 \le i \le d$, set $\xi_{i,l} = c_i + \frac{l}{k}(d_i - c_i)$, $0 \le l \l
 \begin{equation*}
     \theta_{i_1 \dots i_d}(x) = \mathcal{L}_{1,i_1}^k(x_1) \dots \mathcal{L}_{d,i_d}^k(x_d), \quad 0 \le i_1, \dots, i_d \le k.
 \end{equation*}
+In particular, for the 2D bilinear element $\mathbb{Q}_1$ on the unit square $K = [0,1]^2$ (Figure~\ref{fig:fem-2d-q1-square}), the four nodal shape functions are
+\begin{equation*}
+    \varphi_1(x,y) = (1-x)(1-y), \quad \varphi_2(x,y) = x(1-y), \quad \varphi_3(x,y) = xy, \quad \varphi_4(x,y) = (1-x)y.
+\end{equation*}
+\begin{figure}[ht!]
+    \centering
+    \input{figures/fem-2d-q1-square.tex}
+    \caption{The 2D bilinear ($\mathbb{Q}_1$) Lagrange element on the unit square $K = [0,1]^2$ with vertex degrees of freedom.}
+    \label{fig:fem-2d-q1-square}
+\end{figure}
 
 \section{\texorpdfstring{Finite elements in $H(\dive)$ and $H(\curl)$}{Finite elements in H(div) and H(curl)}}\label{sec:finite-elements-Hdiv-Hcurl}
 \paragraph{\texorpdfstring{$H(\dive)$:}{H(div):}} For $k\geq 1$, consider the local polynomial space in $\R^d$ given by
 \begin{equation}
     D_k = [\mathbb{P}_{k-1}]^d \oplus \widetilde{\mathbb{P}}_{k-1} \vec x,
 \end{equation}
-where $\vec x$ is the position vector, and $\widetilde{\mathbb{P}}_m$ denotes the space of homogeneous\footnote{A homogeneous polynomial is one whose non-zero terms all have the same total degree, such as $x^2 + xy$.} polynomials of degree exactly $m$. When $k=1$, $D_1$ has $d+1$ degrees of freedom on a triangle or tetrahedron, characterized by the integral moments of the normal component on its $d+1$ facets. These elements are known as \emph{Raviart-Thomas elements}. Given a shape-regular triangulation $\T_h$ of $\Omega$, this defines the $H(\dive;\Omega)$-conforming space
+where $\vec x$ is the position vector, and $\widetilde{\mathbb{P}}_m$ denotes the space of homogeneous\footnote{A homogeneous polynomial is one whose non-zero terms all have the same total degree, such as $x^2 + xy$.} polynomials of degree exactly $m$. When $k=1$, $D_1$ (also denoted $RT_0$ in 0-based indexing) has $d+1$ degrees of freedom on a triangle or tetrahedron, characterized by the integral moments of the normal component on its $d+1$ facets, $\sigma_i(\vec v) = \int_{e_i} \vec v \cdot \vec n_i\,ds$ (Figure~\ref{fig:fem-rt0-triangle}). These elements are known as \emph{Raviart-Thomas elements}. Why are normal fluxes the natural degrees of freedom? For a piecewise smooth vector field $\vec u_h$ on a triangulation $\T_h$, integration by parts against any $\phi \in C_0^\infty(\Omega)$ yields
+\begin{equation*}
+    -\int_\Omega \vec u_h \cdot \grad \phi\,dx = \sum_{K\in\T_h} \int_K (\dive \vec u_h)\phi\,dx - \sum_{F\in\mathcal{F}_h^i} \int_F [\![ \vec u_h \cdot \vec n ]\!] \phi\,ds,
+\end{equation*}
+where $\mathcal{F}_h^i$ is the set of interior facets and $[\![ \vec u_h \cdot \vec n ]\!]$ is the jump of the normal component across $F$. Hence $\vec u_h \in H(\dive;\Omega)$ if and only if its normal flux $\vec u_h \cdot \vec n$ is continuous across every interior facet (Figure~\ref{fig:fem-rt0-continuity}). Moreover, for $\vec v \in D_1$ ($\vec v(\vec x) = \vec a + b\vec x$), $\vec v \cdot \vec n_i$ is constant on each facet $e_i$; if all facet fluxes vanish, the divergence theorem gives $b|K| = \int_K \dive \vec v\,dx = \sum_i \int_{e_i} \vec v\cdot\vec n_i\,ds = 0$, whence $b = 0$ and $\vec a \cdot \vec n_i = 0$ for $d+1$ normals spanning $\R^d$, proving $\vec v = \vec 0$ (unisolvence).
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/fem-rt0-triangle.tex}
+        \caption{Normal-flux DOFs on a triangle.}
+        \label{fig:fem-rt0-triangle}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/fem-rt0-continuity.tex}
+        \caption{Normal continuity across a shared edge.}
+        \label{fig:fem-rt0-continuity}
+    \end{subfigure}
+    \caption{Lowest-order Raviart--Thomas ($RT_0 / D_1$) finite element in 2D: normal-flux degrees of freedom and inter-element continuity ensuring $H(\dive;\Omega)$ conformity.}
+    \label{fig:fem-rt0}
+\end{figure}
+Given a shape-regular triangulation $\T_h$ of $\Omega$, this defines the $H(\dive;\Omega)$-conforming space
 \begin{equation}
     W_h = \left\{ \vec u_h \in H(\dive; \Omega):  \vec u_h|_K \in D_k , \forall K \in \T_h \right\}.
 \end{equation}
@@ -483,7 +564,30 @@ Given a tetrahedralization $\T_h$ of $\Omega$, we obtain the $H(\curl;\Omega)$-c
 \begin{equation}
     V_h = \left\{ \vec u_h \in H(\curl;\Omega): \vec u_h|_K \in R_k, \forall K\in \T_h\right\},
 \end{equation}
-which enjoys the following interpolation properties:
+In two dimensions, the lowest-order N\'ed\'elec edge element (denoted $N_0$) on a triangle $K$ is the 3-dimensional space
+\begin{equation*}
+    N_0(K) = [\mathbb{P}_0]^2 \oplus \begin{pmatrix} -y \\ x \end{pmatrix}\mathbb{P}_0 = \left\{ \vec a + b \begin{pmatrix} -y \\ x \end{pmatrix} : \vec a \in \R^2,\; b \in \R \right\},
+\end{equation*}
+equipped with the edge-circulation degrees of freedom $\sigma_i(\vec v) = \int_{e_i} \vec v \cdot \vec \tau_i\,ds$ along the three edges $e_i$ of $K$ (Figure~\ref{fig:fem-n0-triangle}). Analogously to the $H(\dive)$ case, integrating by parts against smooth test functions (via Stokes' theorem) shows that a piecewise smooth field $\vec u_h$ belongs to $H(\curl;\Omega)$ if and only if its tangential component $\vec u_h \cdot \vec \tau$ is continuous across shared interior edges/faces (Figure~\ref{fig:fem-n0-continuity}).
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/fem-n0-triangle.tex}
+        \caption{Tangential-circulation DOFs on a triangle.}
+        \label{fig:fem-n0-triangle}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/fem-n0-continuity.tex}
+        \caption{Tangential continuity across a shared edge.}
+        \label{fig:fem-n0-continuity}
+    \end{subfigure}
+    \caption{Lowest-order N\'ed\'elec ($N_0$) finite element in 2D: tangential-circulation degrees of freedom and inter-element continuity ensuring $H(\curl;\Omega)$ conformity.}
+    \label{fig:fem-n0}
+\end{figure}
+The 3D space $V_h$ enjoys the following interpolation properties:
 \begin{theorem}[$H(\curl)$ interpolation] \phantom{.}
     \begin{itemize}
         \item Consider $\delta>0$ and $s\in [1/2+\delta, k]$. If $\vec u\in\vec H^s(\Omega)$ with $\curl\vec u \in \vec H^s(\Omega)$, there exist a constant $C>0$ and a canonical interpolation operator $\vec r_h$ into $V_h$ such that 
@@ -523,16 +627,13 @@ For sufficiently smooth functions ($\delta>0$ in $\R^3$), these four spaces form
         W &= \{ \vec w \in \vec H^{1/2+\delta}(\Omega): \dive \vec w \in L^2(\Omega) \},
     \end{aligned}
 \end{equation}
-we obtain the commuting diagram:
-\begin{center} 
-    \begin{tabular}{ccccccc}
-    $H^1(\Omega)$ & $\xrightarrow{\quad\nabla\quad}$& $H(\curl;\Omega)$ & $\xrightarrow{\quad\curl\quad}$ & $H(\dive;\Omega)$ & $\xrightarrow{\quad\dive\quad} $ & $L^2(\Omega)$ \\
-    $\cup$ & & $\cup$ & & $\cup$ & & $\parallel$ \\
-    $U$ & $\xrightarrow{\quad\nabla\quad}$& $V$ & $\xrightarrow{\quad\curl\quad}$ & $W$ & $\xrightarrow{\quad\dive\quad} $ & $L^2(\Omega)$ \\
-    $\pi_h \Bigg\downarrow$ && $\vec r_h \Bigg\downarrow$ && $\vec w_h\Bigg\downarrow$ && $P_0 \Bigg\downarrow$ \\
-    $U_h$ & $\xrightarrow{\quad\nabla\quad}$& $V_h$ & $\xrightarrow{\quad\curl\quad}$ & $W_h$ & $\xrightarrow{\quad\dive\quad} $ & $Z_h$ \\
-    \end{tabular}
-\end{center} 
+we obtain the commuting diagram shown in Figure~\ref{fig:fem-de-rham} (where the canonical interpolators $\Pi^{\mathrm{grad}} = \pi_h$, $\Pi^{\mathrm{curl}} = \vec r_h$, $\Pi^{\mathrm{div}} = \vec w_h$, and $\Pi^{L^2} = P_0$ act on the smooth subspaces $U \subset H^1(\Omega)$, $V \subset H(\curl;\Omega)$, $W \subset H(\dive;\Omega)$, and $L^2(\Omega)$, respectively, mapping into $U_h = \mathcal{P}_k$, $V_h = \mathcal{N}_{k-1}$, $W_h = \mathcal{RT}_{k-1}$, and $Z_h = \mathcal{P}_{k-1}^{\mathrm{disc}}$):
+\begin{figure}[ht!]
+    \centering
+    \input{figures/fem-de-rham.tex}
+    \caption{Commuting discrete de Rham complex linking the continuous Sobolev spaces (restricted to the smooth subspaces $U, V, W, L^2(\Omega)$ where the canonical interpolators are well-defined) to the conforming finite element spaces $\mathcal{P}_k$, $\mathcal{N}_{k-1}$, $\mathcal{RT}_{k-1}$, and $\mathcal{P}_{k-1}^{\mathrm{disc}}$.}
+    \label{fig:fem-de-rham}
+\end{figure}
 There is a deep connection between this commuting cochain structure and discrete \emph{inf-sup stability} studied in Chapter~\ref{chapter:beyond-ellipticity}: commutativity yields identities such as
 \begin{equation*}
 \vec r_h \grad = \grad \pi_h, \qquad \vec w_h \curl = \curl \vec r_h, \qquad P_0 \dive = \dive \vec w_h,
@@ -546,6 +647,23 @@ Let us now illustrate how to efficiently approximate the solution of a boundary 
 \begin{equation}
     \partial\mathcal{T}_h = \partial\mathcal{T}_h^D \cup\partial\mathcal{T}_h^N = \{\partial\Omega^e_D\}_{e=1}^{N_{el}^D} \cup \{\partial\Omega^e_N\}_{e=1}^{N_{el}^N}.
 \end{equation}
+Unlike Cartesian finite difference grids, finite element meshes effortlessly conform to curved and complex geometries, as illustrated in Figure~\ref{fig:fem-unstructured-meshes}.
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/cylinder.png}
+        \caption{Unstructured mesh around a circular obstacle.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/leaf.png}
+        \caption{Unstructured triangular mesh of a leaf geometry.}
+    \end{subfigure}
+    \caption{Examples of unstructured 2D finite element meshes conforming to complex domain boundaries.}
+    \label{fig:fem-unstructured-meshes}
+\end{figure}
 
 Let $U = H^1(\Omega)$ and consider the Poisson problem with mixed Dirichlet and Neumann boundary conditions:
 \begin{equation}
@@ -586,7 +704,13 @@ where the \emph{stiffness matrix} $\mat K\in\R^{N\times N}$ and \emph{force vect
 \begin{equation}\label{eq:stiffness-force-fem}
     K_{ij} = a_h(\varphi_j, \varphi_i) \quad \text{and} \quad F_i = l_h(\varphi_i).
 \end{equation}
-Computing $K_{ij} = a_h(\varphi_j, \varphi_i)$ by naively looping over all global pairs $(i,j)$ would be wasteful because finite element basis functions $\varphi_j$ have compact support consisting only of the elements sharing node $j$. Thus $K_{ij} \neq 0$ only for neighboring degrees of freedom, making $\mat K$ sparse. 
+Computing $K_{ij} = a_h(\varphi_j, \varphi_i)$ by naively looping over all global pairs $(i,j)$ would be wasteful because finite element basis functions $\varphi_j$ have compact support consisting only of the elements sharing node $j$ (Figure~\ref{fig:fem-2d-hat-support}). Thus $K_{ij} \neq 0$ only for neighboring degrees of freedom, making $\mat K$ sparse.
+\begin{figure}[ht!]
+    \centering
+    \input{figures/fem-2d-hat-support.tex}
+    \caption{Local support $\operatorname{supp}(\varphi_i)$ of a 2D $\mathbb{P}_1$ nodal hat function centered at vertex $\vec x_i$, consisting only of the patch of triangles incident to $\vec x_i$.}
+    \label{fig:fem-2d-hat-support}
+\end{figure}
 
 Instead, assembly is performed element-by-element. Within each element $\Omega^e$, let $n_{dof}$ denote the number of local degrees of freedom, with local shape functions $\phi_a^e$ ($a=1, \dots, n_{dof}$) given by the restrictions to $\Omega^e$ of the non-vanishing global shape functions. We define the \emph{element stiffness matrix} $\mat k^e \in \R^{n_{dof}\times n_{dof}}$ and \emph{element force vector} $\vec f^e \in \R^{n_{dof}}$ by
 \begin{equation}
@@ -642,6 +766,48 @@ The assembly algorithm below loops over elements and scatter-adds $\mat k^e$, $\
     \EndFor
 \end{algorithmic}
 
+\example{
+    \textbf{Analytic 1D assembly for Advection--Diffusion--Reaction (ADR).} Consider the 1D boundary value problem on $\Omega = (0,1)$ with homogeneous Dirichlet conditions $u(0) = u(1) = 0$:
+    \begin{equation*}
+        -\nu u'' + c u' + \sigma u = f \quad \tin (0,1),
+    \end{equation*}
+    where $\nu > 0$, $c \in \R$, $\sigma \ge 0$, and $f \equiv 1$. On a uniform mesh of spacing $h$ with $\mathbb{P}_1$ hat functions $\varphi_i$, the weak form $a(u_h, \varphi_i) = \int_0^1 (\nu u_h' \varphi_i' + c u_h' \varphi_i + \sigma u_h \varphi_i)\,dx = \int_0^1 \varphi_i\,dx$ yields a tridiagonal stiffness matrix $\mat K = \mat K_{\mathrm{diff}} + \mat K_{\mathrm{adv}} + \mat K_{\mathrm{react}}$ with entries (for interior nodes $i$):
+    \begin{itemize}
+        \item \emph{Diffusion}: $\int \nu \varphi_j'\varphi_i'\,dx$ gives $\frac{\nu}{h}[-1,\; 2,\; -1]$ on row $i$.
+        \item \emph{Advection}: $c\int_{x_{i-1}}^{x_{i+1}} \varphi_i'\varphi_i\,dx = 0$, $c\int_{x_i}^{x_{i+1}} \varphi_{i+1}'\varphi_i\,dx = \frac{c}{2}$, and $c\int_{x_{i-1}}^{x_i} \varphi_{i-1}'\varphi_i\,dx = -\frac{c}{2}$, giving $\frac{c}{2}[-1,\; 0,\; 1]$.
+        \item \emph{Reaction (mass)}: $\sigma\int \varphi_j\varphi_i\,dx$ gives $\frac{\sigma h}{6}[1,\; 4,\; 1]$, and the load vector is $F_i = \int_{x_{i-1}}^{x_{i+1}}\varphi_i\,dx = h$.
+    \end{itemize}
+    Dividing row $i$ by $h$, the diffusion and advection terms coincide with the centered finite difference stencils, whereas the reaction term is distributed across neighbors via the consistent mass stencil $\frac{1}{6}[1,4,1]$ rather than the lumped diagonal entry $[0,1,0]$.
+}
+
+\example{
+    \textbf{2D triangulation connectivity and assembly.} Consider first the 4-element triangulation of the unit square with 5 global nodes in Figure~\ref{fig:fem-assembly-4tri}, which illustrates how interior node $5$ is shared by all four elements (I--IV). For a minimal assembly walkthrough, take the 2-element mesh of the unit square in Figure~\ref{fig:fem-assembly-2tri}, where nodes $1$ and $4$ carry homogeneous Dirichlet conditions and nodes $2$ and $3$ are free. Ordering local vertices counterclockwise gives
+    \begin{equation*}
+        \texttt{IEN} = \begin{bmatrix} 1 & 2 & 3 \\ 1 & 3 & 4 \end{bmatrix}, \qquad
+        \texttt{ID} = \begin{bmatrix} 0 \\ 1 \\ 2 \\ 0 \end{bmatrix}, \qquad
+        \texttt{LM} = \begin{bmatrix} 0 & 1 & 2 \\ 0 & 2 & 0 \end{bmatrix}.
+    \end{equation*}
+    During the assembly loop, element $1$ scatters its local $3\times 3$ matrix $\mat k^1$ into the $2\times 2$ global system at rows/columns $(1,2)$ via $K_{11} \mathrel{+}= k^1_{22}$, $K_{12} \mathrel{+}= k^1_{23}$, $K_{21} \mathrel{+}= k^1_{32}$, $K_{22} \mathrel{+}= k^1_{33}$, whereas element $2$ has only a single free degree of freedom ($\texttt{LM}[2,2] = 2$) and contributes solely $K_{22} \mathrel{+}= k^2_{22}$ and $F_2 \mathrel{+}= f^2_2$.
+}
+\begin{figure}[ht!]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/fem-assembly-4tri.tex}
+        \caption{5-node, 4-element triangulation.}
+        \label{fig:fem-assembly-4tri}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \input{figures/fem-assembly-2tri.tex}
+        \caption{Minimal 2-element mesh (Dirichlet nodes in red).}
+        \label{fig:fem-assembly-2tri}
+    \end{subfigure}
+    \caption{2D triangulations of the unit square illustrating element-to-node connectivity ($\texttt{IEN}$) and Dirichlet/free equation numbering ($\texttt{ID}$, $\texttt{LM}$).}
+    \label{fig:fem-assembly-meshes}
+\end{figure}
+
 \paragraph{Efficient computation of element integrals via the master element} Computing the integrals for $\mat k^e$ and $\vec f^e$ directly on each physical element $\Omega^e$ can be cumbersome on unstructured meshes. The standard technique is to map a single reference (\emph{master}) element $\hat{\Omega}$ (e.g. $[0,1]$ or $[-1,1]$ in 1D, the unit triangle or square in 2D) onto each physical element $\Omega^e$.
 
 Let $\vec{x} = \vec{x}(\vec{\xi})$ map a point $\vec{\xi}\in\hat{\Omega}$ to $\vec{x}\in\Omega^e$. In isoparametric elements, this geometric mapping is expanded in the master shape functions $\{\hat{\phi}_a\}_{a=1}^{n_{dof}}$:
@@ -666,7 +832,11 @@ so the element integrals pull back to the master element as
 \begin{equation}
     f_{N,a}^e = \int_{\partial\hat{\Omega}_N} g_N(\vec{x}(\vec{\xi})) \hat{\phi}_a(\vec{\xi}) |\det \mat J_{\partial}| \, d\hat{\Gamma},
 \end{equation}
-where $|\det \mat J_\partial|$ denotes the surface Jacobian factor on the boundary facet. These integrals on $\hat{\Omega}$ are evaluated using numerical \emph{quadrature} rules, requiring $\hat{\phi}_a$ and $\nabla_{\vec\xi}\hat{\phi}_a$ only at fixed reference quadrature points.
+where $|\det \mat J_\partial|$ denotes the surface Jacobian factor on the boundary facet. These integrals on $\hat{\Omega}$ are evaluated using numerical \emph{quadrature} rules with reference quadrature points $\{\vec\xi_q\}_{q=1}^{N_q}$ and weights $\{w_q\}_{q=1}^{N_q}$:
+\begin{equation}
+    \int_{\hat{\Omega}} \psi(\vec{x}(\vec{\xi})) |\det \mat J(\vec{\xi})| \, d\hat{\Omega} \approx \sum_{q=1}^{N_q} \psi(\vec{x}(\vec{\xi}_q)) |\det \mat J(\vec{\xi}_q)| \, w_q,
+\end{equation}
+requiring $\hat{\phi}_a$ and $\nabla_{\vec\xi}\hat{\phi}_a$ only at fixed reference quadrature points.
 
 \example{In 2D, consider a linear triangular ($\mathbb{P}_1$) element with physical vertices $\vec{x}_0^e$, $\vec{x}_1^e$, and $\vec{x}_2^e$. Using the unit reference triangle $\hat{\Omega}$ with vertices $\hat{\vec a}_0 = (0,0)$, $\hat{\vec a}_1 = (1,0)$, and $\hat{\vec a}_2 = (0,1)$, the local shape functions (barycentric coordinates) are
 \begin{tightalign*}

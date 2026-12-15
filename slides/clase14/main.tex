@@ -13,7 +13,7 @@
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\R}{\mathbb{R}}
 
-\title[Finite Elements I]{Finite Elements Theory}
+\title[Finite Elements Theory I]{Finite Elements Theory}
 \author{Nicol\'as A. Barnafi}
 \date{}
 
@@ -27,14 +27,14 @@
 \section{Motivation}
 
 \begin{frame}{Motivation: Céa's Lemma and Interpolation}
-    Let $V$ be Hilbert, $a(\cdot,\cdot)$ a elliptic/continuous bilinear form, and $V_h \subset V$ discrete space. We obtained previously:
+    Let $V$ be Hilbert, $a(\cdot,\cdot)$ an elliptic/continuous bilinear form, and $V_h \subset V$ discrete space. We obtained previously:
 
     $$ \|u - u_h\|_V \leq \frac{M}{\alpha} \inf_{v_h \in V_h} \|u - v_h\|_V$$
 
     \vspace{0.3cm}
     \pause Assume we have an \textbf{interpolation} $\Pi_h : V \to V_h$ with 
 
-        $$ \| u - \Pi_h u \| \leq C h^\ell, \quad\text{then}$$ \pause
+        $$ \| u - \Pi_h u \|_V \leq C h^\ell, \quad\text{then}$$ \pause
 
         $$ \|u - u_h\|_V \leq \frac{M}{\alpha} \inf_{v_h \in V_h} \|u - v_h\|_V \alert{\leq \frac{M}{\alpha} \|u - \Pi_h u\|_V \leq \frac{MC}{\alpha} h^\ell }$$
 
@@ -70,7 +70,7 @@
         \item By construction, if $v_h\in V_h$: 
             $$ v_h = \sum_i v_h(x_i) \varphi_i. $$
         \item Set $v_h = \sum_i v^i \varphi_i = 0$, then
-                $$ v_h(x_j) = v^i \varphi_i(x_j) = v^i \delta_{ij} = v^j = 0, $$
+                $$ v_h(x_j) = \sum_i v^i \varphi_i(x_j) = \sum_i v^i \delta_{ij} = v^j = 0, $$
                 and thus they are linearly independent.
     \end{itemize}
     \qed
@@ -83,12 +83,13 @@
     Let $v_h \in V_h$. We must show that $v_h \in L^2(\Omega)$ and possesses a weak derivative $v_h' \in L^2(\Omega)$.
     \begin{itemize}
         \item They belong to $L^2$ because $v_h\in C^0\subset L^2$.
-        \item We now compute gradient: 
+        \item For any $\varphi \in C_0^\infty(\Omega)$, we compute the weak derivative:
         \begin{align*}
-            \langle v_h', \varphi\rangle &= \sum_{j=1}^N \int_{I_j} v_h \varphi' dx = \sum_{j=1}^N \left( \underbrace{[v_h \varphi]_{x_{j-1}}^{x_j}}_\text{telescopic} - \int_{I_j} \underbrace{\partial_x v_h}_{d^j \coloneqq} \varphi dx \right) \tag{Integration by parts on $I_j$} \\
-            &= \int_\Omega \sum_j I_j d^j \varphi dx
+            \langle v_h', \varphi\rangle &= -\int_\Omega v_h \varphi' \, dx = -\sum_{j=1}^N \int_{I_j} v_h \varphi' \, dx \\
+            &= -\sum_{j=1}^N \left( \underbrace{[v_h \varphi]_{x_{j-1}}^{x_j}}_\text{telescopic $= 0$} - \int_{I_j} \underbrace{\partial_x v_h}_{\eqqcolon d^j} \varphi \, dx \right) \tag{IBP on $I_j$} \\
+            &= \int_\Omega \left(\sum_{j=1}^N \mathbf{1}_{I_j} d^j\right) \varphi \, dx
         \end{align*}
-        Thus, $v_h' = \sum_j I_j d^j\in L^\infty(\Omega)\subset L^2(\Omega)$. \qed
+        Thus, $v_h' = \sum_{j=1}^N \mathbf{1}_{I_j} d^j\in L^\infty(\Omega)\subset L^2(\Omega)$. \qed
     \end{itemize}
 \end{frame}
 
@@ -103,7 +104,7 @@
     \begin{itemize}[<+->]
         \item They are linearly independent: 
             $$ 0 = \sum_i c^i\sigma_i(\varphi_j) = \sum_i c^i \delta_{ij} = c^j $$
-        \item They span space: Consider $v_h$ in $V_h$ and we look for coefficients $c^i$ such that
+        \item They span $V_h^*$: Let $\sigma_h \in V_h^*$. For any $v_h = \sum_j v^j \varphi_j \in V_h$, we look for coefficients $c^i$ such that
             $$ \sigma_h(v_h) = \sum_i c^i \sigma_i(v_h) = \sum_{i,j} c^i v^j \delta_{ij} = \sum_{i} c^i v^i $$
             and setting $v^\ell = 1$ only for $\ell=i$ yields $c^i = \sigma_h(\varphi_i)$.  \qed
     \end{itemize}
@@ -112,7 +113,7 @@
 
 \begin{frame}{The Interpolator Operator}
     \textbf{Definition:} The global interpolation operator $\Pi_h : C^0(\bar{\Omega}) \to V_h$ is defined by:
-    $$ \Pi_h u(x) = \sum_{i=0}^N \sigma_i (u) \varphi(x) = \sum_{i=0}^N u(x_i) \varphi(x) $$
+    $$ \Pi_h u(x) = \sum_{i=0}^N \sigma_i (u) \varphi_i(x) = \sum_{i=0}^N u(x_i) \varphi_i(x) $$
 
     Equivalently, using the DoFs:
     $$ \sigma_i(\Pi_h u) = \sigma_i(u) \quad \forall i=0,\dots,N $$
@@ -129,12 +130,12 @@
             \item<1-> $\| \Pi_h u \|_{L^2(\Omega)} \leq C \| u\|_1$
                    \only<1>{ 
                        \begin{enumerate}
-                            \item In 1D  $\|u\|_{L^2(\Omega)} \leq |\Omega|\|u\|_{L^\infty(\Omega)} \leq |\Omega| C_{emb} \|u\|_{H^1(\Omega)}$ (Sobolev Embedding).
+                            \item In 1D, $\|u\|_{L^2(\Omega)} \leq |\Omega|^{1/2}\|u\|_{L^\infty(\Omega)} \leq |\Omega|^{1/2} C_{\text{emb}} \|u\|_{H^1(\Omega)}$ (Sobolev Embedding).
 
-                            \item $$ \|\Pi_h u\|_{L^2(\Omega)}^2 \leq |\Omega| \|\Pi_h u\|_{L^\infty(\Omega)}^2 \leq |\Omega| \|u\|_{L^\infty(\Omega)}^2 \leq |\Omega| C_{emb} \|u\|_{H^1(\Omega)}^2 $$
+                            \item $$ \|\Pi_h u\|_{L^2(\Omega)}^2 \leq |\Omega| \|\Pi_h u\|_{L^\infty(\Omega)}^2 \leq |\Omega| \|u\|_{L^\infty(\Omega)}^2 \leq |\Omega| C_{\text{emb}}^2 \|u\|_{H^1(\Omega)}^2 $$
                         \end{enumerate}
                     }
-                \item<2-> $ \| (\Pi_h u)' \|_{I_j} \leq C \|u \|_{H^1(I_j)} $ 
+                \item<2-> $ \| (\Pi_h u)' \|_{L^2(I_j)} \leq C \|u \|_{H^1(I_j)} $ 
                     \only<2>{
                         \begin{enumerate}
                             \item On $I_j$, $(\Pi_h u)' = \frac{u(x_j) - u(x_{j-1})}{h_j}$.
@@ -151,13 +152,13 @@
                 \item<3-> Sum over all $I_j$. \qed
         \end{itemize}
 \end{frame}
-\begin{frame}{Interpolation: $H_0^1$ convergence rate}
+\begin{frame}{Interpolation: $H^1$ convergence rate}
     \textbf{Theorem:} Let $u \in H^2(I_j)$. Then $|u - \Pi_h u|_{H^1(I_j)} \leq h_j \|u''\|_{L^2(I_j)}$. \pause
 
     \textbf{Proof:} Let $e = u - \Pi_h u$. Since $e(x_{j-1}) = e(x_j) = 0$, by Rolle's Theorem, $\exists \xi \in I_j$ such that $e'(\xi) = 0$. For any $x \in I_j$:
     \begin{align*}
-        e'(x) &= \int_\xi^x e''(t) dt \tag{Fund. Thm. of Calculus} \\
-        |e'(x)| &\leq \left( \int_\xi^x 1^2 dt \right)^{1/2} \left( \int_\xi^x |e''(t)|^2 dt \right)^{1/2} \tag{Cauchy-Schwarz} \\
+        e'(x) &= \int_\xi^x e''(t) \, dt \tag{Fund. Thm. of Calculus} \\
+        |e'(x)| &\leq \left| \int_\xi^x 1^2 \, dt \right|^{1/2} \left| \int_\xi^x |e''(t)|^2 \, dt \right|^{1/2} \tag{Cauchy-Schwarz} \\
         |e'(x)|^2 &\leq h_j \int_{I_j} |e''(t)|^2 dt = h_j \|e''\|_{L^2(I_j)}^2 \tag{Bounding integral domain} \\
         \int_{I_j} |e'(x)|^2 dx &\leq \int_{I_j} h_j \|e''\|_{L^2(I_j)}^2 dx = h_j^2 \|e''\|_{L^2(I_j)}^2 \tag{Integrate over $I_j$}
     \end{align*}
@@ -189,7 +190,7 @@
                 \end{itemize}
     \end{itemize}
     In particular: 
-    $$ \| u - u_h \|_1 \leq \frac{C}{\alpha} \inf_{z_h\in V_h}\|u - z_h\| \leq \frac{C C_1}{\alpha} h \| u \|_2 $$
+    $$ \| u - u_h \|_1 \leq \frac{C}{\alpha} \inf_{z_h\in V_h}\|u - z_h\|_1 \leq \frac{C C_1}{\alpha} h \| u \|_2 $$
 
 \end{frame}
 
@@ -202,7 +203,7 @@
     \begin{align*}
         \| e_h \|_0^2 &= (e_h, e_h) \\
                       &= (\nabla z, \nabla e_h) \tag{Def of dual problem}\\
-                      &= (\nabla e_h, \nabla z - \Pi_h z) \tag{Galerkin Orth.} \\
+                      &= (\nabla e_h, \nabla(z - \Pi_h z)) \tag{Galerkin Orth.} \\
                       &\leq C h\|z\|_2 \|e_h \|_1  \tag{Conv. of $z$}\\
                       &\leq C h^2 \| u \|_2 \|e_h \|_0 \tag{Elliptic reg.}
     \end{align*}

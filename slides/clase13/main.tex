@@ -13,7 +13,7 @@
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\R}{\mathbb{R}}
 
-\title[Finite Elements I]{The Finite Element Method II}
+\title[Finite Elements II]{The Finite Element Method II}
 \author{Nicol\'as A. Barnafi}
 \date{\today}
 
@@ -32,10 +32,10 @@
 \begin{frame}{Meshes}
     \begin{columns}
         \begin{column}{0.6\textwidth}
-            \includegraphics[width=\textwidth]{cylinder.png}
+            \includegraphics[width=\textwidth]{../../figures/cylinder.png}
         \end{column}
         \begin{column}{0.35\textwidth}
-            \includegraphics[width=\textwidth]{leaf.png}
+            \includegraphics[width=\textwidth]{../../figures/leaf.png}
         \end{column}
     \end{columns}
     Generating meshes is a \emph{difficult} problem.
@@ -50,16 +50,7 @@
     \end{itemize}
     
     \begin{center}
-        \begin{tikzpicture}[scale=1.5]
-            \draw[thick, fill=blue!10] (0,0) -- (1.5,0.5) -- (1,2) -- cycle;
-            \draw[thick, fill=blue!10] (0,0) -- (1,2) -- (-1,1.5) -- cycle;
-            \draw[thick, fill=blue!10] (0,0) -- (-1,1.5) -- (-1.5,0) -- cycle;
-            \draw[thick, fill=blue!10] (0,0) -- (-1.5,0) -- (-0.5,-1) -- cycle;
-            \draw[thick, fill=blue!10] (0,0) -- (-0.5,-1) -- (1,-0.5) -- cycle;
-            \draw[thick, fill=blue!10] (0,0) -- (1,-0.5) -- (1.5,0.5) -- cycle;
-            \fill[red] (0,0) circle (4pt) node [anchor=north, font=\huge, yshift=-5pt] {$x_i$};
-            \node[font=\huge] at (0.15, 1.5) {\textcolor{red}{$\text{supp}(\boldsymbol{\phi_i})$}};
-        \end{tikzpicture}
+        \input{../../figures/fem-2d-hat-support.tex}
     \end{center}
 \end{frame}
 
@@ -74,28 +65,20 @@
 
 
     \begin{center}
-    \begin{tikzpicture}[scale=2]
-        \draw[->, thick] (-0.2,0) -- (1.5,0) node[right] {$\xi_1$};
-        \draw[->, thick] (0,-0.2) -- (0,1.5) node[above] {$\xi_2$};
-        \draw[thick, fill=green!20, opacity=0.8] (0,0) -- (1,0) -- (0,1) -- cycle;
-        \fill (0,0) circle (1pt) node[below left] {$\hat{x}_0 = (0,0)$};
-        \fill (1,0) circle (1pt) node[below right] {$\hat{x}_1 = (1,0)$};
-        \fill (0,1) circle (1pt) node[above left] {$\hat{x}_2 = (0,1)$};
-        \node at (0.3, 0.3) {$\hat{K}$};
-    \end{tikzpicture}
+        \input{../../figures/fem-ref-triangle.tex}
     \end{center}
 \end{frame}
 
 \begin{frame}{Mapping and Quadrature}
     The physical coordinates $x \in K_e$ are obtained via the mapping $x:\hat K \to K_e$:
-    $$ x(\bm{\xi}) = \sum_{a=1}^{N_{nodes}} x_a^e \hat{\phi}_a(\bm{\xi})\in \R^2 \quad\Rightarrow\quad \frac{\partial \bm{x}}{\partial \bm{\xi}} = [(x_1^e - x_3^e) \, (x_2^3 - x_3^e)] \in \R^{2\times 2}$$
+    $$ x(\bm{\xi}) = \sum_{a=0}^{2} x_a^e \hat{\phi}_a(\bm{\xi})\in \R^2 \quad\Rightarrow\quad \frac{\partial \bm{x}}{\partial \bm{\xi}} = [(x_1^e - x_0^e)\ (x_2^e - x_0^e)] \in \R^{2\times 2}$$
     
     Let $J = \frac{\partial x}{\partial \xi}$ be the Jacobian of the transformation. To compute integrals in FE: \pause
     \begin{enumerate}[<+->]
         \item  $$ \int_{K_e} \psi(x) \, dx = \int_{\hat{K}} \psi(x(\bm{\xi})) |\det J (\bm{\xi})| \, d\hat{\Omega} $$
     
         \item Gradients are transformed using the inverse transpose Jacobian:
-    $$ \nabla_x \phi_a^e = \frac{\partial \phi_a^e}{\partial x_i} = \frac{\partial \phi_a^e}{\partial \xi_j}\frac{\partial \xi_j}{\partial x_i} =  J^{-T}(\bm{\xi}) \nabla_\xi \hat{\phi}_a(\bm{\xi}) $$
+    $$ \frac{\partial \phi_a^e}{\partial x_i} = \sum_j \frac{\partial \hat{\phi}_a}{\partial \xi_j}\frac{\partial \xi_j}{\partial x_i} \quad\Rightarrow\quad \nabla_x \phi_a^e = J^{-T}(\bm{\xi}) \nabla_\xi \hat{\phi}_a(\bm{\xi}) $$
         \item The  integrals $\int_{\hat{K}} (\dots) d\hat{\Omega}$ are evaluated using numerical quadrature  on $\hat{K}$.
             $$ \int_{\hat{K}} \psi(x(\xi)) | \det J(\xi) | d\hat{\Omega} \approx \sum_q \psi(x(\xi_q)) | \det J(\xi_q) | w_q $$
     \end{enumerate}
@@ -109,27 +92,7 @@
     \begin{columns}
         \begin{column}{0.55\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=3.0]
-                \draw[thick, fill=blue!10] (0,0) rectangle (1,1);
-                \draw[thick] (0,0) -- (1,1);
-                \draw[thick] (0,1) -- (1,0);
-
-                % Node labels (large font)
-                \fill (0,0) circle (1pt) node[below left=2pt, font=\Large] {1};
-                \fill (1,0) circle (1pt) node[below right=2pt, font=\Large] {2};
-                \fill (1,1) circle (1pt) node[above right=2pt, font=\Large] {3};
-                \fill (0,1) circle (1pt) node[above left=2pt, font=\Large] {4};
-                \fill (0.5,0.5) circle (1pt) node[above=2pt, font=\Large] {5};
-        
-                % Element labels
-                \node[font=\Large, gray!80] at (0.25, 0.5) {I};
-                \node[font=\Large, gray!80] at (0.5, 0.75) {II};
-                \node[font=\Large, gray!80] at (0.75, 0.5) {III};
-                \node[font=\Large, gray!80] at (0.5, 0.25) {IV};
-        
-                % Annotations
-                \node at (0.5, -0.4) {5 nodes, 4 elements};
-            \end{tikzpicture}
+                \input{../../figures/fem-assembly-4tri.tex}
             \end{center}
         \end{column}
         \begin{column}{0.4\textwidth}
@@ -151,7 +114,7 @@
     Assembly maps local element contributions $k^e_{ab}$ and $f^e_a$ to the global matrices $K_{ij}$ and $F_i$. \pause
     
     \vspace{0.3cm}
-    \pause\textbf{0. The geometry (nodes):} A matrix $x_i$ with the coordinates of the global node $i$.
+    \pause\textbf{0. The geometry (nodes):} A coordinate matrix $X$ whose rows $x_i$ store the coordinates of global node $i$.
     
     \pause\textbf{1. The Element Node Matrix (IEN):}
     $$ \text{IEN}[e, a] \in \mathbb{N} $$
@@ -160,10 +123,10 @@
     \vspace{0.3cm}
     \pause\textbf{2. The Destination Array (ID):}
     $$ \text{ID}[i] \in \mathbb{Z} $$
-    Maps global node index $i$ to its \textbf{global DoF}\footnote{Dirichlet nodes are set to -1}. 
+    Maps global node index $i$ to its \textbf{global DoF}\footnote{Dirichlet nodes are set to $0$}. 
 
     \pause\textbf{3. The Location Matrix (LM):}
-    $$ \text{LM}[e, a] \coloneqq ID[IEN[e,a]] $$
+    $$ \text{LM}[e, a] \coloneqq \text{ID}[\text{IEN}[e,a]] $$
     Maps local node $a$ in element $e$ to its global DoF.
     \end{footnotesize}
 
@@ -174,14 +137,14 @@
     \begin{itemize}
         \item For each element $K_e$:
             \begin{itemize}
-                \item For each local nodes $a,b$:
+                \item For each pair of local nodes $a,b$:
                     \begin{itemize}
                             \item Update local contributions to global matrix
                     \end{itemize}
             \end{itemize}
     \end{itemize}
     $$ K_{ij} \leftarrow K_{ij} + k^e_{ab} $$
-    where $i = LM[e,a], j = LM[e,j]$. 
+    where $i = \text{LM}[e,a],\; j = \text{LM}[e,b]$. 
 \end{frame}
 
 \section{Minimal Example}
@@ -192,18 +155,7 @@
     \begin{columns}
         \begin{column}{0.4\textwidth}
             \begin{center}
-            \begin{tikzpicture}[scale=2]
-                \draw[thick] (0,0) rectangle (1,1);
-                \draw[thick] (0,0) -- (1,1);
-                
-                \fill[color=red] (0,0) circle (1pt) node[below left] {1};
-                \fill (1,0) circle (1pt) node[below right] {2};
-                \fill (1,1) circle (1pt) node[above right] {3};
-                \fill[color=red] (0,1) circle (1pt) node[above left] {4};
-                
-                \node at (0.7, 0.3) {1};
-                \node at (0.3, 0.7) {2};
-            \end{tikzpicture}
+                \input{../../figures/fem-assembly-2tri.tex}
             \end{center}
         \end{column}
         \begin{column}{0.6\textwidth}
@@ -248,7 +200,7 @@
                     \end{tabular}
                 \end{table}
     
-                Element II only contributes to global equation 2!
+                Element 2 only contributes to global equation 2!
 
             }
         \end{column}

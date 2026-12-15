@@ -118,8 +118,9 @@ Having characterized injectivity and surjectivity of operators, we can now state
         \end{equation}
         \item the \emph{non-degeneracy} condition:
         \begin{equation}\label{eq:inf-sup-injectivity}
-            \sup_{v\in V} a(u,v) > 0 \quad \forall u\in U\setminus\{0\} \qquad \Big(\text{or } (\forall u\in U,\; a(u,v)=0) \implies v=0 \text{ for the second form}\Big).
+            \sup_{v\in V} a(u,v) > 0 \qquad \forall u\in U\setminus\{0\}
         \end{equation}
+        (or, for the symmetric form, $(\forall u\in U,\; a(u,v)=0) \implies v=0$).
     \end{enumerate}
     Moreover, the following a priori estimate holds: 
     \begin{equation}
@@ -133,6 +134,27 @@ Condition~\eqref{eq:inf-sup-condition} is called \emph{inf-sup} because it is eq
 \begin{equation}
     \inf_{v\in V\setminus\{0\}}\sup_{u\in U\setminus\{0\}} \frac{a(u,v)}{\| u \|_{U}\|v\|_{V}} = \inf_{u\in U\setminus\{0\}}\sup_{v\in V\setminus\{0\}} \frac{a(u,v)}{\| u \|_{U}\|v\|_{V}} \ge \alpha.
 \end{equation}
+
+\example{
+    \textbf{1D Transport Equation.} Consider the non-elliptic first-order problem on $\Omega = (0,1)$:
+    \begin{equation*}
+        u' + u = f \quad \tin (0,1), \qquad u(0) = 0,
+    \end{equation*}
+    with $f \in L^2(0,1)$. Take trial space $U = \{u \in H^1(0,1) : u(0) = 0\}$ (equipped with the $H^1$ norm), test space $V = L^2(0,1)$, and bilinear form $a(u,v) = \int_0^1 (u' + u)v\,dx$. Since $U \neq V$, the Lax--Milgram lemma does not apply, so we verify the two Banach--Ne\v{c}as--Babu\v{s}ka conditions:
+    \begin{enumerate}
+        \item \emph{Inf-sup condition}: for any $u \in U \setminus \{0\}$, choosing $v = u' + u \in V$ gives
+        \begin{equation*}
+            \|u' + u\|_{0}^2 = \int_0^1 (u')^2\,dx + \int_0^1 u^2\,dx + 2\int_0^1 u' u\,dx = \|u\|_{1}^2 + u(1)^2 \ge \|u\|_{1}^2,
+        \end{equation*}
+        because $2\int_0^1 u'u\,dx = u(1)^2 - u(0)^2 = u(1)^2 \ge 0$. Hence
+        \begin{equation*}
+            \sup_{v \in V\setminus\{0\}} \frac{a(u,v)}{\|v\|_0} \ge \frac{a(u, u'+u)}{\|u'+u\|_0} = \|u'+u\|_0 \ge \|u\|_1 \qquad \forall u \in U,
+        \end{equation*}
+        which establishes~\eqref{eq:inf-sup-condition} with $\alpha = 1$.
+        \item \emph{Non-degeneracy}: let $v \in V$ satisfy $a(u,v) = 0$ for all $u \in U$. Setting $u(x) = \int_0^x e^{-(x-s)}v(s)\,ds \in U$ yields $u' + u = v$, so $0 = a(u,v) = \|v\|_0^2$, implying $v = 0$.
+    \end{enumerate}
+    By Theorem~\ref{theorem:generalized-lax-milgram}, the problem is well-posed with $\|u\|_1 \le \|f\|_0$.
+}
 
 Notice why the continuous inf-sup condition does \emph{not} pass automatically to conforming discrete subspaces $U_N\subset U$ and $V_N\subset V$: restricting the supremum to a smaller set $V_N \subset V$ lowers its value,
 \begin{equation*}
@@ -180,8 +202,8 @@ where $\mathbb{A} = R_H^{-1}\circ A$ and $\mathbb{F} = R_H^{-1}f$. Applying disc
 \end{equation}
 Finally, by duality on $H_h$,
 \begin{tightalign*}
-    \|u_h\|_H &\leq \frac{1}{\alpha}\|\Pi_h\mathbb{A}u_h\|_H = \frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{(\Pi_h\mathbb{A}u_h,v_h)_H}{\|v_h\|_H}
-    =\frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{\langle Au_h,v_h\rangle_{H'\times H}}{\|v_h\|_H} = \frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{a(u_h,v_h)}{\|v_h\|_H}.
+    \|u_h\|_H &\leq \frac{1}{\alpha}\|\Pi_h\mathbb{A}u_h\|_H = \frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{(\Pi_h\mathbb{A}u_h,v_h)_H}{\|v_h\|_H} \\
+    &=\frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{\langle Au_h,v_h\rangle_{H'\times H}}{\|v_h\|_H} = \frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{a(u_h,v_h)}{\|v_h\|_H}.
 \end{tightalign*}
 We call this inequality,
 \begin{equation}
@@ -355,6 +377,13 @@ In this section we will study the well-posedness theory of saddle point problems
         \end{bmatrix}.
     \end{equation}
 \end{definition}
+The terminology arises from constrained quadratic minimization: when $A$ is symmetric and positive definite on $V$, minimizing $\frac{1}{2}\langle Av, v\rangle - \langle f, v\rangle$ subject to the linear constraint $Bv = g$ leads to the Lagrangian $\mathcal{L}(v, q) = \frac{1}{2}\langle Av, v\rangle - \langle f, v\rangle + \langle q, Bv - g\rangle$, whose stationarity conditions are precisely the saddle-point system above. Geometrically, the solution $(u,p)$ is a minimum in the primal variable $u$ and a maximum in the Lagrange multiplier $p$, forming a saddle point as illustrated in Figure~\ref{fig:saddle-point}.
+\begin{figure}[ht!]
+    \centering
+    \input{figures/saddle-point.tex}
+    \caption{Geometric illustration of a saddle point on the surface $z = x^2 - y^2$: a minimum along one direction and a maximum along the complementary direction.}
+    \label{fig:saddle-point}
+\end{figure}
 
 To grasp the relevance of these formulations, let us first see some canonical examples:
 \begin{itemize}

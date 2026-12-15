@@ -1,0 +1,7 @@
+\begin{tikzpicture}[scale=1]
+    \draw[thick, fill=blue!5, smooth cycle] plot coordinates {(0,0) (3,-0.5) (4,1.5) (2,2.5) (-0.5,1.5)};
+    \draw[thick, dashed] (1, -0.7) .. controls (2, 0.5) and (1.5, 1.5) .. (2.5, 2.7);
+    \filldraw (1.7, 1.0) circle (1.5pt) node[below right] {$\boldsymbol{x}$};
+    \draw[->, ultra thick, blue] (1.7, 1.0) -- (2.5, 0.8) node[right] {$\boldsymbol{n}$};
+    \draw[->, ultra thick, red] (1.7, 1.0) -- (2.2, 1.7) node[above] {$\boldsymbol{t}(\boldsymbol{x}, t, \boldsymbol{n})$};
+\end{tikzpicture}

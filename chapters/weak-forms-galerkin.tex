@@ -34,22 +34,14 @@ The boundary integral pairs $\gamma_D v$ with $\gamma_N(\grad u)$, directly sugg
 \end{equation}
 namely prescribing the function value itself ($\gamma_D u = g$, a \emph{Dirichlet} condition) or prescribing its outward normal derivative ($\gamma_N(\grad u) = \grad u \cdot \vec n = h$, a \emph{Neumann} condition).
 
-More generally, consider a partition of the boundary $\overline{\partial\Omega} = \overline{\Gamma_D}\cup\overline{\Gamma_N}$ into two disjoint, relatively open surface segments $\Gamma_D$ and $\Gamma_N$:
+More generally, consider a partition of the boundary $\overline{\partial\Omega} = \overline{\Gamma_D}\cup\overline{\Gamma_N}$ into two disjoint, relatively open surface segments $\Gamma_D$ and $\Gamma_N$, as depicted in Figure~\ref{fig:mixed-bc-domain}.
 
-\begin{center}
-\begin{tikzpicture}[scale=1.35]
-    % Domain
-    \draw[thick, fill=blue!5] (0,0) to[out=90,in=180] (1.5,1.5) to[out=0,in=90] (3,0) to[out=270,in=0] (1.5,-1.5) to[out=180,in=270] (0,0);
-    % Dirichlet Boundary
-    \draw[very thick, red] (0,0) to[out=90,in=180] (1.5,1.5);
-    \node[red, left] at (0.4, 1.1) {$\Gamma_D$};
-    % Neumann Boundary
-    \draw[very thick, green!60!black] (1.5,1.5) to[out=0,in=90] (3,0) to[out=270,in=0] (1.5,-1.5) to[out=180,in=270] (0,0);
-    \node[green!60!black, right] at (2.9, -0.6) {$\Gamma_N$};
-    % Label
-    \node at (1.5, 0) {$\Omega$};
-\end{tikzpicture}
-\end{center}
+\begin{figure}[ht!]
+    \centering
+    \input{figures/mixed-bc-domain.tex}
+    \caption{Partition of the boundary $\partial\Omega$ into a Dirichlet part $\Gamma_D$ and a Neumann part $\Gamma_N$.}
+    \label{fig:mixed-bc-domain}
+\end{figure}
 
 Suppose we impose mixed boundary conditions:
 \begin{equation}\label{eq:mixed-poisson-strong}
@@ -201,7 +193,11 @@ Consider the mixed problem~\eqref{eq:mixed-poisson-strong} under the assumption 
 \begin{equation*}
     a(v,v) = \|\grad v\|_{0,\Omega}^2 \geq \frac{1}{1 + C_P^2}\|v\|_{1,\Omega}^2 \qquad \forall v\in V_0.
 \end{equation*}
-If $g = 0$ on $\Gamma_D$, then $V_g = V_0$ is already a Hilbert space; since $\ell(v) \coloneqq \langle f, v\rangle_{V_0'\times V_0} + \langle h, \gamma_D v\rangle_{H^{-1/2}(\Gamma_N)\times H^{1/2}(\Gamma_N)}$ belongs to $V_0'$ by the trace inequality, Lemma~\ref{lemma:lax-milgram} directly gives a unique solution $u\in V_0$.
+If $g = 0$ on $\Gamma_D$, then $V_g = V_0$ is already a Hilbert space. Defining the linear functional
+\begin{equation*}
+    \ell(v) \coloneqq \langle f, v\rangle_{V_0'\times V_0} + \langle h, \gamma_D v\rangle_{H^{-1/2}(\Gamma_N)\times H^{1/2}(\Gamma_N)},
+\end{equation*}
+we have $\ell\in V_0'$ by the trace inequality, so Lemma~\ref{lemma:lax-milgram} directly gives a unique solution $u\in V_0$.
 
 When $g \in H^{1/2}(\Gamma_D)$ is non-homogeneous ($g\neq 0$), $V_g$ is an affine space rather than a vector space, so Lax-Milgram cannot be applied directly on $V_g$. Instead, we use a \emph{lifting}: by the surjectivity of the trace operator, there exists $u_g \in H^1(\Omega)$ such that $\gamma_D u_g|_{\Gamma_D} = g$ (with $\|u_g\|_{1,\Omega} \leq C_T \|g\|_{1/2,\Gamma_D}$). Decomposing $u = u_0 + u_g$ with unknown $u_0 \in V_0$ and substituting into~\eqref{eq:weak-form-poisson} moves the known lifting to the right-hand side: find $u_0 \in V_0$ such that
 \begin{equation*}
@@ -400,7 +396,10 @@ with $a(u,v) \coloneqq (\nabla u, \nabla v)_{0,\Omega}$, and let $\mathcal{T}_h$
     \end{equation}
     Adding both identities yields a \emph{consistent} variational formulation on $V_h$: find $u_h\in V_h$ such that for all $v_h\in V_h$,
     \begin{equation}
-        a(u_h,v_h) - (\nabla u_h \cdot \vec n, v_h)_{0,\partial\Omega} - \theta (u_h,\nabla v_h\cdot \vec n)_{0,\partial\Omega} + (\gamma u_h, v_h)_{0,\partial\Omega} = (f,v_h)_{0,\Omega} + (g,\gamma v_h - \theta \nabla v_h\cdot \vec n)_{0,\partial\Omega}.
+        \begin{aligned}
+            a(u_h,v_h) &- (\nabla u_h \cdot \vec n, v_h)_{0,\partial\Omega} - \theta (u_h,\nabla v_h\cdot \vec n)_{0,\partial\Omega} + (\gamma u_h, v_h)_{0,\partial\Omega} \\
+            &= (f,v_h)_{0,\Omega} + (g,\gamma v_h - \theta \nabla v_h\cdot \vec n)_{0,\partial\Omega}.
+        \end{aligned}
     \end{equation}
     Let $\zeta$ denote the piecewise-constant boundary function equal to the local facet diameter $h_F$ on each boundary facet $F$, and set $\gamma = \beta_0 \zeta^{-1}$ with parameter $\beta_0 > 0$. Using the discrete trace-inverse inequality on $V_h$ (see Section~\ref{sec:inverse-inequalities}),
     \begin{equation}
