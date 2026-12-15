@@ -6,9 +6,16 @@
 \usepackage{subcaption,graphicx}
 \usepackage{fullpage}
 \usepackage{booktabs}
-\usepackage{hyperref}
+\usepackage{scrhack}
 \usepackage{environ}
 \usepackage[most]{tcolorbox}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{todonotes}
+\usepackage{cancel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
 %%%% Remove some annoying hyperref warnings. %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % See https://tex.stackexchange.com/questions/10555/hyperref-warning-token-not-allowed-in-a-pdf-string
 \makeatletter
@@ -16,32 +23,24 @@
 \makeatother
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\usepackage{algorithm}
-\usepackage{algpseudocode}
-\usepackage{mathtools}
-\usepackage{todonotes}
-\usepackage{cancel}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-
-\DeclareMathOperator{\spanned}{\text{span}}
+\DeclareMathOperator{\spanned}{span}
 \DeclareMathOperator{\grad}{\nabla}
-\DeclareMathOperator{\Grad}{\text{Grad}}
-\DeclareMathOperator{\Cof}{\text{Cof}}
-\DeclareMathOperator{\dive}{\text{div}}
-\DeclareMathOperator{\Dive}{\text{Div}}
-\DeclareMathOperator{\curl}{\text{curl}}
-\DeclareMathOperator{\Curl}{\text{Curl}}
-\DeclareMathOperator{\tr}{\text{tr}}
-\DeclareMathOperator{\inv}{\text{Inv}}
-\DeclareMathOperator{\dom}{\text{dom}}
-\DeclareMathOperator{\supp}{\text{supp}}
-\DeclareMathOperator{\diag}{\text{diag}}
+\DeclareMathOperator{\Grad}{Grad}
+\DeclareMathOperator{\Cof}{Cof}
+\DeclareMathOperator{\dive}{div}
+\DeclareMathOperator{\Dive}{Div}
+\DeclareMathOperator{\curl}{curl}
+\DeclareMathOperator{\Curl}{Curl}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\inv}{Inv}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\bolddiag}{\textbf{diag}}
-\DeclareMathOperator{\im}{\text{im}}
-\DeclareMathOperator{\dist}{\text{dist}}
-\DeclareMathOperator{\rank}{\text{rank}}
-\DeclareMathOperator{\interior}{\text{int}}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\interior}{int}
 \DeclareMathOperator{\sym}{sym}
 \DeclareMathOperator{\symm}{symm}
 

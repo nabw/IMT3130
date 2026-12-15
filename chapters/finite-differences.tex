@@ -7,16 +7,16 @@ This section has been partly extracted from some notes from the WIAS in Berlin. 
 \section{First and second order discrete derivatives}\label{sec:first-second-fd}
 Probably the simplest (and oldest) idea for approximating equations stems from the use of Taylor's theorem:
 \begin{theorem}\label{thm:taylor}
-    Consider a function $f$ in $C^n((a,b), \R)$, i.e. $n$ times differentiable whose derivatives are well-defined in $a$. Then, there is some $\xi$ in $(a,b)$ such that
+    Consider a function $f$ in $C^n([a,b], \R)$. Then, there is some $\xi$ in $(a,b)$ such that
     \begin{equation}
         f(b) = \sum_{k=0}^{n-1}\frac{f^{(k)}(a)}{k!}(b-a)^k + \frac{f^{(n)}(\xi)}{n!}(b-a)^n.
     \end{equation}
 \end{theorem}
-Naturally, this arises from the mean value theorem when $n=1$. From now on we consider our setting to be in $\R$. For any continuous function $f:(a,b)\to \R$, we can define its associated \emph{grid function} given by its evaluation in a finite set of points. We sometimes refer to this as \emph{collocation}. Set $a<b$, and define the points $a=x_1<\hdots<x_N=b$ with $h_i=x_{i+1}-x_{i}$, such that we have $N$ points, and define the grid operator $R_h$ and the grid function $R_h f$ as
+Naturally, this arises from the mean value theorem when $n=1$. From now on we consider our setting to be in $\R$. For any continuous function $f:[a,b]\to \R$, we can define its associated \emph{grid function} given by its evaluation at a finite set of points. We sometimes refer to this as \emph{collocation}. Set $a<b$, and define the points $a=x_1<\hdots<x_N=b$ with $h_i=x_{i+1}-x_{i}$, such that we have $N$ points, and define the grid operator $R_h$ and the grid function $R_h f$ as
 \begin{equation}\label{eq:def-grid-function}
     \begin{aligned}
-        R_h:C((a,b),\R)&\to [\R^N\to \R^N]\\
-        f &\mapsto R_h f \coloneqq (f(x_1), \dots, f(x_N)).
+        R_h:C([a,b],\R)&\to \R^N\\
+        f &\mapsto R_h f \coloneqq (f(x_1), \dots, f(x_N))^\top.
     \end{aligned}
 \end{equation}
 We can then define the following difference operators: 
@@ -34,32 +34,32 @@ We can then define the following difference operators:
         Df(x_i) \coloneqq \frac{f_{i+1} - f_{i-1}}{h_{i} + h_{i-1}}
     \end{equation*}
 \end{itemize}
-A nice simple exercise is to extend these ideas to second order derivatives, which all stem from Taylor's formula. The application we will be interested is in that of approximating the action of a differential operator using these formulas. For this, we will focus on the forward difference formula. At each grid point we will have
+A nice simple exercise is to extend these ideas to second order derivatives, which all stem from Taylor's formula. The application we will be interested in is that of approximating the action of a differential operator using these formulas. For this, we will focus on the forward difference formula. At each grid point we will have
 \begin{equation}
-    D^+f(x_i) = \frac{f_{i+1} - f_i}{h_{i+1}} = \frac 1{h_{i+1}} [-1\quad 1]\begin{bmatrix}f_i \\ f_{i+1}\end{bmatrix},
+    D^+f(x_i) = \frac{f_{i+1} - f_i}{h_{i}} = \frac{1}{h_{i}} [-1\quad 1]\begin{bmatrix}f_i \\ f_{i+1}\end{bmatrix},
 \end{equation}
 so that defining the matrix $\mat D_h^+$ in $\R^{N\times N}$ as
 \begin{equation}
-    [\mat D_h^+]_{ij} = \begin{cases} -1/h_{i+1} & j=i \\ 1/h_i  & j=i+1 \\ 0 & \text{elsewhere} \end{cases}
+    [\mat D_h^+]_{ij} = \begin{cases} -1/h_{i} & j=i, \\ 1/h_i  & j=i+1, \\ 0 & \text{elsewhere,} \end{cases}
 \end{equation}
-we obtain an operator which, given a grid function, it yields its discrete derivative. Naturally, care has to be taken at the last point, where we can simply use instead a backwards difference. 
+we obtain an operator which, given a grid function, yields its discrete derivative. Naturally, care has to be taken at the last point $i=N$, where we can simply use instead a backward difference. 
 
-The standard way of approximating second order derivatives is that of using a finite difference approximation twice. It is given by the following: 
+The standard way of approximating second order derivatives is that of using a finite difference approximation twice. On a uniform grid ($h_i = h$), it is given by the following: 
 \begin{tightalign}
     f''(x) &\approx D^+(f')(x) \notag \\
            &=\frac{f'(x+h) - f'(x)}{h} \notag\\
            &\approx\frac{\frac{f(x+h) - f(x)}{h} - \frac{f(x) - f(x-h)}{h}}{h} \notag\\
            &= \frac{f(x+h) - 2f(x) + f(x-h)}{h^2}.
 \end{tightalign}
-We note that the intermediate steps show that these computations can be represented as the matrix product $\mat D^+ \mat D^-$, where the order of differentiation can be inverted and thus equivalently $\mat D^- \mat D^+$. 
+We note that the intermediate steps show that these computations can be represented as the matrix product $\mat D_h^+ \mat D_h^-$, where the order of differentiation can be inverted and thus equivalently $\mat D_h^- \mat D_h^+$. 
 
 The order of convergence of the previously computed schemes can be derived from Taylor's theorem. 
-\begin{figure}[!h]
+\begin{figure}[ht!]
     \centering
     \begin{tikzpicture}
         \begin{loglogaxis}[ 
             xlabel={$h$}, 
-            ylabel={$\|y' - Dy\|_{\infty}$}, 
+            ylabel={$\|u' - Du\|_{\infty}$}, 
             legend style={at={(1.05,0.5)}, anchor=west, column sep=1ex, legend columns=1, align=left}, 
             grid=major,
             width=10cm, height=6cm, % Adjust the size if needed
@@ -97,7 +97,7 @@ from which we readily obtain that $| D^+f(x) - f'(x) | = O(h)$, so that forward 
     f(x+h) &= f(x) + hf'(x) + \frac {h^2} 2 f''(x) + \mathcal O(h^3) \\
     f(x-h) &= f(x) - hf'(x) + \frac {h^2} 2 f''(x) + \mathcal O(h^3),
 \end{tightalign*}
-and the conclusion follows from adding both equations. However, it is noteworthy that although the convergence is quadratic for large $h$, they become unstable for very small $h$, see Figure~\ref{fig:fd_convergence}.
+and the conclusion follows from subtracting both equations and dividing by $2h$. However, it is noteworthy that although the convergence is quadratic for moderately small $h$, floating-point roundoff error (catastrophic cancellation of order $\epsilon_{\text{mach}}/h$) dominates for very small $h$, see Figure~\ref{fig:fd_convergence}.
 
 \paragraph{The empirical convergence rate} One issue that is always overlooked is the computation of an \emph{empirical} convergence rate, so we will write it here once and for all so that it is never an issue again. Assume that some error $\vec e_h$ converges to zero in some $X$ norm with rate $k$:
 \begin{equation*}
@@ -107,7 +107,7 @@ Then, given a sequence of mesh sizes $h$ and errors as $(h_j, [\vec e_h]_j)$, we
 \begin{equation*}
     \log \|[\vec e_h]_j\|_X \leq \log C + k \log h_j,
 \end{equation*}
-and note that we obtain roughly a line equation if we assume an equality. Because of this, we can estimate now estimate the slope of our line equation using two consecutive points as
+and note that we obtain roughly a line equation if we assume an equality. Because of this, we can now estimate the slope of our line equation using two consecutive points as
 \begin{equation*}
     k \approx \frac{\log \|[\vec e_h]_{j+1}\|_X - \log \|[\vec e_h]_j\|_X}{ \log h_{j+1} - \log h_j},
 \end{equation*}
@@ -118,7 +118,7 @@ which yields the classical expression
 This is also referred to sometimes as the \emph{numerical convergence rate}. 
 
 \section{Stability and convergence analysis}\label{sec:fd-convergence-analysis}
-We can now propose a mechanism for discretizing differential operators. A central question regards the capability of approximation that such an objects has, which finds its answer in the Lax equivalence theorem. We will first require other definitions, and we will assume that our differential operators are \emph{densely-defined}, a property that is studied more carefully in Section~\ref{chapter:sturm-liouville}.
+We can now propose a mechanism for discretizing differential operators. A central question regards the approximation capability that such an object has, which finds its answer in the Lax equivalence theorem. We will first require other definitions, and we will assume that our differential operators are \emph{densely-defined}, a property that is studied more carefully in Chapter~\ref{chapter:sturm-liouville}.
 
 \begin{definition}[Consistency]
     Consider some differential operator $\mathcal A$ that is densely-defined. A discrete operator $\mat A_h$ in $\R^{N\times N}$ is said to be \emph{consistent} with $\mathcal A$ of order $k$ if for all sufficiently smooth functions it holds that
@@ -140,50 +140,47 @@ We finally consider an infinite dimensional problem given by
 \begin{equation}
     \mathcal A u = f
 \end{equation}
-and its finite difference approximation as
+and its finite difference approximation (with $\vec f_h = R_h f$) as
 \begin{equation}\label{def:fd-approx}
     \mat A_h \vec u_h = \vec f_h,
 \end{equation}
 which will allow us to define convergence. 
 
 \begin{definition}[Convergence]
-    The finite difference scheme~\ref{def:fd-approx} is said to be convergent of order $k$ in the discrete maximum norm if the discrete solution and the continuous one satisfy that 
+    The finite difference scheme~\eqref{def:fd-approx} is said to be convergent of order $k$ in the discrete maximum norm if the discrete solution and the continuous one satisfy that 
     \begin{equation}\label{def:fd-convergence}
         \| \vec u_h - R_h u \|_{\infty,h} \leq C h^k.
     \end{equation}
-    This is sometimes stated more weakly by saying simply that $\| \vec u_h - R_h u \|_{\infty,h}$ is $\mathcal O(h^k)$. 
+    This is sometimes stated more weakly by saying simply that $\| \vec u_h - R_h u \|_{\infty,h}$ is $\mathcal O(h^k)$, or $\|\vec u_h - R_h u\|_{\infty,h} \to 0$ as $h\to 0$. 
 \end{definition}
 \begin{theorem}[Lax equivalence theorem]\label{thm:lax-equivalence}
-    Let $ \mat A_h \vec u_h = \vec f_h$ be the finite difference discretization for the problem $\mathcal A u = f$ as defined above. If $A_h$ is consistent, then stability and convergence are equivalent. 
+    Let $\mat A_h \vec u_h = \vec f_h$ (with $\vec f_h = R_h f$) be the finite difference discretization for the problem $\mathcal A u = f$ as defined above. If $\mat A_h$ is consistent, then stability and convergence are equivalent. 
     \begin{proof}
-        The stability to convergence part is taken directly from the aforementioned notes. The convergence to stability is instead partly inspired by the notes by Long Chen on abstract convergence analysis~\cite{chenLFDM}.
+        The stability to convergence part is taken directly from the aforementioned notes. The convergence to stability direction is partly inspired by the notes by Long Chen on abstract convergence analysis~\cite{chenLFDM}.
         \begin{itemize}
             \item Stability $\implies$ convergence: we bound the convergence error as
             \begin{tightalign*}
                 \| \vec u_h - R_h u\|_{\infty,h} &\leq C\|\mat A_h(\vec u_h - R_hu) \|_{\infty,h}  \tag{stability} \\
-                &=C \| f_h - \mat A_hR_h u \|_{\infty,h} \\
+                &=C \| \vec f_h - \mat A_hR_h u \|_{\infty,h} \\
                 &=C \| R_h f - \mat A_hR_h u\|_{\infty,h}\\
                 &=C \|R_h(\mathcal A u) - \mat A_hR_h u\|_{\infty,h} \\
-                &\leq Ch^k  \tag{consistency}.
+                &\leq C \tilde C h^k  \tag{consistency}.
             \end{tightalign*}
-            \item Convergence $\implies$ stability: For this proof we will require the solution $u$ to be continuous, that the discrete operator $\mat A_h$ is invertible, and that the inverse operator $\mathcal A$ is bijective and bounded, i.e. $\| \mathcal A \| \leq M$. By taking inverses, we can write stability as 
+            \item Convergence $\implies$ stability: Assume that for every $f$ in the Banach space $X = C([a,b])$ (equipped with the supremum norm $\|\cdot\|_\infty$), the continuous problem admits a unique solution $u = \mathcal{A}^{-1} f \in X$ with $\mathcal{A}^{-1} \in \mathcal{L}(X, X)$ bounded ($\|\mathcal{A}^{-1} f\|_\infty \leq C_2 \|f\|_\infty$), that each discrete matrix $\mat A_h$ is invertible, and that $\|\vec u_h - R_h u\|_{\infty,h} \to 0$ as $h\to 0$. By taking inverses, stability~\eqref{def:stability} is equivalent to the uniform bound
                 \begin{equation*}
-                    \| \mat A_h^{-1}\vec f_h \|_{\infty, h} \leq C \|\vec f_h\|_{\infty, h},
+                    \| \mat A_h^{-1}\vec f_h \|_{\infty, h} \leq C \|\vec f_h\|_{\infty, h} \qquad \forall \vec f_h \in \R^N.
                 \end{equation*}
-                which is simply the continuity of the inverse map $\mat A_h^{-1}$. Consider an arbitrary grid vector $\vec f_h$, and we denote the associated problem solution as $\vec u_h$, where $\mat A_h \vec u_h = \vec f_h$. Using this, we have that
+                To work on the fixed Banach space $X$, let $P_h : \R^N \to X$ denote the piecewise-linear interpolation operator associated with the grid, which satisfies $R_h P_h \vec v_h = \vec v_h$ and $\|P_h \vec v_h\|_\infty = \|\vec v_h\|_{\infty,h}$ for all $\vec v_h \in \R^N$, and define the family of operators $T_h \coloneqq P_h \mat A_h^{-1} R_h \in \mathcal{L}(X, X)$. For any fixed $f \in X$ with $u = \mathcal{A}^{-1} f$ and $\vec u_h = \mat A_h^{-1} R_h f$, we have
                 \begin{tightalign*} 
-                    \|\mat A_h^{-1}\vec f_h\|_{\infty,h} = \| \vec u_h \|_{\infty, h} &\leq \| \vec u_h - R_h u \|_{\infty, h} + \| R_h u \|_{\infty, h}    \tag{convergence}\\
-                    &\leq C h^k + \| R_h \mathcal A^{-1} f \|_{\infty, h}.
+                    \|T_h f\|_\infty = \|\mat A_h^{-1} R_h f\|_{\infty,h} = \| \vec u_h \|_{\infty, h} &\leq \| \vec u_h - R_h u \|_{\infty, h} + \| R_h u \|_{\infty, h} \\
+                    &\leq \| \vec u_h - R_h u \|_{\infty, h} + \| u \|_\infty \\
+                    &\leq \| \vec u_h - R_h u \|_{\infty, h} + C_2 \| f \|_\infty.
                 \end{tightalign*}
-                To bound this last term, we note that $R_h$ yields pointwise evaluations, so for any continuous function $\eta$ it will hold that
+                Since $\|\vec u_h - R_h u\|_{\infty,h} \to 0$ as $h\to 0$, the right-hand side is bounded uniformly in $h$ for each fixed $f\in X$. By the uniform boundedness principle (Theorem~\ref{thm:banach-steinhaus}), there exists $C > 0$ independent of $h$ such that $\|T_h\|_{\mathcal{L}(X,X)} \leq C$ for all $h$. Given any grid vector $\vec f_h \in \R^N$, choosing $f = P_h \vec f_h \in X$ yields $R_h f = \vec f_h$ and $\|f\|_\infty = \|\vec f_h\|_{\infty,h}$, whence
                 \begin{equation*}
-                    \| R_h \eta \|_{\infty,h} \leq \| \eta \|_0,
+                    \| \mat A_h^{-1} \vec f_h \|_{\infty,h} = \| P_h \mat A_h^{-1} R_h f \|_\infty = \| T_h f \|_\infty \leq C \| f \|_\infty = C \|\vec f_h\|_{\infty,h},
                 \end{equation*}
-                where $\| \eta \|_0$ is the supremum norm. Finally, we use that $\mathcal A$ is a continuous bijection, and thus from the open mapping theorem it holds that $\|\mathcal A^{-1}\|$ is bounded by some constant $C_2$. Using this fact, the previous estimate becomes 
-                \begin{equation*}
-                    \| \mat A_h^{-1} \vec f_h \|_{\infty,h} \leq Ch^k + \| \mathcal A^{-1} f \|_0 \leq C h^k + C_2 \| f \|_0<\infty,
-                \end{equation*}
-                which in particular shows that $ \| \mat A_h^{-1} \vec f_h \|$ is bounded for all $\vec f_h$. The uniform boundedness principle then yields that the operator $\mat A_h^{-1}$ is bounded, which concludes the proof.
+                which concludes the proof.
         \end{itemize}
     \end{proof}
 \end{theorem}
@@ -197,58 +194,58 @@ which will allow us to define convergence.
 This technique allows for a direct and rigorous computation of the convergence error and its rate. An important remark is that one must be careful with the choice of $u^{\text{ex}}$, since for a fixed discrete method, some $u^{\text{ex}}$ may be inherently easier or harder to approximate, leading to deceptively low or high numerical convergence errors, and incorrect rates. This may be a desirable effect when comparing methods, but it may not be desirable when one is analyzing a different error behavior, for instance with respect to the mesh size.
 
 \paragraph{Stability of the discrete Laplacian in 1D}
-Let us now study the stability of the discretized Laplacian operator in 1D, $-\Delta u = -u''$, over the interval $[a,b]$ with $a<b$ and homogeneous boundary conditions $u_h(x_1) = u_h(x_N) = 0$. Consider $\Omega_h = \{x_i\}_{i=1}^N$ a grid of $[a,b]$ with $N$ equispaced elements, where $x_1=a$ and $x_{N}=b$, and mesh size $h=(b-a)/N$. Recall that the numerical second derivative can be approximated by the three-point approximation derived above, which for a given interior point is given by
+Let us now study the stability of the discretized Laplacian operator in 1D, $-\Delta u = -u''$, over the interval $[a,b]$ with $a<b$ and homogeneous boundary conditions $u_h(x_1) = u_h(x_N) = 0$. Consider $\overline{\Omega}_h = \{x_i\}_{i=1}^N$ a grid of $[a,b]$ with $N$ equispaced nodes, where $x_1=a$ and $x_{N}=b$, mesh size $h=(b-a)/(N-1)$, interior grid $\Omega_h = \{x_2,\dots,x_{N-1}\}$, and boundary grid $\Gamma_h = \{x_1, x_N\}$. Recall that the numerical second derivative can be approximated by the three-point approximation derived above, which for a given interior point $x_i\in\Omega_h$ is given by
 \begin{equation}
     -u_h''(x_i) =  \frac{1}{h^2}(-u_h(x_{i-1}) + 2u_h(x_i) - u_h(x_{i+1})).
 \end{equation}
-We note that in our discretized system we do not need to solve for $u_h(x_1)=u_h(x_N)=0$ because of the boundary condition. This implies that the derivative at $x_2$ and $x_{N-1}$ is
+We note that in our discretized system we do not need to solve for $u_h(x_1)=u_h(x_N)=0$ because of the boundary condition. This implies that the discrete operator at $x_2$ and $x_{N-1}$ is
 \begin{tightalign*}
-    -u_h''(x_2) &= \frac{1}{h^2}(\cancel{-u_h(x_{1})} + 2u_h(x_2) - u_h(x_{3})) = \frac{1}{h^2}(2u_h(x_2) - u_h(x_{3}))\\
+    -u_h''(x_2) &= \frac{1}{h^2}(\cancel{-u_h(x_{1})} + 2u_h(x_2) - u_h(x_{3})) = \frac{1}{h^2}(2u_h(x_2) - u_h(x_{3})),\\
     -u_h''(x_{N-1}) &= \frac{1}{h^2}(-u_h(x_{N-2}) + 2u_h(x_{N-1}) - \cancel{u_h(x_{N})}) = \frac{1}{h^2}(-u_h(x_{N-2}) + 2u_h(x_{N-1})),
 \end{tightalign*}
-and thus the finite difference operator associated with $-\Delta$ is
+and thus the $(N-2)\times(N-2)$ finite difference matrix associated with $-\Delta$ is
 \begin{equation}\label{def:fd-operator-laplacian}
-    A_h = \frac{1}{h^2} \begin{bmatrix} 2 & -1 & 0 & \cdots & 0 \\ -1 & 2 & -1 & \cdots & 0 \\ 0 & -1 & 2 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 2\end{bmatrix}.
+    \mat A_h = \frac{1}{h^2} \begin{bmatrix} 2 & -1 & 0 & \cdots & 0 \\ -1 & 2 & -1 & \cdots & 0 \\ 0 & -1 & 2 & \cdots & 0 \\ \vdots & \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & 0 & \cdots & 2\end{bmatrix},
 \end{equation}
-where we have $-\Delta u \approx A_h u_h$. To show stability, we will use that it actually satisfies a discrete maximum principle. 
+where we have $-\Delta u \approx \mat A_h \vec u_h$. To show stability, we will use that it satisfies a discrete maximum principle. 
 \begin{theorem}[Discrete maximum principle (DMP)]
-    Let $A_h$ be the finite difference operator defined above. Then, for any grid function $u_h$ such that $A_h u_h \geq 0$, it holds that
+    Let $\mat A_h$ be the finite difference operator defined above (acting at interior nodes $\Omega_h$ using boundary values on $\Gamma_h$). Then, for any grid function $u_h$ on $\overline{\Omega}_h$ such that $(\mat A_h u_h)(x_i) \leq 0$ for all $x_i\in\Omega_h$, it holds that
     \begin{equation}
-        \max_{x_i\in \Omega_h} u_h \leq \max_{x_i\in \Gamma_h} u_h,
+        \max_{x_i\in \overline{\Omega}_h} u_h(x_i) \leq \max_{x_i\in \Gamma_h} u_h(x_i),
     \end{equation}
-    where $x_i$ is an interior node of $\Omega_h$ and the equality holds if and only if $u_h$ is constant.
+    and if $\max_{x_i\in\Omega_h} u_h(x_i) = \max_{x_i\in\Gamma_h} u_h(x_i)$, then $u_h$ is constant.
     \begin{proof}
-        We proceed by contradiction, so we assume that $u_h(x_i) \overset{(*)}{=} \max_{x\in \Omega_h} u_h > \max_{x\in \Gamma_h} u_h$, where this maximum is achieved at the internal node $x_i\in \Omega_h$. Then, from the centered difference scheme we get
+        We proceed by contradiction: assume that $u_h(x_i) \overset{(*)}{=} \max_{x\in \overline{\Omega}_h} u_h(x) > \max_{x\in \Gamma_h} u_h(x)$, where this maximum is achieved at an interior node $x_i\in \Omega_h$. Then, from the three-point centered difference scheme we get
         \begin{equation*}
-            2u_h(x_i) = u_h(x_{i-1}) + u_h(x_{i+1}) - h^2 \underbrace{A_h u_h(x_i)}_{\geq 0} \leq u_h(x_{i-1}) + u_h(x_{i+1}) \overset{(*)}{\leq} 2u_h(x_i),
+            2u_h(x_i) = u_h(x_{i-1}) + u_h(x_{i+1}) + h^2 \underbrace{(\mat A_h u_h)(x_i)}_{\leq 0} \leq u_h(x_{i-1}) + u_h(x_{i+1}) \overset{(*)}{\leq} 2u_h(x_i),
         \end{equation*}
-        which implies that $u_h(x_i)$ is constant in the discrete neighborhood of $x_i$. Repeating this argument recursively for all interior points, we conclude that $u_h(x_i)$ is constant in $\Omega_h$, which contradicts the assumption. Hence, the discrete maximum principle holds.
+        which forces $u_h(x_{i-1}) = u_h(x_{i+1}) = u_h(x_i)$, so $u_h$ is constant in the discrete neighborhood of $x_i$. Repeating this argument recursively across all grid nodes up to the boundary $\Gamma_h$, we conclude that $u_h$ is constant on $\overline{\Omega}_h$, contradicting $\max_{\overline{\Omega}_h} u_h > \max_{\Gamma_h} u_h$. Hence, the discrete maximum principle holds.
     \end{proof}
 \end{theorem}
-We can apply this principle to show that $A_h$ is stable. 
+We can apply this principle to show that $\mat A_h$ is stable. 
 \begin{theorem}
-    Let $\Omega$ be a domain with boundary $\Gamma$, and $A_h$ the finite difference operator associated to the problem
+    Let $\Omega=(a,b)$ be an interval with boundary $\Gamma=\{a,b\}$, and $\mat A_h$ the finite difference operator associated to the problem
     \begin{equation}
         \begin{aligned}
             -\Delta u &= f && \tin \Omega, \\
             u &= g && \ton \Gamma.
         \end{aligned}
     \end{equation}
-    Then, if $A_h u_h = f_h$ in $\Omega_h$ and $u_h = g_h$ in $\Gamma_h$, it holds that
+    Then, if $\mat A_h u_h = f_h$ in $\Omega_h$ and $u_h = g_h$ on $\Gamma_h$, it holds that
     \begin{equation}
-        \|u\|_{\infty,h} \leq C\left(\|f\|_{\infty, h} + \|g\|_{\infty, h}\right),
+        \|u_h\|_{\infty,h} \leq C\left(\|f_h\|_{\infty, h} + \|g_h\|_{\infty, h}\right),
     \end{equation}
-    where we write $\|g\|_{\infty, h} = \sup_{x_i\in\Gamma_h}|g(x_i)|$. 
+    where we write $\|g_h\|_{\infty, h} = \max_{x_i\in\Gamma_h}|g_h(x_i)|$. 
     \begin{proof}
-        We will prove the theorem over $\R$. Using the comparison function $\phi(x) = \frac{c}{2}x^2$ where $c=\|f\|_{\infty, h}$ and consider a constant $M$ such that $\phi(x) \leq cM$ in $\Omega$. Using that $A_h \phi_h = c$ (inspired by $\phi''(x) = c$), we get
+        Consider the non-negative comparison function $\phi(x) = \frac{c}{2}x^2$ where $c=\|f_h\|_{\infty, h}$, and choose a constant $M>0$ such that $0 \leq \phi(x) \leq cM$ on $\overline{\Omega}$. Since $-\phi''(x) = -c$, a direct Taylor calculation shows that $\mat A_h \phi_h = -c$ at every interior grid node, and therefore
         \begin{equation*}
-            A_h(u_h + \phi_h) = A_h u_h + c = f_h + c \geq 0,
+            \mat A_h(u_h + \phi_h) = \mat A_h u_h - c = f_h - \|f_h\|_{\infty,h} \leq 0 \quad \tin \Omega_h.
         \end{equation*}
-        and using the discrete maximum principle (DMP) we obtain
+        Since $\phi_h \geq 0$, applying the discrete maximum principle (DMP) to $u_h + \phi_h$ yields
         \begin{equation*}
-            \max_{\Omega_h} u_h \leq \max_{\Omega_h} (u_h + \phi_h) \overset{\text{DMP}}{\leq} \max_{\Gamma_h} (u_h + \phi_h) = \|g_h\|_{\infty, h} + cM = \|g_h\|_{\infty, h} + M \|f\|_{\infty, h},
+            \max_{\overline{\Omega}_h} u_h \leq \max_{\overline{\Omega}_h} (u_h + \phi_h) \overset{\text{DMP}}{\leq} \max_{\Gamma_h} (u_h + \phi_h) \leq \|g_h\|_{\infty, h} + cM = \|g_h\|_{\infty, h} + M \|f_h\|_{\infty, h},
         \end{equation*}
-        and repeating the argument for $-u_h$ yields the lower bound for $\|u_h\|_{\infty,h}$. This shows that $A_h$ is stable.
+        and repeating the argument for $-u_h$ yields the symmetric lower bound, giving $\|u_h\|_{\infty,h} \leq \|g_h\|_{\infty,h} + M\|f_h\|_{\infty,h}$. This shows that $\mat A_h$ is stable.
     \end{proof}
 \end{theorem}
 
@@ -261,7 +258,7 @@ Sometimes, specially in stationary models, we cannot avoid having to solve a non
         u(b) &= u^b.
     \end{aligned}
 \end{equation}
-As usual, we set a discrete grid of $N$ equispaced interior points $a=x_1<\cdots<x_N=b$. Thus, at each non-boundary node $x_i$ we have the equation
+As usual, we set a discrete grid of $N$ equispaced points $a=x_1<\cdots<x_N=b$ (for simplicity take homogeneous boundary conditions $u^a = u^b = 0$; nonhomogeneous values simply shift the first and last components of the right-hand side). Thus, at each interior node $x_i$ ($i=2,\dots,N-1$) we have the equation
 \begin{equation}
     -\frac{1}{h^2}(u^{i+1}-2u^i+u^{i-1}) + \sin(u^i) = 0.
 \end{equation}
@@ -303,15 +300,15 @@ Let us analyze both methods for solving this problem.
     \end{equation*}
     which allows us to write the tangent system as
     \begin{equation*}
-        \left(\mat A_h + \bolddiag(\cos(\vec u^k))\right)\vec{\delta u}^{k+1} = -\left(\mat A_h \vec{u}^k + \bolddiag(\sin(\vec u^k))\right).
+        \left(\mat A_h + \bolddiag(\cos(\vec u_h^k))\right)\vec{\delta u}_h^{k+1} = -\left(\mat A_h \vec{u}_h^k + \sin(\vec u_h^k)\right).
     \end{equation*}
-    \item \emph{Fixed point}: similarly to the time-dependent case, we can \emph{delay} the evaluation of a nonlinearity. We do this by choosing a starting point $\vec u^0$ and evaluating the nonlinear part in the previous iteration $\vec u^k$. This yields
+    \item \emph{Fixed point}: similarly to the time-dependent case, we can \emph{delay} the evaluation of a nonlinearity. We do this by choosing a starting point $u^0$ and evaluating the nonlinear part at the previous iterate $u^k$. This yields
     \begin{equation*}
-        -\Delta \vec u^{k+1} + \sin(\vec u^k) = 0.
+        -\Delta u^{k+1} + \sin(u^k) = 0.
     \end{equation*}
     Note that we can enforce this equality at the discrete level as well, i.e. 
     \begin{equation*}
-        -A_h \vec u_h^{k+1} + \sin(\vec u_h^k) = 0,
+        \mat A_h \vec u_h^{k+1} + \sin(\vec u_h^k) = 0,
     \end{equation*}
     where $\vec u_h^k$ is the discrete vector $\vec u_h$ at the $k$-th iteration. In such cases, we can sometimes prove the convergence of the scheme. For that, we consider the discrete iterates $\vec u_h^k$ given by
     \begin{tightalign*}
@@ -328,13 +325,13 @@ Let us analyze both methods for solving this problem.
         &= C\|-(\sin(\vec u_h^k) - \sin(\vec u_h^{k-1}))\|_{\infty, h}\tag{Error equation}\\
         &\leq C\|\vec u_h^{k} - \vec u_h^{k-1}\|_{\infty, h}.\tag{$\sin$ is $1$-Lipschitz}
     \end{tightalign*}
-    Thus, as justified by the Banach fixed point theorem, which we will study in more detail in Section~\ref{sec:fixed-point-theorems}, the scheme is convergent if $C<1$, i.e. the iterative map is a \emph{contraction}. Otherwise, the scheme \emph{can converge}, but we have no theoretical guarantee from this analysis. Still, each fixed point iteration
+    Thus, as justified by the Banach fixed point theorem (Theorem~\ref{thm:banach-fixed-point}, whose nonlinear applications we study further in Section~\ref{sec:fixed-point-theorems}), the scheme is convergent if $C<1$, i.e. the iterative map is a \emph{contraction}. Otherwise, the scheme \emph{can converge}, but we have no theoretical guarantee from this analysis. Still, each fixed point iteration
     \begin{equation*}
         \mat A_h \vec u_h^{k+1} = - \sin(\vec u_h^k)
     \end{equation*}
     is much simpler than a Newton iteration
     \begin{tightalign*}
-        \left(\mat A_h + \bolddiag(\cos(\vec u^k))\right)\vec{\delta u}^{k+1} &= -\left(\mat A_h \vec{u}^k + \sin(\vec u^k)\right)\\
+        \left(\mat A_h + \bolddiag(\cos(\vec u_h^k))\right)\vec{\delta u}_h^{k+1} &= -\left(\mat A_h \vec{u}_h^k + \sin(\vec u_h^k)\right),\\
         \vec u_h^{k+1} &= \vec{u}^k_h + \vec{\delta u}_h^{k+1}.
     \end{tightalign*}
 \end{enumerate}
@@ -371,7 +368,7 @@ and so we can uniquely define the 1D vector $\vec f^I$ as the vector of all grid
 \begin{equation*}
     \vec f^I \coloneqq \vec f^{i(I)j(I)} = f(\vec X_{i(I)j(I)}) \in \R^{N_x N_y}.
 \end{equation*}
-For example, if one has a grid with $N_x=3$ and $N_y=2$, then the forward and inverse index maps are given as in Table 2.1.
+For example, if one has a grid with $N_x=3$ and $N_y=2$, then the forward and inverse index maps are given as in Table~\ref{tab:fd-index-maps}.
 \begin{table}[ht!]
     \centering
     \begin{subtable}{0.45\textwidth}
@@ -401,6 +398,7 @@ For example, if one has a grid with $N_x=3$ and $N_y=2$, then the forward and in
     \caption{Backward map}
     \end{subtable}
     \caption{Forward and inverse index maps for a 2D example.}
+    \label{tab:fd-index-maps}
 \end{table}
 
 Using these maps, we define a forward difference in $x$ and $y$ directions as $D^+_x f(\vec X)$ and $D^+_y f(\vec X)$ and note that they are given by
@@ -408,12 +406,12 @@ Using these maps, we define a forward difference in $x$ and $y$ directions as $D
     D^+_x f(\vec X_{ij}) = \frac 1{h_x} \left(\vec f^{(i+1)j} - \vec f^{ij}\right)= \frac 1 {h_x} \left( \vec f^{I(i+1,j)} - \vec f^{I(i,j)}\right), \\
     D^+_y f(\vec X_{ij}) = \frac 1{h_y} \left(\vec f^{i(j+1)} - \vec f^{ij}\right) = \frac 1{h_y} \left(\vec f^{I(i,j+1)} - \vec f^{I(i,j)}\right),
 \end{tightalign*}
-where we have used a slight abuse of notation by denoting both the 2D vector and 1D vectors as $\vec f^{ij}$ and $\vec f^I$ respectively. Further, the second derivative operators can be defined as 
+where we have used a slight abuse of notation by denoting both the 2D array and 1D vector entries as $\vec f^{ij}$ and $\vec f^I$ respectively. Further, assuming for simplicity $N_x = N_y$ and $h_x = h_y = h$ (otherwise one uses $\mat A_{h,x}$ and $\mat A_{h,y}$ of sizes corresponding to the $x$ and $y$ interior grids), the negative second derivative operators can be written in matrix form on the 2D grid array $f(\vec X) \in \R^{(N_x-2)\times(N_y-2)}$ as 
 \begin{tightalign*}
-    D_{xx} f(\vec X_{ij}) &= \frac{1}{h_x^2} \left( -\vec f^{(i+1)j} + 2\vec f^{ij} - \vec f^{(i-1)j}\right) = \frac{-1}{h_x^2} \left(\vec f^{I(i+1,j)} - 2\vec f^{I(i,j)} + \vec f^{I(i-1,j)}\right) = A_h f(\vec X_{ij}), \\
-    D_{yy} f(\vec X_{ij}) &= \frac{1}{h_y^2} \left( -\vec f^{i(j+1)} + 2\vec f^{ij} - \vec f^{i(j-1)}\right) = \frac{1}{h_y^2} \left( \vec f^{I(i,j+1)} - 2\vec f^{I(i,j)} + \vec f^{I(i,j-1)}\right) = f(\vec X_{ij})A_h^\top,
+    -D_{xx} f(\vec X_{ij}) &= \frac{1}{h_x^2} \left( -\vec f^{(i+1)j} + 2\vec f^{ij} - \vec f^{(i-1)j}\right) = \frac{-1}{h_x^2} \left(\vec f^{I(i+1,j)} - 2\vec f^{I(i,j)} + \vec f^{I(i-1,j)}\right) = [\mat A_h f(\vec X)]_{ij}, \\
+    -D_{yy} f(\vec X_{ij}) &= \frac{1}{h_y^2} \left( -\vec f^{i(j+1)} + 2\vec f^{ij} - \vec f^{i(j-1)}\right) = \frac{-1}{h_y^2} \left( \vec f^{I(i,j+1)} - 2\vec f^{I(i,j)} + \vec f^{I(i,j-1)}\right) = [f(\vec X)\mat A_h^\top]_{ij},
 \end{tightalign*}
-where $A_h$ is the discrete second derivative matrix. Let us now apply this for the Laplace equation with zero boundary conditions, that is,
+where $\mat A_h$ is the 1D discrete negative second derivative matrix~\eqref{def:fd-operator-laplacian}. Let us now apply this to the Poisson equation with zero boundary conditions, that is,
 \begin{equation}
     \begin{aligned}
         -\Delta u &= f && \tin \Omega, \\
@@ -422,79 +420,79 @@ where $A_h$ is the discrete second derivative matrix. Let us now apply this for 
 \end{equation}
 Here, the corresponding discrete equation is
 \begin{equation}
-    -\Delta u(\vec X_{ij}) = - \frac{\partial^2}{\partial x^2}\vec u(X_{ij}) - \frac{\partial^2}{\partial y^2} u(\vec X_{ij}) \approx A_h u(\vec X_{ij}) + u(\vec X_{ij})A_h^\top  = f(\vec X_{ij}),
+    -\Delta u(\vec X_{ij}) = - \frac{\partial^2}{\partial x^2} u(\vec X_{ij}) - \frac{\partial^2}{\partial y^2} u(\vec X_{ij}) \approx [\mat A_h u(\vec X) + u(\vec X)\mat A_h^\top]_{ij} = f(\vec X_{ij}),
 \end{equation}
-which is a matrix equation since $u(\vec X_{ij})$ is a grid function. We define a suitable index map $I$, which allows us to write the 1D vectors $u^I$ and $f^I$, and now it remains to define the operator matrix for these 1D vectors. For this, we use the Kronecker product $\otimes$ defined by
+which is a matrix equation since $u(\vec X)$ is a 2D grid array. Using the index map $I$, which stacks the columns of a 2D matrix into a 1D vector, we obtain the 1D vectors $\vec u^I$ and $\vec f^I$, and now it remains to define the operator matrix for these 1D vectors. For this, we use the Kronecker product $\otimes$ defined by
 \begin{equation*}
     \begin{aligned}
         \otimes : \R^{m\times n} \times \R^{p\times q} &\to \R^{mp\times nq}, \\
-        (A,B) &\mapsto A\otimes B \coloneqq \begin{bmatrix}
-            A_{11}B & A_{12}B & \cdots & A_{1n}B \\
-            A_{21}B & A_{22}B & \cdots & A_{2n}B \\
+        (\mat A,\mat B) &\mapsto \mat A\otimes \mat B \coloneqq \begin{bmatrix}
+            A_{11}\mat B & A_{12}\mat B & \cdots & A_{1n}\mat B \\
+            A_{21}\mat B & A_{22}\mat B & \cdots & A_{2n}\mat B \\
             \vdots & \vdots & \ddots & \vdots \\
-            A_{m1}B & A_{m2}B & \cdots & A_{mn}B
+            A_{m1}\mat B & A_{m2}\mat B & \cdots & A_{mn}\mat B
         \end{bmatrix}. \\
     \end{aligned}
 \end{equation*}
-Note that the meaning of $\otimes$ in this context is different to the tensor product defined in~\ref{eq:tensor-product-definition}. This operation is needed to correctly define the operator matrix. For this, we need a brief lemma to calculate this matrix. 
+Note that the meaning of $\otimes$ in this context is different from the tensor product defined in~\eqref{eq:tensor-product-definition}. This operation is needed to correctly define the operator matrix, as shown by the following lemma. 
 \begin{lemma}
-    Let $A\in R^{m\times n}$, $B\in \R^{p\times q}$ and $X\in \R^{q\times n}$. Denote the vector form of a matrix (in our case, a grid function) $A$ as $\vec A^I$, $A_i\in \R^n$ the rows of $A$ and $X_i\in \R^q$ the columns of $X$. Then, 
+    Let $\mat A\in \R^{m\times n}$, $\mat B\in \R^{p\times q}$ and $\mat X\in \R^{q\times n}$. Denote the column-stacked vectorization of a matrix $\mat X$ as $\vec X^I \in \R^{qn}$, $\vec A_r \in \R^{1\times n}$ the $r$-th row of $\mat A$, and $\vec X_c\in \R^q$ the $c$-th column of $\mat X$. Then, 
     \begin{equation*}
-        (BXA^\top)^I = (A\otimes B)\vec X^I.
+        (\mat B \mat X \mat A^\top)^I = (\mat A\otimes \mat B)\vec X^I.
     \end{equation*}
     \begin{proof}
-        We expand from the right hand side:
+        We expand from the right-hand side:
         \begin{tightalign*}
-            (A\otimes B)\vec x^I &= \begin{bmatrix}
-                A_{11}B & A_{12}B & \cdots & A_{1n}B \\
-                A_{21}B & A_{22}B & \cdots & A_{2n}B \\
+            (\mat A\otimes \mat B)\vec X^I &= \begin{bmatrix}
+                A_{11}\mat B & A_{12}\mat B & \cdots & A_{1n}\mat B \\
+                A_{21}\mat B & A_{22}\mat B & \cdots & A_{2n}\mat B \\
                 \vdots & \vdots & \ddots & \vdots \\
-                A_{m1}B & A_{m2}B & \cdots & A_{mn}B
+                A_{m1}\mat B & A_{m2}\mat B & \cdots & A_{mn}\mat B
             \end{bmatrix} \begin{bmatrix}
-                X_1^\top \\
-                X_2^\top \\
+                \vec X_1 \\
+                \vec X_2 \\
                 \vdots \\
-                X_n^\top
+                \vec X_n
             \end{bmatrix} \\
             &= \begin{bmatrix}
-                \sum_{i=1}^n A_{1i} B X_i\\
-                \sum_{i=1}^n A_{2i} B X_i\\
+                \sum_{c=1}^n A_{1c} \mat B \vec X_c\\
+                \sum_{c=1}^n A_{2c} \mat B \vec X_c\\
                 \vdots \\
-                \sum_{i=1}^n A_{mi} B X_i
+                \sum_{c=1}^n A_{mc} \mat B \vec X_c
             \end{bmatrix}\\
             &= \begin{bmatrix}
-                BXA_1^\top\\
-                BXA_2^\top\\
+                \mat B \mat X \vec A_1^\top\\
+                \mat B \mat X \vec A_2^\top\\
                 \vdots \\
-                BXA_m^\top\\
+                \mat B \mat X \vec A_m^\top\\
             \end{bmatrix}\\
-            &= (BXA^\top)^I.
+            &= (\mat B \mat X \mat A^\top)^I,
         \end{tightalign*}
+        since $\mat B \mat X \vec A_r^\top \in \R^p$ is precisely the $r$-th column of $\mat B \mat X \mat A^\top \in \R^{p\times m}$.
     \end{proof}
 \end{lemma}
-Now, we take the 1D vector form of the discrete Laplace equation and invoke the above lemma with $A=I$ the identity matrix:
+Now, we take the 1D vector form of the discrete Poisson equation and invoke the above lemma with $\mat I$ the identity matrix:
 \begin{tightalign*}
-    \vec f^I &= (A_h u(\vec X_{ij}) + u(\vec X_{ij})A_h^\top)^I\\
-    &= (A_h u(\vec X_{ij}) I)^I + (I u(\vec X_{ij})A_h^\top)^I\\
-    &= (I\otimes A_h)\vec u^I + (A_h^\top \otimes I)\vec u^I\\
-    &= (A_h\otimes I + I\otimes A_h)\vec u^I \tag{$A_h$ symmetric}.
+    \vec f^I &= (\mat A_h u(\vec X) + u(\vec X)\mat A_h^\top)^I\\
+    &= (\mat A_h u(\vec X) \mat I)^I + (\mat I u(\vec X)\mat A_h^\top)^I\\
+    &= (\mat I\otimes \mat A_h)\vec u^I + (\mat A_h \otimes \mat I)\vec u^I,
 \end{tightalign*}
-Thus, our new operator is now $D^2_h = A_h\otimes I + I\otimes A_h$, and then the discrete Laplace equation is reduced to the linear system $D^2_h \vec u^I = \vec f^I$, where $D^2_h$ is sparse by construction. We can use the same methods as before to prove the stability of the scheme.  
+where we noted $(\mat A_h^\top)^\top = \mat A_h$ in the second term (and $\mat A_h$ is symmetric). Thus, our 2D discrete Laplacian matrix is $\mat D^2_h = \mat A_h\otimes \mat I + \mat I\otimes \mat A_h$, and the discrete Poisson equation reduces to the sparse linear system $\mat D^2_h \vec u^I = \vec f^I$. We can use the same methods as before to prove the stability of the scheme.  
 
 \section{Time discretization}\label{sec:fd-time-discretization}
-Time discretization is an enormous topic, so here we provide simple strategies and ways to think about them. We will dedicate an entire section to their analysis using the von Neumann stability analysis. We consider a more general setting with Bochner spaces in~\ref{chapter:dependent}. 
+Time discretization is an enormous topic, so here we provide simple strategies and ways to think about them. We will dedicate an entire section to their analysis using the von Neumann stability analysis. We consider a more general setting with Bochner spaces in Chapter~\ref{chapter:dependent}. 
 
-Consider a differential operator $A$ and its associated discrete matrix $\mat A_h$ which includes the problems boundary conditions. The continuous differential equation, for some initial condition $x(0) = x_0$, is given by 
+Consider a differential operator $A$ and its associated discrete matrix $\mat A_h$ which includes the problem's boundary conditions. The continuous differential equation, for some initial condition $x(0) = x_0$, is given by 
 \begin{equation}
     \dot x + A x = f,
 \end{equation}
 which we can discretize in space to obtain the system of differential equations
 \begin{equation}
-    \dot x_h + \mat A_h \vec x_h = \vec f_h.
+    \dot{\vec x}_h + \mat A_h \vec x_h = \vec f_h.
 \end{equation}
-Instead of considering a Taylor approximation of the time derivative, we will use a quadrature rule to obtain different strategies. For this, integrating in the interval $(t^n, t^{n+1})$ and using the notation $\vec x(t^n) \approx \vec x^{n}$, yields
+Instead of considering a Taylor approximation of the time derivative, we will use a quadrature rule to obtain different strategies. For this, integrating in the interval $(t^n, t^{n+1})$ and using the notation $\vec x_h(t^n) \approx \vec x_h^{n}$, yields
 \begin{equation}
-    \vec x^{n+1} - \vec x^n + \int_{t^n}^{t^{n+1}} \mat A_h \vec x_h(s) \,ds = \int_{t^n}^{t^{n+1}} \vec f_h(s)\,ds.
+    \vec x_h^{n+1} - \vec x_h^n + \int_{t^n}^{t^{n+1}} \mat A_h \vec x_h(s) \,ds = \int_{t^n}^{t^{n+1}} \vec f_h(s)\,ds.
 \end{equation}
 We present three different schemes depending on three different quadrature rules: 
 \begin{itemize}
@@ -513,29 +511,29 @@ We present three different schemes depending on three different quadrature rules
     \end{itemize}
     The commonly acknowledged relevant points here are: 
     \begin{itemize}
-        \item The explicit scheme yields a system that is easy to solve but unstable.
+        \item The explicit scheme yields a system that is easy to solve but only conditionally stable.
         \item The implicit scheme is harder to solve but more (usually unconditionally) stable.
-        \item The mid-point or \emph{Crank-Nicholson} scheme is also stable, with better accuracy but involves more computations and possible numerical saturation at small timesteps.
+        \item The mid-point or \emph{Crank-Nicolson} scheme is also unconditionally stable, with second-order time accuracy, though it involves slightly more computation and weak damping of high-frequency oscillations at large time steps.
     \end{itemize}
 A natural generalization of these three schemes is the $\theta$-method, which for a fixed parameter $\theta\in[0,1]$, results in the quadrature rule
 \begin{equation}
-    \int \mat A_h \vec x_h(s)\,ds \approx \theta\Delta t \mat A_h\vec x_h^{n+1} + (1-\theta)\Delta t \mat A_h \vec x_h^n.
+    \int_{t^n}^{t^{n+1}} \mat A_h \vec x_h(s)\,ds \approx \theta\Delta t \mat A_h\vec x_h^{n+1} + (1-\theta)\Delta t \mat A_h \vec x_h^n.
 \end{equation}
-We note that $\theta=0$ corresponds to the explicit scheme, $\theta=1$ to the implicit scheme, and $\theta=1/2$ to the mid-point scheme. 
+We note that $\theta=0$ corresponds to the explicit scheme, $\theta=1$ to the implicit scheme, and $\theta=1/2$ to the Crank-Nicolson scheme. 
     
 \paragraph{Von Neumann stability analysis}
-Energy methods for stability analysis can quickly become untractable, so in order to get easier bounds, we can perform this analysis after moving the equation to the frequency domain. This is the so-called \emph{von Neumann stability analysis}, which is a very powerful tool for analyzing the stability of finite difference schemes. The idea is to assume that the solution can be expressed as a Fourier series, and then analyze the growth of the Fourier modes over time.
+Energy methods for stability analysis can quickly become intractable, so in order to get easier bounds, we can perform this analysis after moving the equation to the frequency domain. This is the so-called \emph{von Neumann stability analysis}, which is a very powerful tool for analyzing the stability of finite difference schemes. The idea is to assume that the solution can be expressed as a Fourier series, and then analyze the growth of the Fourier modes over time.
 
-For this analysis, we will use the Fourier transform, which is comfortable for this task as it yields simple eigenfunctions of the derivatives. 
+For this analysis, we will use the Fourier transform, which is convenient for this task as it yields simple eigenfunctions of the derivatives. 
 
 \begin{definition}[Fourier transform]\label{def:fourier-transform}
-    Let $v\in L^2(\Omega)$. Then, its Fourier transform $\mathcal{F}(v)  \coloneqq  \hat{v}$ is defined as
+    Let $v\in L^1(\R)\cap L^2(\R)$ (extended by density to $L^2(\R)$). Then, its Fourier transform $\mathcal{F}(v) \coloneqq \hat{v}$ is defined as
     \begin{equation}\label{eq:fourier-transform}
         \mathcal{F}(v)(\xi)  \coloneqq  \hat{v}(\xi) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty} v(x)e^{-i\xi x}dx,
     \end{equation}
     where $\xi$ is the frequency variable and $i=\sqrt{-1}$. This transform satisfies the Parseval identity:
     \begin{equation}\label{eq:parseval}
-    \| v\|_{L^2} = \| \hat{v}\|_{L^2},
+    \| v\|_{L^2(\R)} = \| \hat{v}\|_{L^2(\R)},
     \end{equation}
     and the inverse transform is defined as
     \begin{equation}\label{eq:inverse-fourier-transform}
@@ -543,7 +541,7 @@ For this analysis, we will use the Fourier transform, which is comfortable for t
     \end{equation}
     The most important identity we will use is the Fourier transform of the derivative, which is given by
     \begin{equation}\label{eq:fourier-transform-derivative}
-        \mathcal{F}(v')(x) = i\xi \hat{v}(\xi).
+        \mathcal{F}(v')(\xi) = i\xi \hat{v}(\xi).
     \end{equation}
     This definition is mostly relevant for differential operators over $\R$, so it will only give guidelines for actual problems.
 \end{definition}
@@ -551,7 +549,7 @@ Let us consider a basis function $e^{i\xi x}$ for a given wave number $\xi$, and
 \begin{equation}\label{eq:grid-function-fourier}
     W_j = e^{i\xi (jh)}.
 \end{equation}
-This function will be an eigenfunction of all translation-invariant finite difference operators. Set $x_j = jh$, then by~\ref{eq:grid-function-fourier} we get
+This function will be an eigenfunction of all translation-invariant finite difference operators. Set $x_j = jh$, then by~\eqref{eq:grid-function-fourier} we get
 \begin{equation*}
 D^+ W(x_j) = \frac{1}{h}\left(e^{i\xi (j+1)h} - e^{i\xi j h}\right) = \frac{1}{h}\left(e^{i\xi h} - 1\right)e^{i\xi j h} = \frac{e^{i\xi h} - 1}{h}W_j.
 \end{equation*}
@@ -584,10 +582,10 @@ Dividing by $e^{i\xi j h}$, we get
     &= 1 + \frac{\Delta t}{h^2}\left(2\cos(\xi h) - 2\right) \tag{$e^{-i\xi h} + e^{i\xi h} = 2\cos(\xi h)$} \\
     &= 1 - \frac{2\Delta t}{h^2}\left(1 - \cos(\xi h)\right).
 \end{tightalign*}
-We can now use the fact that $\cos(\xi h) \in (-1,1)$, which yield the following two bounds:
+We can now use the fact that $\cos(\xi h) \in [-1,1]$, which yields the following two bounds:
 \begin{tightalign}
-    g(\xi) &\leq 1 + \frac{2\Delta t}{h^2}(1-1) = 1 \\
-    g(\xi) &\geq 1 + 2\frac{\Delta t}{h^2}(-1-1)  = 1 - \frac{4\Delta t}{h^2}.
+    g(\xi) &\leq 1 - \frac{2\Delta t}{h^2}(1-1) = 1, \\
+    g(\xi) &\geq 1 - \frac{2\Delta t}{h^2}(1-(-1)) = 1 - \frac{4\Delta t}{h^2}.
 \end{tightalign}
 We note that the first inequality yields $g(\xi)\leq 1$, and from the second inequality we seek $-1\leq g(\xi)$. Bounding by below, we get
 \begin{tightalign}
@@ -597,57 +595,44 @@ We note that the first inequality yields $g(\xi)\leq 1$, and from the second ine
 which yields an upper bound for the time step $\Delta t$ to ensure stability of the finite difference scheme. Inequalities of this kind are studied more thoroughly in~\cite{LeVeque2007}.
 
 \paragraph{Time stability}
-We now look for stability estimates regarding also time. We first study a forward scheme 
+We now look for stability estimates regarding time stepping. Notice that an amplification bound $\|u^{n+1}\|\leq \gamma\|u^n\|$ with $0\leq \gamma \leq 1$ implies $\|u^n\| \leq \|u^0\|$ for all $n\geq 0$, so it is natural to analyze discrete time-stepping recurrences of the form $u^{n+1} = g(\Delta t)\,u^n$. Consider the model linear initial-value problem with $c\in\R$:
 \begin{equation}
     \begin{aligned}
-        \displaystyle\frac{u^{n+1}-u^n}{\Delta t} &= cu^n\\
-        u^0&= u_{h,0},
+        u'+cu &= f,\\
+        u(0) &= u_0,
     \end{aligned}
 \end{equation}
-with $c\in \R$. We note that a result such as $\|u^{n+1}\|\leq c\|u^n\|$ for $c\leq 1$ results in $\|u_h\|_{\infty, h} \leq \|u^0\|_{\infty, h}$. This is indeed a stability result, so it will be common to study equations in the form $u^{n+1} = g(u^n)$. Given that our theory works for linear operators, we will start by studying a simple first-order equation:
-\begin{equation}
-    \begin{aligned}
-        u'+cu &= f\\
-        u(0) &= u_0.
-    \end{aligned}
-\end{equation}
-Now we look at the stability of forward and backward Euler and the $\theta$-method. 
+whose homogeneous solution ($f\equiv 0$) is $u(t) = u_0 e^{-ct}$, which decays in magnitude when $c > 0$ and grows exponentially when $c < 0$. Let us examine the stability of forward Euler, backward Euler, and the $\theta$-method when $f\equiv 0$:
 \begin{enumerate}
-    \item \emph{Explicit}: we have $u^{n+1}-u^n + c\Delta t u^n = \Delta t f^n$. Stability is a property of the differential operator, and thus we analyze it with $f\equiv 0$. We note that
+    \item \emph{Explicit (forward Euler)}: $u^{n+1}-u^n + c\Delta t\, u^n = \Delta t\, f^n$. Setting $f\equiv 0$,
     \begin{equation*}
-        u^{n+1} = (1-c\Delta t)u^n \implies |u^{n+1}|\leq |1-c\Delta t||u^n|,
+        u^{n+1} = (1-c\Delta t)u^n \implies |u^{n+1}| = |1-c\Delta t||u^n|,
     \end{equation*}
-    and thus this scheme is stable if $|1-c\Delta t|< 1$. We note two cases:
+    so the scheme is stable (non-growing) if $|1-c\Delta t|\leq 1$:
     \begin{itemize}
-        \item If $c > 0$, then we have $|1-c\Delta t|<1$ if $\Delta t < \frac{2}{c}$. This means that this method is \emph{conditionally stable}. 
-        \item If $c< 0$, then $|1-c\Delta t|\geq 1$, which means that the scheme is \emph{unconditionally unstable}.
+        \item If $c > 0$, we have $|1-c\Delta t|\leq 1 \iff \Delta t \leq \frac{2}{c}$ (strict decay for $\Delta t < \frac{2}{c}$). Thus the explicit scheme is \emph{conditionally stable}. 
+        \item If $c < 0$, then $1 - c\Delta t > 1$, so $|u^n|$ grows monotonically, matching the physical growth of $u(t)=u_0 e^{-ct}$.
     \end{itemize} 
-    \item \emph{Implicit}: we have $u^{n+1}-u^n + c\Delta tu^{n+1} = \Delta t f^n$. This yields
+    \item \emph{Implicit (backward Euler)}: $u^{n+1}-u^n + c\Delta t\, u^{n+1} = \Delta t\, f^{n+1}$. For $f\equiv 0$,
     \begin{equation*}
-        (1+c\Delta t) u^{n+1} = u^n \implies |u^{n+1}| \leq \left|\frac{1}{1+c\Delta t}\right| |u^{n}|.
+        (1+c\Delta t) u^{n+1} = u^n \implies |u^{n+1}| = \left|\frac{1}{1+c\Delta t}\right| |u^{n}|.
     \end{equation*}
+    For $c > 0$, we have $1+c\Delta t > 1$ for every $\Delta t > 0$, so $|1/(1+c\Delta t)| < 1$ and the method is \emph{unconditionally stable} (note that if $c<0$ and $\Delta t > 2/|c|$, backward Euler artificially damps an unstable ODE!). Assuming $c > 0$ henceforth, we analyze the general $\theta$-method.
+    \item \emph{$\theta$-method} ($c>0$, $\theta\in[0,1]$): setting $f\equiv 0$ gives
+    \begin{equation*}
+        u^{n+1}-u^n + \theta c\Delta t\, u^{n+1} + (1-\theta)c\Delta t\, u^n = 0,
+    \end{equation*}
+    which rearranges to
+    \begin{equation*}
+        (1+\theta c\Delta t)u^{n+1} = (1- (1-\theta)c\Delta t) u^n \implies |u^{n+1}| = \left|\frac{1-(1-\theta)c\Delta t}{1+\theta c\Delta t}\right| |u^n|.
+    \end{equation*}
+    Since $1+\theta c\Delta t > 0$ and $1-(1-\theta)c\Delta t < 1 + \theta c\Delta t$ always holds for $c\Delta t > 0$, the upper bound $\frac{1-(1-\theta)c\Delta t}{1+\theta c\Delta t} < 1$ holds for every $\Delta t > 0$. It only remains to check the lower bound $\frac{1-(1-\theta)c\Delta t}{1+\theta c\Delta t} \geq -1$:
+    \begin{tightalign*}
+        -\frac{1-(1-\theta)c\Delta t}{1+\theta c\Delta t} \leq 1 &\iff -1+(1-\theta)c\Delta t \leq 1+\theta c\Delta t\\
+        &\iff (1-2\theta) c\Delta t \leq 2.
+    \end{tightalign*}
     \begin{itemize}
-        \item If $c > 0$,  we have $1+c\Delta t >1$, which means that the method is \emph{unconditionally stable}. 
-        \item If $c < 0$, then $1+c\Delta t <1$, so the scheme is \emph{unconditionally unstable}.
-    \end{itemize}     
-    It is important to note that if $c<0$, then the solution is just $u(x) = Ce^x$, so a condition such as $|u^{n+1}|<|u^n|$ does not make sense. Thankfully, our analysis reveals that, and we now just assume $c>0$. 
-    \item \emph{$\theta$-method}: we have
-    \begin{equation*}
-        u^{n+1}-u^n + \theta c\Delta t u^{n+1} + (1-\theta)c\Delta t u^n = 0.
-    \end{equation*}
-    Rearranging this we get
-    \begin{equation*}
-        (1+\theta c\Delta t)u^{n+1} = (1- (1-\theta)c\Delta t) u^n \implies |u^{n+1}| \leq \left|\frac{1-(1-\theta)c\Delta t}{1+\theta c\Delta t}\right| |u^n|.
-    \end{equation*}
-    We now recognize two cases. 
-    \begin{itemize}
-        \item If $\Delta t$ is big and such that $1-(1-\theta)c\Delta t < 0$, we have
-        \begin{tightalign*}
-            -\frac{1-(1-\theta)c\Delta t}{1+\theta c\Delta t} \leq 1 &\iff -1+(1-\theta)c\Delta t \leq 1+\theta c\Delta t\\
-            &\iff (1-2\theta) c\Delta t \leq 2\\
-            &\iff \left(\frac{1}{2}-\theta\right)c\Delta t\leq 1.
-        \end{tightalign*}
-        So, if $\theta\geq 1/2$, the method is unconditionally stable, and if $\theta <1/2$, the method is \emph{conditionally stable}. 
-        \item If $\Delta t$ is small, such that $1-(1-\theta)c\Delta t < 1 + \theta c \Delta t$, then we get $-c\Delta t < 1$, which is \emph{unconditionally stable}.
+        \item If $\theta \geq 1/2$, then $1-2\theta \leq 0$, so the inequality holds for all $\Delta t > 0$ and the method is \emph{unconditionally stable}.
+        \item If $\theta < 1/2$, the method is \emph{conditionally stable} under the time-step restriction $\Delta t \leq \dfrac{2}{(1-2\theta)c}$.
     \end{itemize}
 \end{enumerate}

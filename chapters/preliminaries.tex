@@ -5,7 +5,7 @@ In this section we recall some basic definitions and theorems of functional anal
 
 In order to transfer the notions that are developed in undergraduate calculus and linear algebra courses to functional analysis, we need to define conditions on the \emph{spaces} and on the \emph{operators}. This occurs mainly due to the fact that we are now in an infinite-dimensional setting, which leads to non-intuitive results. There are three key properties that we will study: \emph{closeness} (or \emph{completeness}), \emph{continuity} (or \emph{boundedness}) and \emph{compactness}.
 
-We will study spaces of scalar-valued and vector-valued functions, which will often be denoted by $f, g$ and $\vec u, \vec v$, respectively. The domains of these functions will be usually denoted by $\Omega\subset\R^n$ for some $n\in\N$, and the properties of $\Omega$ (e.g. closed/open, compactness, boundedness) can impact the properties of the function spaces defined on $\Omega$.
+We will study spaces of scalar-valued and vector-valued functions, which will often be denoted by $f, g$ and $\vec u, \vec v$, respectively. The domains of these functions will usually be denoted by $\Omega\subset\R^d$ for some $d\in\N$, and the properties of $\Omega$ (e.g. closed/open, compactness, boundedness) can impact the properties of the function spaces defined on $\Omega$.
 
 \paragraph{Topology, normed spaces and metric spaces}
 We begin by considering a set $V$ with infinitely many elements, and introduce structures on this set. A fundamental structure is the \emph{linear structure}:
@@ -14,7 +14,7 @@ We begin by considering a set $V$ with infinitely many elements, and introduce s
 \end{equation}
 where $\mathbb{F}$ is a field. In our notes, we will always consider $\mathbb{F}=\R$, and thus the set $V$ equipped with property~\eqref{eq:linearity} is a \emph{real vector space}. It is clear here that properties from finite-dimensional vector spaces are not inherited to our infinite-dimensional setting, since we would have an infinite basis (e.g. a Hamel or Schauder basis) and infinitely many coordinates. 
 
-Another important structure is the \emph{topology}, which allow us to define concepts such as the interior, exterior and boundary of a set.
+Another important structure is the \emph{topology}, which allows us to define concepts such as the interior, exterior and boundary of a set.
 \begin{definition}[Topology, open sets, closed sets, topological space] 
     A \emph{topology} $\tau$ on a set $X$ is a collection of subsets of $X$, called \emph{open sets}, that satisfies the following three properties:
     \begin{enumerate}
@@ -22,7 +22,7 @@ Another important structure is the \emph{topology}, which allow us to define con
         \item Any union (finite or infinite) of open sets is also open.
         \item The intersection of finitely many open sets is open.
     \end{enumerate}
-    A \emph{topological space} is a pair $(X,\tau)$ where $X$ is a set and $\tau$ is a topology on $X$. A subset $C\in X$ is a \emph{closed set} if and only if its complement $X\setminus C$ is an open set. 
+    A \emph{topological space} is a pair $(X,\tau)$ where $X$ is a set and $\tau$ is a topology on $X$. A subset $C\subset X$ is a \emph{closed set} if and only if its complement $X\setminus C$ is an open set. 
 \end{definition}
 
 Informally, we say that $X$ is a topological space when the topology is obvious, and it is often the topology induced by a \emph{metric}, as defined later in this section.
@@ -35,19 +35,19 @@ Using open sets, we can define the three important notions: \emph{neighborhood} 
     For a subset $S$ of a topological space $X$, its \emph{closure} $\overline{S}$ is the intersection of all closed sets containing $S$, i.e. the smallest closed set that contains $S$.
 \end{definition}
 \begin{definition}[Compactness]
-    Let $K\subset X$ where $X$ is a topological space. A collection $\{V_\alpha\}_{\alpha\in I}$ of subsets of $X$, where $I$ an index set (possibly infinite), is called an \emph{open cover} of $K$ if $K\subset \cup_{\alpha\in I}V_\alpha$. We say that $K$ is \emph{compact} if every open cover $\{V_\alpha\}_{\alpha\in I}$ of $K$ contains a finite sub-cover (subset) that also contains $K$. If $X$ is itself compact, then we say that $X$ a \emph{compact space}. Further, closed subsets of compact spaces are also compact.
+    Let $K\subset X$ where $X$ is a topological space. A collection $\{V_\alpha\}_{\alpha\in I}$ of open subsets of $X$, where $I$ is an index set (possibly infinite), is called an \emph{open cover} of $K$ if $K\subset \cup_{\alpha\in I}V_\alpha$. We say that $K$ is \emph{compact} if every open cover $\{V_\alpha\}_{\alpha\in I}$ of $K$ contains a finite sub-cover (subset) that also covers $K$. If $X$ is itself compact, then we say that $X$ is a \emph{compact space}. Further, closed subsets of compact spaces are also compact.
 \end{definition}
 \begin{definition}[Support, compactly-supported functions]
-    The \emph{support} $\supp f$ of a function $f:X\to Y$ between topological spaces $X, Y$ is defined as the closure of the set of $x\in X$ whose images under $f$ are nonzero, i.e.
+    The \emph{support} $\supp f$ of a function $f:X\to \R$ on a topological space $X$ is defined as the closure of the set of $x\in X$ whose images under $f$ are nonzero, i.e.
     \begin{equation}
         \supp f \coloneqq \overline{\{x\in X: f(x)\neq 0\}}.
     \end{equation}
-    The space of continuous functions $f:\R^n \to \R$ with compact support is denoted by $C_0(\R^n)$.
+    The space of continuous functions $f:\R^d \to \R$ with compact support is denoted by $C_c(\R^d)$ (or $C_0(\R^d)$).
 \end{definition}
 \begin{definition}[Continuity]\label{def:continuity-topological}
-    A function $f:X\to Y$ between two topological spaces $X$ and $Y$ is \emph{continuous} if the preimage $f^{-1}(U)\subset X$ of an open set $U\subset Y$ is also open. 
+    A function $f:X\to Y$ between two topological spaces $X$ and $Y$ is \emph{continuous} if the preimage $f^{-1}(U)\subset X$ of every open set $U\subset Y$ is also open. 
 \end{definition}
-Note that if $X=Y=\R$, then this definition is equivalent to the definition of an introductory calculus course, such as the $\varepsilon-\delta$ definition. If a continuous function $f$ is injective and surjective, then its inverse $f^{-1}:Y\to X$ is also continuous.
+Note that if $X=Y=\R$, then this definition is equivalent to the $\varepsilon$-$\delta$ definition from introductory calculus. A continuous bijection $f:X\to Y$ whose inverse $f^{-1}:Y\to X$ is also continuous is called a \emph{homeomorphism} (note that continuity of $f^{-1}$ is not automatic in general, though it holds when $X$ is compact and $Y$ is Hausdorff, or for continuous linear bijections between Banach spaces).
 \begin{definition}[Interior, exterior and boundary of a set]
     Let $S$ be a subset of a topological space $X$.
     \begin{enumerate}
@@ -66,7 +66,7 @@ An important type of topological vector spaces are \emph{normed vector spaces}.
         \item a triangle inequality $\|x+y\|\leq \|x\|+\|y\|$, and 
         \item is non-negative, i.e. $\|x\|\geq 0$ and $\|x\|=0$ if and only if $x=0$.
     \end{itemize}
-    We also say that a function $|\cdot|$ is a \emph{seminorm} if the last property is missing, i.e. there exist $0 \neq x\in X$ such that $|x|=0$.
+    We also say that a function $|\cdot|:X\to\R_{\geq 0}$ is a \emph{seminorm} if $|x|\geq 0$ holds without requiring $|x|=0 \implies x=0$ (so nonzero elements may have zero seminorm).
 \end{definition}
 
 A norm will induce a topology by considering \emph{open balls}
@@ -79,7 +79,7 @@ as the open sets, and it is easy to prove that a normed vector space is indeed a
     \begin{itemize}
         \item a symmetry property $d(x,y) = d(y,x)$ ,
         \item a triangle inequality $d(x,z) \leq d(x,y) + d(y,z)$,
-        \item is non-negative, i.e. $d(x,x) \geq 0$, and
+        \item is non-negative, i.e. $d(x,y) \geq 0$, and
         \item $d(x,y) = 0 \iff x=y$.
     \end{itemize}
     A \emph{metric space} $(X,d)$ is a set $X$ with a metric $d:X\times X\to \R_{\geq 0}$ on $X$. If $X$ is a normed vector space, then we define a \emph{metric induced by the norm} 
@@ -90,13 +90,13 @@ as the open sets, and it is easy to prove that a normed vector space is indeed a
 \end{definition}
 A broad class of norms are the $p$-norms, which will be useful when dealing with $L^p$ spaces later on. 
 \begin{definition}[$p$-norm of a vector]
-    Let $x\in\R^n$. For $1\leq p\leq \infty$, the \emph{$p$-norm} of $x$ is defined as 
+    Let $x\in\R^n$. For $1\leq p < \infty$, the \emph{$p$-norm} of $x$ is defined as 
     \begin{equation}
         \|x\|_p \coloneqq \left(\sum_{i=1}^n |x_i|^p\right)^{1/p},
     \end{equation}
-    and for $p=\infty$, the $p$-norm is the \emph{supremum} norm
+    and for $p=\infty$, the $p$-norm is the \emph{supremum} (or maximum) norm
     \begin{equation}
-        \|x\|_\infty \coloneqq \sup_{i=1,\dots,n} |x_i|.
+        \|x\|_\infty \coloneqq \max_{i=1,\dots,n} |x_i|.
     \end{equation}
     A simple exercise proves that these functions are indeed norms, and we can further prove that $\R^n$ is complete with respect to these norms, which implies that $(\R^n, \|\cdot\|_p)$ is a Banach space for $1\leq p\leq \infty$.
 \end{definition}
@@ -144,7 +144,35 @@ Throughout the entire manuscript, we will rely on \emph{Banach spaces}, \emph{Hi
         \left(\forall \epsilon > 0, \exists N\in\N, \forall n,m\geq N,\quad  d(x_n, x_m) < \epsilon\right) \implies x_n \to x\in X.
     \end{equation}
 \end{definition}
-Completeness allows us to take limits in a safe and consistence manner, without having to worry about converging to points outside the space, e.g. having a space of continuous functions that contains a sequence whose limit is not continuous. 
+Completeness allows us to take limits in a safe and consistent manner, without having to worry about converging to points outside the space, e.g. having a space of continuous functions that contains a sequence whose limit is not continuous. A cornerstone consequence of completeness is Banach's contraction mapping principle, which we will use repeatedly to prove existence and uniqueness of solutions to both linear and nonlinear equations.
+\begin{definition}[Non-expansive and contractive maps]\label{def:nonexpanding-contractive-maps}
+    Let $(X,d)$ be a metric space. A Lipschitz mapping $f:X\to X$ satisfying
+    \begin{equation*}
+        d(f(x), f(y)) \leq L\, d(x,y) \qquad \forall x,y\in X
+    \end{equation*}
+    is said to be \emph{non-expansive} if $L=1$, and a \emph{contraction} if $L<1$.
+\end{definition}
+\begin{theorem}[Banach fixed point]\label{thm:banach-fixed-point}
+    Let $(X,d)$ be a non-empty complete metric space and $f:X\to X$ a contraction with constant $\lambda\in [0,1)$. Then $f$ admits a unique fixed point $\bar x\in X$ (i.e. $f(\bar x)=\bar x$).
+    \begin{proof}
+        Fix an arbitrary initial point $x^0\in X$ and define the \emph{Picard iteration} $x^{n+1} = f(x^n)$ for $n\geq 0$. By induction,
+        \begin{equation*}
+            d(x^{n+1}, x^n) \leq \lambda\, d(x^n, x^{n-1}) \leq \cdots \leq \lambda^n d(x^1, x^0).
+        \end{equation*}
+        For any $m\geq 1$, the triangle inequality yields
+        \begin{tightalign*}
+            d(x^{n+m}, x^n) &\leq d(x^{n+m}, x^{n+m-1}) + \cdots + d(x^{n+1}, x^n) \\
+            &\leq \left(\lambda^{n+m-1} + \cdots + \lambda^n\right) d(x^1, x^0) \\
+            &= \lambda^n \left(\sum_{j=0}^{m-1} \lambda^j\right) d(x^1, x^0) \\
+            &\leq \frac{\lambda^n}{1-\lambda} d(x^1, x^0).
+        \end{tightalign*}
+        Since $\lambda\in [0,1)$, $\lambda^n/(1-\lambda)\to 0$ as $n\to\infty$, so $\{x^n\}_{n\in\N}$ is a Cauchy sequence. By completeness of $X$, there exists $\bar x\in X$ such that $x^n \to \bar x$. Because every Lipschitz map is continuous,
+        \begin{equation*}
+            f(\bar x) = \lim_{n\to\infty} f(x^n) = \lim_{n\to\infty} x^{n+1} = \bar x.
+        \end{equation*}
+        Finally, if $\bar x, \bar y\in X$ are both fixed points, then $d(\bar x, \bar y) = d(f(\bar x), f(\bar y)) \leq \lambda\, d(\bar x, \bar y)$, and since $1-\lambda > 0$ we conclude $d(\bar x, \bar y)=0$, i.e. $\bar x = \bar y$.
+    \end{proof}
+\end{theorem}
 \begin{definition}[Banach space]\label{def:banach-space}
     We say that a normed space $(X,\|\cdot\|)$ is a \emph{Banach space} if it is complete in the metric induced by its norm.
 \end{definition}
@@ -158,40 +186,44 @@ Completeness allows us to take limits in a safe and consistence manner, without 
     \end{equation}
 \end{definition}
 \begin{definition}[Topological dual of a Banach space]
-    For a given Banach space $X$, its \emph{(topological) dual} is the space $X'\coloneqq \mathcal{L}(X,\R)$ of bounded, linear functionals $X\mapsto \R$, which is always a Banach space. The norm in $X'$ is referred to as the \emph{dual norm}, and for $T\in X'$ it is defined as 
+    For a given Banach space $X$, its \emph{(topological) dual} is the space $X'\coloneqq \mathcal{L}(X,\R)$ of bounded, linear functionals $X\to \R$, which is always a Banach space. The norm in $X'$ is referred to as the \emph{dual norm}, and for $\varphi\in X'$ it is defined as 
     \begin{equation}\label{eq:dual-norm}
-        \|T\|_{X'} = \sup_{\substack{x\in X\\ \|x\|_X\leq 1}} |T(x)|= \sup_{x\in X}\frac{|T(x)|}{\|x\|_X}.
+        \|\varphi\|_{X'} = \sup_{\substack{x\in X\\ \|x\|_X\leq 1}} |\varphi(x)|= \sup_{x\in X\setminus\{0\}}\frac{|\varphi(x)|}{\|x\|_X}.
     \end{equation}
 \end{definition}
 \begin{definition}[Duality pairing, transpose, bidual space, reflexive space]
-    Given $x\in X$, $f\in Y'$ and $T\in X'$, the action of $T$ on $x$ which is called the \emph{duality pairing} and is denoted by $\langle T, x\rangle_{X'\times X}$, $\langle T, x\rangle$ or simply $T(x)$ whenever ambiguity does not arise from context. The \emph{transpose} operator $T^*\in \mathcal{L}(Y',X')$ is defined by the equation 
+    Given Banach spaces $X, Y$ and an element $x\in X$, the action of a functional $\varphi\in X'$ on $x$ is called the \emph{duality pairing} and is denoted by $\langle \varphi, x\rangle_{X'\times X}$, $\langle \varphi, x\rangle$, or simply $\varphi(x)$ whenever ambiguity does not arise from context. Given $T\in \mathcal{L}(X,Y)$, its \emph{(Banach) transpose} operator $T'\in \mathcal{L}(Y',X')$ is defined by the equation 
     \begin{equation}
-        \langle T^* f, x\rangle_{X',X} = \langle f, Tx\rangle_{Y',Y},
+        \langle T' f, x\rangle_{X'\times X} = \langle f, Tx\rangle_{Y'\times Y} \qquad \forall f\in Y',\; \forall x\in X.
     \end{equation}
-    The \emph{bidual space} is the dual of the dual space, i.e. $X'' \coloneqq (X')'$. One can identify a part $X''$ through the evaluation operator $X''\ni T_f = X'\to \R$ defined as $T_f(L) \coloneqq L(f)$ for $L\in X'$. This immersion is always injective by the Hahn-Banach theorem~\ref{thm:hahn-banach}, but it is not necessarily surjective, and in the case that indeed $X''=X$ (i.e. $T_f$ is surjective), the space $X$ is said to be \emph{reflexive}. In reflexive spaces, bounded sequences always have weakly convergent subsequences. \end{definition}
-    For the sake of completeness, we report the definition of each notion of convergence in the way in which we will use them throughout this manuscript. In general, these convergences arise from specific topological construction, which we do not detail and keep only the way in which the convergences are shown. For more information on this topic, see~\cite{BrezisFA}. 
-\begin{definition}[Convergence modes] A sequence $(x_n)_n$ in a normed space is said to converge strongly (in norm) to $x$ if 
-        $$ \| x_n - x \|_n \to 0 \text{ as } n \to \infty. $$
-The same sequence is said to converge \emph{weakly} to $x$ if it holds that
+    The \emph{bidual space} is the dual of the dual space, i.e. $X'' \coloneqq (X')'$. One can identify $X$ with a subspace of $X''$ through the canonical evaluation map $J: X \to X''$, $x \mapsto J_x$, defined by $J_x(L) \coloneqq L(x)$ for $L\in X'$. This embedding is always an isometric injection by the Hahn-Banach theorem (Theorem~\ref{thm:hahn-banach}), and when it is surjective (so that $X'' \cong X$), the space $X$ is said to be \emph{reflexive}. In reflexive spaces, bounded sequences always admit weakly convergent subsequences.
+\end{definition}
+    For the sake of completeness, we report the definition of each notion of convergence in the way in which we will use them throughout this manuscript. In general, these convergences arise from specific topological constructions, which we do not detail here; see~\cite{BrezisFA}. 
+\begin{definition}[Convergence modes] A sequence $(x_n)_n$ in a normed space $X$ is said to converge \emph{strongly} (in norm) to $x\in X$ if 
+        $$ \| x_n - x \|_X \to 0 \text{ as } n \to \infty. $$
+The same sequence is said to converge \emph{weakly} to $x$ if
         $$ \langle T, x_n\rangle \to \langle T, x\rangle \qquad \forall T \in X',$$
-        commonly written as $x_n \rightharpoonup x$. One common example is the Fourier basis elements $\{\varphi_n\}_n$, which satisfy that $\varphi_n\rightharpoonup 0$. This happens because it can be shown that all functions in $L^2(\Omega)$ with $\Omega \subset \R^d$ compact can be written as
-    $$ f = \sum_i \langle f, \varphi_i\rangle \varphi_i, $$
-    which in particular means that $|\langle f, \varphi_i\rangle|\to 0$ for all $f$ (because the series converges), thus implying that $\varphi_i \rightharpoonup 0$. Finally, we say that a sequence $\{x_n^*\}_n$ in $X'$ is said to converge \emph{weakly-*} to its (weak-*) limit $x^*$ in $X'$ if
+        commonly written as $x_n \rightharpoonup x$. One common example is an orthonormal Fourier basis $\{\varphi_n\}_n$ in $L^2(\Omega)$ (with $\Omega \subset \R^d$ bounded and open), which satisfies $\varphi_n\rightharpoonup 0$. Indeed, every $f\in L^2(\Omega)$ can be expanded as
+    $$ f = \sum_i (f, \varphi_i)_{L^2(\Omega)} \varphi_i, $$
+    which in particular means that $|(f, \varphi_i)_{L^2(\Omega)}|\to 0$ as $i\to\infty$ for all $f\in L^2(\Omega)$ (because the series converges in $L^2(\Omega)$), thus implying that $\varphi_i \rightharpoonup 0$. Finally, a sequence $\{x_n^*\}_n$ in $X'$ is said to converge \emph{weakly-$*$} to its (weak-$*$) limit $x^*$ in $X'$ if
     $$ \langle x^*_n, y\rangle \to \langle x^*, y\rangle \qquad\forall y \in X. $$
-This is commonly denoted as $x_n \rightharpoonup^* x$.
+This is commonly denoted as $x_n^* \rightharpoonup^* x^*$.
 \end{definition}
 
-We highlight that in a Hilbert space $H$, as the Riesz isometry yields a bijection between $H$ and $H'$, in particular this means that weak and weak-* convergences coincide. 
+We highlight that in a Hilbert space $H$, as the Riesz isometry yields a bijection between $H$ and $H'$, in particular this means that weak and weak-$*$ convergences coincide. 
 
 \begin{definition}[Bounded operators and operator norm]\label{def:bounded-operator}
-    An operator $T:X\to Y$ is \emph{bounded} if it maps bounded sets into bounded sets. When $X$ and $Y$ are normed spaces, (i) boundedness is equivalent to continuity, and thus $\mathcal{L}(X,Y)$ is the set of continuous, bounded linear operators, and (ii) for every bounded operator there exists a constant $M\geq 0$ such that $\|T(x)\|\leq M\|x\|$. The smallest constant $M$ is defined as the \emph{operator norm}
+    A linear operator $T:X\to Y$ is \emph{bounded} if it maps bounded sets into bounded sets. When $X$ and $Y$ are normed spaces, (i) boundedness is equivalent to continuity, and thus $\mathcal{L}(X,Y)$ is the set of continuous, bounded linear operators, and (ii) for every bounded linear operator there exists a constant $M\geq 0$ such that $\|Tx\|_Y\leq M\|x\|_X$ for all $x\in X$. The smallest constant $M$ is defined as the \emph{operator norm}
     \begin{equation}\label{eq:operator-norm}
-        \| T\| =  \sup_{x\in X}\frac{\|Tx\|_Y}{\|x\|_X} = \sup_{x\in X,\|x\|=1}\|Tx\|_Y.
+        \| T\| = \sup_{x\in X\setminus\{0\}}\frac{\|Tx\|_Y}{\|x\|_X} = \sup_{x\in X,\|x\|_X=1}\|Tx\|_Y.
     \end{equation}
+\end{definition}
+\begin{definition}[Compact operator]\label{def:compact-operator}
+    Let $X$ and $Y$ be normed spaces. A linear operator $K:X\to Y$ is \emph{compact} if for every bounded sequence $\{x_n\}_{n\in\N}\subset X$, the image sequence $\{Kx_n\}_{n\in\N}\subset Y$ admits a strongly convergent subsequence in $Y$. Every compact linear operator is bounded, i.e. $K\in \mathcal{L}(X,Y)$.
 \end{definition}
 Let us now review some relevant properties: 
 \begin{itemize}
-    \item Given a Banach space $X$ and a linear operator $T\in \mathcal{L}(X,Y)$, where $Y$ is a normed space, we can define the norm induced by $T$ in the space $W=\dom(T)\subseteq X$ as
+    \item Given a Banach space $X$, a normed space $Y$, and a (possibly unbounded) linear operator $T:\dom(T)\subseteq X\to Y$, we can define the \emph{graph norm} induced by $T$ on the subspace $W=\dom(T)\subseteq X$ as
     \begin{equation}\label{eq:banach-induced-norm}
     \|x\|_{W} \coloneqq \|x\|_X + \|Tx\|_Y.
     \end{equation}
@@ -209,12 +241,12 @@ Let us now review some relevant properties:
         \end{equation*}
         \item Positive-definiteness: we note that $0=\|x\|_W\geq \|x\|_X\geq 0$, which implies $x=0$.
     \end{itemize}
-    \item Inner products are mostly used as projections. This means that, in the same way that we can orthogonalize a vector $x$ with respect to $y$, we can also do this in the Hilbert space setting analogously as 
+    \item Inner products are mostly used as projections. This means that, in the same way that we can orthogonalize a vector $x$ with respect to $y\neq 0$, we can also do this in the Hilbert space setting analogously as 
     \begin{equation}\label{eq:projection-orthogonalization}
         x_\perp \coloneqq x - \frac{(x, y)_H}{(y, y)_H} y.
     \end{equation}
     It can be quickly verified that the function $x_\perp$ is indeed perpendicular to $y$ in the sense that $(x_\perp, y)_H=0$.
-    \item The inner product yields the fantastic Riesz map, which is actually an isometry. This is given as follows: consider a Hilbert space $H$ with inner product $(\cdot, \cdot)_H$, then a Riesz map is an operator $R_H: H\mapsto H'$ such that for any $x,y$ in $H$ it holds that $\langle R_H(x), y\rangle_{H'\times H} = (x, y)_H$. Notably, $\|R_H(x)\|_{H'} = \| x \|_H$. 
+    \item The inner product yields the fantastic Riesz map, which is actually an isometry. This is given as follows: consider a Hilbert space $H$ with inner product $(\cdot, \cdot)_H$, then the Riesz map is the operator $R_H: H\to H'$ such that for any $x,y$ in $H$ it holds that $\langle R_H(x), y\rangle_{H'\times H} = (x, y)_H$. Notably, $\|R_H(x)\|_{H'} = \| x \|_H$. 
 \end{itemize}
 
 One fundamental aspect of Hilbert spaces is that they provide a precise way to \emph{project} elements into subspaces, and thus defining \emph{orthogonal complements}. We state the theorems that define these objects without proving them. 
@@ -244,7 +276,7 @@ Some common and simple examples: Helmholtz decomposition, zero average functions
     \end{equation*}
     with $h\perp U$. Noting that a function $x$ satisfies $x\perp U$ iff $(x,1)_H = 0$, then we can use the previous expression to obtain 
     \begin{equation*}
-        (f,1)_H = (c,1) = c(1,1)_H,
+        (f,1)_H = (c,1)_H = c(1,1)_H,
     \end{equation*} 
     which yields
     \begin{equation*}
@@ -256,11 +288,11 @@ Some common and simple examples: Helmholtz decomposition, zero average functions
     \end{equation*}\vspace{-10pt}
 }
 \paragraph{\texorpdfstring{$L^p$ spaces}{Lp spaces}}
-The most important spaces for us are the Lebesgue spaces $L^p(\Omega;\R^n)$, which are equipped with a $p$-norm. To this end, we need to recall some basic definitions of measure theory. We will denote $\mathcal{P}(\Omega)$ as the \emph{power set} of $\Omega$, that is, the set of all subsets of $\Omega$. 
+The most important spaces for us are the Lebesgue spaces $L^p(\Omega;\R^m)$, which are equipped with a $p$-norm. To this end, we need to recall some basic definitions of measure theory. We will denote $\mathcal{P}(\Omega)$ as the \emph{power set} of $\Omega$, that is, the set of all subsets of $\Omega$. 
 \begin{definition}[Measure space, measurable sets, measure]
     A triplet $(\Omega, \Sigma, \mu)$ is called a \emph{measure space}, if 
     \begin{itemize}
-        \item $\Omega\subset\R^n$ is a set,
+        \item $\Omega\subset\R^d$ is a set,
         \item $\Sigma$ is a $\sigma$-algebra on $\Omega$, i.e. $\Omega\in\Sigma$ and  $\Sigma$ is closed under complement (which implies $\emptyset\in\Sigma)$ and under countable unions, and
         \item $\mu$ is a \emph{measure} on $(\Omega,\Sigma)$, i.e. $\mu$ is non-negative, $\mu(\emptyset) = 0$, and it satisfies the $\sigma$-additivity property
         \begin{equation*}
@@ -280,35 +312,35 @@ The most important spaces for us are the Lebesgue spaces $L^p(\Omega;\R^n)$, whi
     is measurable and has measure zero. Similarly, a function $f:\Omega\to \R$ is \emph{bounded almost everywhere} by $C\in\R$, written as $|f|\leq C$, if the set $\{x\in\Omega: |f(x)|>C\}$ is measurable and has measure zero.
 \end{definition}
 \begin{definition}[Indicator functions, simple functions]
-    Let $(\Omega,\Sigma,\mu)$ be a measure space with $\Omega\subset\R^n$. The \emph{indicator function} $1_S$ of a set $S\in\Sigma$ is defined by 
+    Let $(\Omega,\Sigma,\mu)$ be a measure space with $\Omega\subset\R^d$. The \emph{indicator function} $1_S$ of a set $S\in\Sigma$ is defined by 
     \begin{equation*}
         1_S(x) = \begin{cases}
             1 & x\in S\\
             0 & x\notin S.
         \end{cases}
     \end{equation*}
-    A function $f:\Omega\to \R$ is called a \emph{simple function} if it can be expressed as a linear combination of indicator functions 
+    A function $f:\Omega\to \R$ is called a \emph{simple function} if it can be expressed as a finite linear combination of indicator functions 
     \begin{equation}\label{def:simple-functions}
-        f(x) = \sum_k a_k 1_{S_k}(x),
+        f(x) = \sum_{k=1}^M a_k 1_{S_k}(x),
     \end{equation}
-    where $a_k\in\R$ and $\{S_k\}_k\subset \Sigma$ are disjoint measurable sets. A simple function is measurable. 
+    where $a_k\in\R$ and $\{S_k\}_{k=1}^M\subset \Sigma$ are disjoint measurable sets. A simple function is measurable. 
 \end{definition}
 \begin{definition}[Lebesgue integral]
-    Let $\sum_k a_k 1_{S_k} \eqqcolon f_s^+:\Omega\to \R$ be a non-negative simple function with non-negative coefficients $\alpha_k\geq 0$. The integral of the indicator of each $S_k$ is defined as the measure of $S_k$, namely,
+    Let $\sum_{k=1}^M a_k 1_{S_k} \eqqcolon f_s^+:\Omega\to \R$ be a non-negative simple function with non-negative coefficients $a_k\geq 0$. The integral of the indicator of each $S_k$ is defined as the measure of $S_k$, namely,
     \begin{equation*}
         \int 1_{S_k}d\mu \coloneqq \mu(S_k),
     \end{equation*}
     where $\mu$ is a fixed measure on the $\sigma$-algebra, and by imposing linearity, we set
     \begin{equation*}
-        \int f_s^+ d\mu = \int \left(\sum_k a_k 1_{S_k}\right) d\mu = \sum_k a_k \int 1_{S_k} d\mu = \sum_k a_k \mu(S_k),
+        \int f_s^+ d\mu = \int \left(\sum_{k=1}^M a_k 1_{S_k}\right) d\mu = \sum_{k=1}^M a_k \int 1_{S_k} d\mu = \sum_{k=1}^M a_k \mu(S_k),
     \end{equation*}
-    which is uniquely defined modulo a different choice of the $S_k$ subsets that make up the integration domain $\cup_k S_k$. An analogous definition follows for a non-positive simple function $f_s^-$ with non-positive coefficients. Now, for any subset $B\subset \Omega$ define 
+    which is uniquely defined modulo a different choice of the $S_k$ subsets that make up the integration domain $\cup_k S_k$. An analogous definition follows for a non-positive simple function $f_s^-$ with non-positive coefficients. Now, for any measurable subset $B\subset \Omega$ define 
     \begin{equation*}
-        \int_B f_s^+ d\mu \coloneqq \int 1_B f_s^+ d\mu = \sum_k a_k \mu(S_k \cap B),
+        \int_B f_s^+ d\mu \coloneqq \int 1_B f_s^+ d\mu = \sum_{k=1}^M a_k \mu(S_k \cap B),
     \end{equation*}
-    where it is clear that $1_B 1_{S_k} = 1_{B \cap S_k}$. Now, for an arbitrary positive function $f^+$ that is not necessarily simple, we define its integral as 
+    where it is clear that $1_B 1_{S_k} = 1_{B \cap S_k}$. Now, for an arbitrary non-negative measurable function $f^+$ that is not necessarily simple, we define its integral as 
     \begin{equation*}
-        \int_B f^+ d\mu \coloneqq \sup \left\{\int_B s\,d\mu: 0\leq s\leq f,\; s\text{ is simple}\right\},
+        \int_B f^+ d\mu \coloneqq \sup \left\{\int_B s\,d\mu: 0\leq s\leq f^+,\; s\text{ is simple}\right\},
     \end{equation*}
     which can attain the value $+\infty$. To handle signed functions, we can repeat the above procedure to define non-positive simple functions $f_s^-$ and for any non-positive function $f^-$.
 
@@ -390,7 +422,7 @@ It will be important to know that if $|\Omega|<\infty$, then these spaces form a
 \begin{equation}
     L^\infty(\Omega) \subset L^p(\Omega) \subset \dots \subset L^1(\Omega).
 \end{equation}
-A simple way to remember this is to split a function as $f = I_{|f|\leq 1}f + I_{|f|\geq 1}f$ and note that $|x|^p < |x|^{p+\epsilon}$ for $\epsilon > 0$. 
+A simple way to remember this is to split a function as $f = 1_{|f|\leq 1}f + 1_{|f|> 1}f$ and note that $|x|^p \leq |x|^{p+\epsilon}$ for $|x|\geq 1$ and $\epsilon > 0$. 
 
 \paragraph{The fundamental theorems}
 In the finite dimensional case, elements in a space $V$ and its topological dual $V'$ can be represented by vectors in $\R^n$ with $n=\dim V$ when a basis is chosen, and a linear, bounded operator between two spaces can be represented as a matrix. In the infinite dimensional setting, we need to extend this result, which is done via the Riesz representation theorem. 
@@ -412,10 +444,10 @@ For any continuous linear functional $f$ defined on the subspace $S'$, the natur
 \begin{corollary}\label{cor:hahn-banach-extension}
     Let $V$ be a normed vector space and $S\subset V$ a closed subspace. Let $v\in V$ such that $v\notin S$. Then, there exists a functional $f\in V'$ such that $f(S)=0$ and $f(v)=1$, with $\|f\| = \dist^{-1}(v, S)$.
     \begin{proof}
-        Consider the subspace $S_v \coloneqq \spanned(S,v)$. For any $u\in S_v$, decompose $u=u_s+\lambda v$ with $u_s\in S$ and $\lambda\in \R$. We define $f(u)=\lambda$, and by the Hahn-Banach theorem~\ref{thm:hahn-banach}, we can extend the domain of $f$ to the entire space $V$. Then, $f(S)=0$ and $f(v)=1$. The norm is left as an exercise. 
+        Consider the subspace $S_v \coloneqq \spanned(S,v)$. For any $u\in S_v$, decompose $u=u_s+\lambda v$ with $u_s\in S$ and $\lambda\in \R$. We define $f(u)=\lambda$, and by the Hahn-Banach theorem (Theorem~\ref{thm:hahn-banach}), we can extend the domain of $f$ to the entire space $V$. Then, $f(S)=0$ and $f(v)=1$. The norm is left as an exercise. 
     \end{proof}
 \end{corollary}
-Note that this corollary is (i) an improvement over Urysohn's lemma, which provides a possibly nonlinear function, and (ii) is obvious in an inner product space, where we can just use $\overline{f} = v - \Pi_S v$, which is orthogonal to $S$, then scale $\overline{F}$ with the distance such that $f(v)=1$, and finally extend $f$ through the inner product. 
+Note that this corollary is (i) an improvement over Urysohn's lemma, which provides a possibly nonlinear function, and (ii) is obvious in an inner product space, where we can just use $\overline{f} = v - \Pi_S v$, which is orthogonal to $S$, then scale $\overline{f}$ with the distance so that $f(v)=1$, and finally extend $f$ through the inner product. 
 
 While the Hahn-Banach theorem deals with a single functional, the \emph{uniform boundedness principle} makes a powerful statement about a \emph{family} of operators. It establishes that if a family of continuous linear operators is pointwise bounded, it must also be uniformly bounded in norm.
 \begin{theorem}[Uniform boundedness principle, Banach-Steinhaus theorem]\label{thm:banach-steinhaus}
@@ -434,7 +466,7 @@ Now, let $T\in \mathcal{L}(U,V)$ be a continuous, bounded linear operator, where
 \begin{equation*}
     S^\perp \coloneqq \{u\in H: (u,v)=0,\forall v\in S\}
 \end{equation*}
-is also a closed subspace. For a general Banach space $V$, we do not have the inner product structure, but we can use the duality pairing $\langle\cdot,\cdot\rangle:V'\times V\to \R$ to define an orthogonal complement for $S\subset V$, called the \emph{annhilator}, as 
+is also a closed subspace. For a general Banach space $V$, we do not have the inner product structure, but we can use the duality pairing $\langle\cdot,\cdot\rangle:V'\times V\to \R$ to define an orthogonal complement for $S\subset V$, called the \emph{annihilator}, as 
 \begin{equation*}
     S^\circ \coloneqq \{f\in V': \langle f, v\rangle = 0,\forall v\in S\},
 \end{equation*}
@@ -447,9 +479,9 @@ For a subset (not necessarily a subspace) $S\subset V$, $S\subseteq S^{\perp\per
     Let $U,V$ be Banach spaces and $T\in\mathcal{L}(U,V)$. Then, the following conditions are equivalent: 
     \begin{enumerate}
         \item $\im T$ is closed in $V$. 
-        \item $\im T^*$ is closed in $U'$.
-        \item $\im T = \phantom{.}^\circ (\ker T^*)$.
-        \item $\im T^* = (\ker T)^\circ$.
+        \item $\im T'$ is closed in $U'$.
+        \item $\im T = \phantom{.}^\circ (\ker T')$.
+        \item $\im T' = (\ker T)^\circ$.
     \end{enumerate}
 \end{theorem}
 
@@ -490,27 +522,27 @@ We will now cover the notion of differentiability in Banach spaces. The presenta
     \begin{equation}\label{eq:frechet-derivative}
         F(u+h)=F(u)+A(h)+o(\|h\|),
     \end{equation}
-    where the residual term $o(h)$ corresponds to a function $f(h)$ such that $\|f(h)\|/\|h\| \to 0$ when $h\to 0$. We denote the Fréchet derivative at $u$ in the direction $h$ as $dF(u)[h] \coloneqq A(h)$.
+    where the residual term $o(\|h\|)$ corresponds to a function $r(h)$ such that $\|r(h)\|/\|h\| \to 0$ when $h\to 0$. We denote the Fréchet derivative at $u$ in the direction $h$ as $dF(u)[h] \coloneqq A(h)$.
 \end{definition}
 This construction yields two properties about Fréchet differentiability:
 \begin{enumerate}
     \item For a given $F:U\to Y$, $dF(u)$ is unique. 
     \begin{proof}
-            To prove this, assume $A\neq B$ are two Fréchet derivatives of $F$, that is, 
+            To prove this, assume $A\neq B$ are two Fréchet derivatives of $F$ at $u$, that is, 
         \begin{tightalign*}
-                F(x+h) &= F(x) + Ah + o(\|h\|), \\
-                F(x+h) &= F(x) + Bh + o(\|h\|).
+                F(u+h) &= F(u) + Ah + o(\|h\|), \\
+                F(u+h) &= F(u) + Bh + o(\|h\|).
         \end{tightalign*}
-        Subtracting these equations, we have $Ah - Bh = o(\|h\|)$. Since $A\neq B$, there exists a direction $h^*$ such that $Ah^* \neq Bh^*$. Setting $h=th^*$, with $t\in \mathbb{R}$, we note that
+        Subtracting these equations, we have $Ah - Bh = o(\|h\|)$. Since $A\neq B$, there exists a direction $h^*$ such that $Ah^* \neq Bh^*$. Setting $h=th^*$, with $t\in \mathbb{R}\setminus\{0\}$, we note that
         \begin{equation*}
-            \frac{\|Ah-Bh\|}{\|h\|} = \frac{t\|Ah^*-Bh^*\|}{t\|h^*\|} = \text{const.} \nrightarrow 0,
+            \frac{\|Ah-Bh\|}{\|h\|} = \frac{|t|\|Ah^*-Bh^*\|}{|t|\|h^*\|} = \text{const.} \nrightarrow 0,
         \end{equation*}
         since it does not depend on $\|h\|$, and thus $Ah - Bh \neq o(\|h\|)$, which is a contradiction. 
     \end{proof}
-    \item If $F:U\to Y$ is Fréchet differentiable, then $F$ is continuous.
+    \item If $F:U\to Y$ is Fréchet differentiable at $u$, then $F$ is continuous at $u$.
         \begin{proof}
             Simply computing the difference we observe that
-            $$\|F(x+h) - F(x)\| = \| dF(u)[h] + o(\|h\|)\| \leq \|dF(u)\| \| h\| + |o(\|h\|)|, $$
+            $$\|F(u+h) - F(u)\| = \| dF(u)[h] + o(\|h\|)\| \leq \|dF(u)\| \| h\| + \|o(\|h\|)\|, $$
             which goes to zero as $h\to 0$. Note that we used that $dF(u)$ is bounded.
         \end{proof}
 
@@ -548,16 +580,16 @@ We note that the definition of the Fréchet derivative gives no hints to actuall
 
 In order to show the equivalence between Fréchet and Gâteaux derivatives, we require the mean value theorem. 
 \begin{theorem}[Mean value]\label{thm:mean-value-banach}
-    Let $F:U\to Y$ be a function that is Gâteaux differentiable in $U$ (i.e. at every point $u\in U$). Define the function interval (convex combination)
+    Let $F:U\to Y$ be a function that is Gâteaux differentiable in an open set $U\subset X$ with $d_G F(w)\in \mathcal{L}(X,Y)$ for all $w\in U$. For $u,v\in U$ such that the segment
     \begin{equation}
-        [u,v] \coloneqq \{tu+(1-t)v, t\in[0,1]\}.
+        [u,v] \coloneqq \{tu+(1-t)v : t\in[0,1]\} \subset U,
     \end{equation}
-    Then, we have
+    we have
     \begin{equation}
         \|F(u)-F(v)\| \leq \left(\sup_{w\in[u,v]} \|d_G F(w)\|\right) \|u-v\|. 
     \end{equation}
     \begin{proof}
-        Assume that $F(u)-F(v)\neq 0$. We build the norm using the Hahn-Banach theorem: there exists $\psi \in Y^*$ with $\|\psi\|=1$ such that 
+        Assume that $F(u)-F(v)\neq 0$. We build the norm using the Hahn-Banach theorem: there exists $\psi \in Y'$ with $\|\psi\|_{Y'}=1$ such that 
         \begin{equation*}
             \langle \psi, F(u)-F(v)\rangle = \|F(u)-F(v)\|. 
         \end{equation*}    
@@ -582,7 +614,7 @@ In order to show the equivalence between Fréchet and Gâteaux derivatives, we r
 \end{theorem}
 
 \begin{theorem}[Equivalence of Gâteaux and Fréchet derivatives]\label{thm:frechet-gateaux-equivalence}
-    If the Gâteaux derivative $d_G F$ of a function $F:X\to Y$ is continuous at $u^*\in X$, then $F$ is Fréchet differentiable at $u^*$, and they coincide, i.e.
+    Let $U\subset X$ be open and $F:U\to Y$ be Gâteaux differentiable in $U$ with $d_G F : U \to \mathcal{L}(X,Y)$. If $d_G F$ is continuous at $u^*\in U$, then $F$ is Fréchet differentiable at $u^*$, and they coincide, i.e.
     \begin{equation}
         dF(u^*) = d_G F(u^*).
     \end{equation}
@@ -629,28 +661,28 @@ Let us list some useful properties:
     \end{equation}
     We can then compute the second derivative by fixing $h$ in the first derivative and differentiating like we've done with respect to $u$ for a direction $k$.
     \item If $F$ is twice differentiable, then $F''(u)\in \mathcal{L}(X\times X, Y)$ is symmetric.
-    \item Partial derivatives are defined using projections, i.e. if $F: U\times V \to Y$, set $\sigma_v(u)=(u,v)$. Then, the partial derivatives w.r.t. $u$ is
+    \item Partial derivatives are defined using injections, i.e. if $F: U\times V \to Y$, set $\sigma_{v^*}(u)=(u,v^*)$. Then, the partial derivative w.r.t. $u$ at $(u^*,v^*)$ is
     \begin{equation*}
-        d(F\circ \sigma_v)(u)[h],
+        d(F\circ \sigma_{v^*})(u^*)[h],
     \end{equation*}
-    denoted simply $d_u F(u^*,v^*)$. Notably, one obtains
+    denoted simply $d_u F(u^*,v^*)[h]$. Notably, one obtains
     \begin{equation*}
-        d_u F(u^*,v^*)[h] = d_G(F\circ \sigma_v)(u)[h] = \left.\frac{d}{d\varepsilon}\right|_{\varepsilon = 0} F(u+\varepsilon h, v).
+        d_u F(u^*,v^*)[h] = d_G(F\circ \sigma_{v^*})(u^*)[h] = \left.\frac{d}{d\varepsilon}\right|_{\varepsilon = 0} F(u^*+\varepsilon h, v^*).
     \end{equation*}
 \end{itemize}
 
 \example{
-    Let $\psi(u)=\frac{1}{p}\int_\Omega u^p dx$, defined in $L^p(\Omega)$. Its first and second Gâteaux derivatives are then
+    Let $\psi(u)=\frac{1}{p}\int_\Omega u^p dx$, defined in $L^p(\Omega)$ for an integer $p\geq 2$ (or $\frac{1}{p}\int_\Omega |u|^p dx$ for general real $p\geq 2$). Its first and second Gâteaux derivatives are then
     \begin{tightalign*}
-        d\psi(u)[v] &= \frac{1}{p}\frac{d}{d\varepsilon} |_{\varepsilon=0} \int_\Omega (u+\varepsilon v)^p dx \\
-        &= \frac{1}{p} \int_\Omega p(u+\varepsilon v)^{p-1}v dx|_{\varepsilon=0} \\
+        d\psi(u)[v] &= \frac{1}{p}\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} \int_\Omega (u+\varepsilon v)^p dx \\
+        &= \frac{1}{p} \left.\int_\Omega p(u+\varepsilon v)^{p-1}v dx\right|_{\varepsilon=0} \\
         &= \int_\Omega u^{p-1}v dx,
     \end{tightalign*}
     and
     \begin{tightalign*}
-        d^2\psi(u)[v_1,v_2] &= d(d F_{v_1}(u))[v_2] \\
-        &= \frac{d}{d\varepsilon}|_{\varepsilon=0}\int_\Omega(u+\varepsilon v_2)^{p-1} v_1 dx\\
-        &= (p-1)\int_\Omega u^{p-2}v_1 v_2 dx
+        d^2\psi(u)[v_1,v_2] &= d\psi_{v_1}(u)[v_2] \\
+        &= \left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0}\int_\Omega(u+\varepsilon v_2)^{p-1} v_1 dx\\
+        &= (p-1)\int_\Omega u^{p-2}v_1 v_2 dx.
     \end{tightalign*} \vspace{-10pt}
 }
 
@@ -679,7 +711,7 @@ Here, the index $i$ is called a \emph{dummy index}, because its replacement with
 \begin{equation*}
     \vec e_i = \begin{bmatrix} 0 \\ \vdots \\ 0 \\ 1 \\ 0 \\ \vdots \\  0  \end{bmatrix}\to \text{i-th entry} .
 \end{equation*} 
-For context, we note that most generally a (real) $n$-tensor over $X$ is simply a multilinear form $a:\underbrace{X\times \dots \times X}_\text{$n$ times}\to \R$. If $\{x_i\}_i^N$ is a basis of $X$, then the components of $a$ in that basis would be $a_{i_1 i_2 \dots i_N} \coloneqq a[x_1,x_2, \dots, x_N]$. We will be concerned mostly by tensors in Euclidean space, so now we restrict the presentation to that setting.
+For context, we note that most generally a (real) $n$-tensor over $X$ is simply a multilinear form $a:\underbrace{X\times \dots \times X}_\text{$n$ times}\to \R$. If $\{x_i\}_{i=1}^N$ is a basis of $X$, then the components of $a$ in that basis are $a_{i_1 i_2 \dots i_n} \coloneqq a(x_{i_1}, x_{i_2}, \dots, x_{i_n})$. We will be concerned mostly by tensors in Euclidean space, so now we restrict the presentation to that setting.
 \begin{definition}[Tensor and tensor product]\label{def:tensor-tensor-product}
     A \emph{second-order tensor} $\ten T$ is defined as a linear operator $\ten T\in \mathcal{L}(\R^3, \R^3)$. We write its action on $\vec u\in\R^3$ as $\ten T(\vec u) \equiv \ten T \vec u$. The \emph{components} $T_{ij}\in\R$ of $\ten T$ are defined as the $i$-th component of $\ten T\vec e_j$, i.e. $T_{ij}\vec e_i \coloneqq \ten T\vec e_j$, or equivalently, $T_{ij} = \vec e_i\cdot\ten T\vec e_j$. Since $\mathcal{L}(\R^3,\R^3)$ and $\R^{3\times 3}$ are isomorphic, we can always uniquely identify a second-order tensor $\ten T$ via its coefficient matrix $[\ten T]\in\R^{3\times 3}$, and thus we just write $\ten T$ for ease of notation.
 
@@ -705,7 +737,7 @@ For context, we note that most generally a (real) $n$-tensor over $X$ is simply 
 \begin{definition}[Zero and identity tensor]\label{def:zero-identity-tensor}
     The zero tensor $\ten 0$ is the tensor whose components are all zero. The second-order \emph{identity tensor} $\ten I$ is defined by components as $I_{ij} = \delta_{ij}$, where the Kronecker delta is given by 
     $$ \delta_{ij} = \begin{cases} 1 & i =j \\ 0 & i \neq j \end{cases}. $$
-    This can be written in terms of a canonical basis $\{b_i\}_{i=1}^3$ as $\ten I=\sum_{i=1}^3b_i \otimes b_i$. Note that the Kronecker delta allows us to change indices in another factor of a given term, that is, 
+    This can be written in terms of an orthonormal basis $\{\vec b_i\}_{i=1}^3$ as $\ten I=\sum_{i=1}^3 \vec b_i \otimes \vec b_i$. Note that the Kronecker delta allows us to change indices in another factor of a given term, that is, 
     \begin{equation*}
         A_{ij}\delta_{jk} = \begin{cases}
             A_{ij} &j=k\\
@@ -728,7 +760,7 @@ For context, we note that most generally a (real) $n$-tensor over $X$ is simply 
         \vec a\times\vec b = \varepsilon_{ijk}a_jb_k\vec e_i.
     \end{equation}
 \end{definition}
-\begin{definition}{Product and transpose of second-order tensors}\label{product-transpose-tensors}
+\begin{definition}[Product and transpose of second-order tensors]\label{product-transpose-tensors}
     The \emph{product} $\ten A \ten B$ of two second-order tensors $\ten A$, $\ten B$ is again a second-order tensor that follows $(\ten A\ten B)\vec u = \ten A(\ten B\vec u)$ for all vectors $\vec u$, whose components are 
     \begin{equation}\label{def-tensor-mult}
         (\ten A \ten B)_{ij} = A_{ik}B_{kj}.
@@ -762,44 +794,44 @@ For context, we note that most generally a (real) $n$-tensor over $X$ is simply 
         \det\ten A^\top &= \det\ten A.
     \end{tightalign}
     If a tensor has nonzero determinant, we say it is \emph{invertible}, i.e. there exists a unique tensor $\ten A^{-1}$ such that $\ten A \ten A^{-1} = \ten A^{-1}\ten A = \ten I$. 
-    An important observation is that the inverse and the transpose commute, so we write $(\ten A^\top)^{-1} = (\ten A^{-1})^\top = \ten A^{-\top}$. To differentiate and derive useful properties that will simplify the calculations later on, we recall the cofactor matrix of $\ten A\in\R^{m\times n}$ is
+    An important observation is that the inverse and the transpose commute, so we write $(\ten A^\top)^{-1} = (\ten A^{-1})^\top = \ten A^{-\top}$. To differentiate and derive useful properties that will simplify the calculations later on, we recall the cofactor matrix of a square tensor $\ten A\in\R^{n\times n}$ is
     \begin{equation}\label{eq:cofactor-matrix}
         \Cof(\ten A)_{ij} \coloneqq (-1)^{i+j}\det \ten A'_{ij},
     \end{equation}
-    where $\ten A'_{ij}\in\R^{(m-1)\times(n-1)}$ is the same tensor after removing row $i$ and column $j$. Expanding this calculation we can deduce that 
-    \begin{equation}
-        \Cof(\ten A) \coloneqq \det(\ten A)\ten A^{-\top}, 
-    \end{equation}
-    which can be 
+    where $\ten A'_{ij}\in\R^{(n-1)\times(n-1)}$ is the submatrix obtained after removing row $i$ and column $j$. Expanding this calculation we deduce the fundamental adjugate identity
     \begin{equation*}
-        \ten A\Cof(\ten A)^\top = (\det\ten A)\ten I.
+        \ten A\Cof(\ten A)^\top = (\det\ten A)\ten I,
     \end{equation*}
+    which, whenever $\ten A$ is invertible, yields
+    \begin{equation}
+        \Cof(\ten A) = \det(\ten A)\ten A^{-\top}.
+    \end{equation}
 \end{definition}
 \paragraph{Tensor derivative}\label{sec:tensor-derivative}
-Now that we are equipped with tensor algebra and index notation, we need to adapt our standard derivative definitions to this setting. For simplicity, we refer to zero-order tensors as scalars, and to first-order tensors as vectors. The derivative of scalars and vectors with respect to a scalar variable are defined just as in standard vector calculus. We do need to define the derivative of vectors with respect to other vectors, and the derivatives of scalars with respect to second-order tensors, both of which appear naturally in the conservation laws that will follow later in this chapter.
+Now that we are equipped with tensor algebra and index notation, we need to adapt our standard derivative definitions to this setting. For simplicity, we refer to zero-order tensors as scalars, and to first-order tensors as vectors. The derivatives of scalars and vectors with respect to a scalar variable are defined just as in standard vector calculus. We do need to define the derivative of vectors with respect to other vectors, and the derivatives of scalars with respect to second-order tensors, both of which appear naturally in the conservation laws that will follow in Chapter~\ref{chapter:continuum}.
 \begin{definition}[(Tensor) derivative of a scalar field]\label{def:tensor-derivative-scalar}
-    Let $\psi=\psi(\ten A)$ be a scalar-valued function defined over a second-order tensor argument $\ten A$. The first-order Taylor approximation of $\psi$ at $\ten A$ followed by a perturbation $d\ten A$ is $\psi(\ten A + d\ten A) = \psi(\ten A) + d\psi + o(d\ten A)$, which satisfies
+    Let $\psi=\psi(\ten A)$ be a scalar-valued function defined over a second-order tensor argument $\ten A$. The first-order Taylor approximation of $\psi$ at $\ten A$ followed by a perturbation $d\ten A$ is $\psi(\ten A + d\ten A) = \psi(\ten A) + d\psi + o(\|d\ten A\|)$, which satisfies
     \begin{equation*}
         d\psi = \frac{\partial\psi}{\partial\ten A} : d\ten A, 
     \end{equation*}
     where $\frac{\partial\psi}{\partial\ten A}$ is a second-order tensor defined as the \emph{(tensor) derivative} of $\psi$ at $\ten A$. In some cases, $\psi$ can be differentiated directly in tensor form, but sometimes it is useful to differentiate it component-wise as 
     \begin{equation}
-        \left[\frac{\partial \phi}{\partial\ten A}\right]_{ij} = \frac{\partial\phi}{\partial A_{ij}},
+        \left[\frac{\partial \psi}{\partial\ten A}\right]_{ij} = \frac{\partial\psi}{\partial A_{ij}},
     \end{equation}
     which may be written back in tensor form. 
 \end{definition}
 \begin{definition}[Nabla operator]\label{def:nabla-operator}
-    In index notation, the \emph{nabla operator} $\nabla$ acting on a scalar, vector or tensor field $(\cdot)$ is defined as 
+    In index notation, the \emph{nabla operator} $\nabla$ acting on a scalar field $\phi$ is defined as 
     \begin{equation*}
-        \nabla(\cdot) \coloneqq \frac{\partial(\cdot)}{\partial x_i}\vec e_i.
+        \nabla\phi \coloneqq \frac{\partial\phi}{\partial x_i}\vec e_i.
     \end{equation*}
     By analogy, we define the dot product, cross product and tensor product of $\nabla$ with a (smooth) vector or tensor-valued field $(\cdot)$ as 
     \begin{equation*}
-        \nabla\cdot(\cdot) = \frac{\partial(\cdot)}{\partial x_i}\cdot\vec e_i,\qquad \nabla\times(\cdot) = \vec e_i \times \frac{\partial(\cdot)}{\partial x_i},\qquad \nabla\otimes(\cdot) = \frac{\partial(\cdot)}{\partial x_i}\otimes \vec e_i.
+        \nabla\cdot(\cdot) = \frac{\partial(\cdot)}{\partial x_i}\cdot\vec e_i,\qquad \nabla\times(\cdot) = \vec e_i \times \frac{\partial(\cdot)}{\partial x_i},\qquad (\cdot)\otimes\nabla = \frac{\partial(\cdot)}{\partial x_j}\otimes \vec e_j.
     \end{equation*}
 \end{definition}
 \begin{definition}[Gradient, divergence and curl of a vector field]\label{def:grad-div-curl-vector}
-    Let $\vec u=\vec u(\vec x)$ be a smooth vector field. The \emph{gradient} of $\vec u$ is denoted by $\text{grad } \vec u$, $\vX \vec u$ or $\nabla\otimes\vec u$, and is defined as 
+    Let $\vec u=\vec u(\vec x)$ be a smooth vector field. The \emph{gradient} of $\vec u$ is denoted by $\Grad \vec u$, $\nabla \vec u$, or $\vec u\otimes\nabla$, and is defined as 
     \begin{equation}\label{eq:def-grad-vector}
         \nabla \vec u = \frac{\partial u_i}{\partial x_j}\vec e_i\otimes\vec e_j,
     \end{equation}
@@ -827,6 +859,6 @@ Now that we are equipped with tensor algebra and index notation, we need to adap
     \end{equation}
     that is, the divergence operator acts row-wise. We highlight that there is a mild ambiguity when reviewing literature from the mathematical or mechanical communities, where some authors define a column-wise divergence, which we denote by $\nabla\cdot\ten A$, defined as 
     \begin{equation}
-        \nabla\cdot\ten A = \frac{\partial A_{ij}}{\partial x_i}\vec e_j
+        \nabla\cdot\ten A = \frac{\partial A_{ij}}{\partial x_i}\vec e_j.
     \end{equation}
 \end{definition}

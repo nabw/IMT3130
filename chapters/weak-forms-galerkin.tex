@@ -1,155 +1,43 @@
-As we reviewed in Chapter~\ref{chapter:finite-differences}, one can derive theoretical convergence and stability guarantees for the finite difference method, but its applicability is heavily restricted by the geometry discretization, which is often limited to regular grids in rectangular domains in $\R^n$. In this chapter, we seek to (i) formally define the conditions for well-posedness of abstract and elliptic problems, (ii) introduce Galerkin methods as the standard, finite-dimensional approximation methods, and (iii) introduce approximation of PDEs via weak (or variational) formulations that are suitable for Galerkin methods. This presentation partially follows~\cite{ern2004theory}, and will be instrumental for the analysis of Finite Element Methods, which we present in Chapter~\ref{chapter:fem}.
+As we reviewed in Chapter~\ref{chapter:finite-differences}, one can derive theoretical convergence and stability guarantees for the finite difference method, but its applicability is heavily restricted by the geometry discretization, which is often limited to regular grids on rectangular domains in $\R^d$. In this chapter, we seek to (i) formally define the conditions for well-posedness of abstract and elliptic variational problems, (ii) derive weak (or variational) formulations of boundary value problems and prove their well-posedness across Dirichlet, Neumann, and mixed boundary conditions, and (iii) introduce Galerkin methods as the standard finite-dimensional approximation framework, culminating in Céa's $H^1$ error estimate and the Aubin-Nitsche $L^2$ duality estimate. This presentation partially follows~\cite{ern2004theory}, and will be instrumental for the analysis of Finite Element Methods in Chapter~\ref{chapter:fem}.
 
 \section{Well-posedness of abstract problems}
-Let $W$ and $V$ be normed vector spaces with norms $\|\cdot\|_W$ and $\|\cdot\|_V$, respectively. It is sufficient for this analysis to assume that $V$ is a reflexive Banach space and $W$ is a Banach space, but in many applications they are Hilbert spaces. We define the following abstract and continuous problem: find $u\in W$ such that
+Let $W$ and $V$ be normed vector spaces with norms $\|\cdot\|_W$ and $\|\cdot\|_V$, respectively. It is sufficient for this analysis to assume that $V$ is a reflexive Banach space and $W$ is a Banach space, though in many applications they are Hilbert spaces. We define the following abstract continuous problem: find $u\in W$ such that
 \begin{equation}\label{eq:well-posedness-abstract-problem}
-    \begin{aligned}
-        a(u,v) = f(v),\quad \forall v\in V,
-    \end{aligned}
+    a(u,v) = f(v) \qquad \forall v\in V,
 \end{equation}
-where $a$ is a continuous bilinear form on $W\times V$, i.e. $a\in \mathcal{L}(W\times V; \R)$ (and thus $a$ is bounded), and $f\in V'$ is a continuous linear form on $V$. Recall that we are using the shorthand notation $f(v)=\langle f, v\rangle_{V',V}$ for the duality pairing. 
+where $a$ is a continuous bilinear form on $W\times V$, i.e. $a\in \mathcal{L}(W\times V; \R)$ (and thus $a$ is bounded), and $f\in V'$ is a continuous linear form on $V$. Recall that we use the shorthand notation $f(v)=\langle f, v\rangle_{V'\times V}$ for the duality pairing. 
 
-The notion that problem~\ref{eq:well-posedness-abstract-problem} has a \emph{unique solution} and that it is continuous with respect to $f$ is called \emph{well-posedness}, and is the fundamental property that one seeks to prove to consider proposing a discrete method to solve it. This definition of well-posedness is standard and was proposed by Hadamard. 
+The notion that problem~\eqref{eq:well-posedness-abstract-problem} has a \emph{unique solution} that depends continuously on the data $f$ is called \emph{well-posedness}, and is the fundamental property one seeks to establish before proposing a discrete method to solve it. This definition is due to Hadamard. 
 \begin{definition}[Well-posedness in the sense of Hadamard]
-    Problem~\ref{eq:well-posedness-abstract-problem} is said to be \emph{well-posed} if it admits exactly one solution, and if the following a priori estimate holds: 
+    Problem~\eqref{eq:well-posedness-abstract-problem} is said to be \emph{well-posed} if for every $f\in V'$ it admits a unique solution $u\in W$, and the following \emph{a priori estimate} holds: 
     \begin{equation}
-        \exists c>0, \forall f\in V',\quad \|u\|_W \leq c\|f\|_{V'}.
+        \exists c>0 \quad \text{such that} \quad \|u\|_W \leq c\|f\|_{V'} \qquad \forall f\in V'.
     \end{equation}
 \end{definition}
 
-In our applications, the bilinear form $a$ and the linear form $f$ result from deriving a \emph{weak formulation} of a boundary value problem, i.e. a PDE with a set of boundary conditions. In the following section, we will derive such formulations for a number of PDEs. 
+In our applications, the bilinear form $a$ and the linear form $f$ result from deriving a \emph{weak formulation} of a boundary value problem, i.e. a PDE equipped with boundary conditions.
 
 \section{Weak formulations}\label{sec:weak-formulations}
-A weak formulation refers to an integral form of a PDE, understood distributionally. This is typically a systematic procedure that should not be too difficult, and it helps in revealing what are the adequate boundary conditions for a given problem. The main tool for this will be the integration by parts formulas. 
+A weak formulation refers to an integral form of a PDE, understood distributionally. Deriving it is a systematic procedure based on integration by parts, and it naturally reveals which boundary conditions are admissible for a given differential operator.
 
-Our test problem will be the Laplace problem, given by the $-\Delta$ operator. The minus sign will be better justified in the following section. Consider then the problem of finding $u$ such that 
+Our model problem will be the Poisson equation on a bounded Lipschitz domain $\Omega\subset\R^d$, governed by the $-\Delta$ operator (the minus sign ensures positivity, as seen below):
 \begin{equation}
     -\Delta u = f \quad \tin\Omega.
 \end{equation}
-Define an arbitrary smooth function $v$, then integration by parts yields
+Multiplying by a smooth \emph{test function} $v$ and integrating by parts (Green's first identity) yields
 \begin{equation}\label{eq:ibp-poisson}
-    - \int_\Omega \Delta u v\,dx = -\int_{\partial\Omega}\gamma_0 v \gamma_N \grad u \,ds + \int_\Omega \grad u \cdot \grad v\,dx
+    - \int_\Omega (\Delta u)\, v\,dx = \int_\Omega \grad u \cdot \grad v\,dx - \int_{\partial\Omega}(\gamma_D v)\, \gamma_N(\grad u) \,ds.
 \end{equation}
-for all $v$. This function is typically called a \emph{test function}. The surface form suggests the boundary conditions: 
+The boundary integral pairs $\gamma_D v$ with $\gamma_N(\grad u)$, directly suggesting the two canonical types of boundary conditions:
 \begin{equation}
-    \int_{\partial\Omega}\underbrace{\gamma_0 v}_\text{Dirichlet BC} \underbrace{\gamma_N \grad u}_\text{Neumann BC} \,ds,
+    \int_{\partial\Omega}\underbrace{\gamma_D v}_{\text{Dirichlet BC}} \, \underbrace{\gamma_N(\grad u)}_{\text{Neumann BC}} \,ds,
 \end{equation}
-so that we can have boundary conditions on the function itself  
-\begin{equation*}
-    u = g,
-\end{equation*}
-or on its normal derivative
-\begin{equation*}
-    \grad u \cdot \vec n = h.
-\end{equation*}
-This can be combined, so that for a given partition of the boundary into two disjoint sets $\Gamma_D$ and $\Gamma_N$ such that $\overline{\partial\Omega} = \overline{\Gamma_D}\cup\overline{\Gamma_N}$, one can have a Dirichlet boundary condition on $\Gamma_D$ and a Neumann boundary condition on $\Gamma_N$. For this type of boundary condition, one must define a solution space given by 
-\begin{equation}
-    V_g = \{v \in H^1(\Omega): \gamma_0 v = g \ton\Gamma_D\},
-\end{equation}
-but let us focus first on spaces with null Dirichlet boundary condition ($V_0$). In this case, the boundary conditions will give
-\begin{equation*}
-    \int_{\partial\Omega}\gamma_0 v \gamma_N \grad u\,ds = \int_{\gamma_N} h \gamma_0 v\,ds,
-\end{equation*}
-and thus the integral form of the equation will be given by
-\begin{equation*}
-    -\int_\Omega\Delta u v\,dx = -\int_{\Gamma_N}v h\,ds + \int_\Omega \grad u \cdot \grad v\,dx = \int_\Omega f v\,dx,
-\end{equation*}
-for all smooth $v$. Now, we note that (i) this formulation is well defined for $u,v$ in $H^1$ (and thus can be extended to hold for all $v$ in $H^1$ by density as long as $v$ satisfies the Dirichlet boundary conditions), (ii) the trace operator $\gamma_0$ has been omitted from the surface integral for convenience, and (iii) that the Dirichlet boundary condition does not appear anywhere in the formulation. This justifies naming Dirichlet boundary conditions \emph{essential}, and Neumann boundary conditions \emph{natural}. The \emph{weak formulation} of the problem thus refers to the following statement: find $u$ in $V_0$ such that
-\begin{equation}\label{eq:weak-form-poisson}
-    (\grad u, \grad v)_{0,\Omega} = \langle f, v\rangle  + \langle h,  v\rangle \qquad \forall v\in V_0,
-\end{equation}
-for given functions $f$ in $V_0'$ and $g$ in $(\gamma_0 V_0)'$. Note the following: 
-\begin{itemize}
-    \item The space of the solution and the test functions is the same. This is not mandatory, but it is common and can be better motivated by interpreting the Laplace problem as the first order equations related to the following minimization problem: 
-    \begin{equation*}
-        \min_{v \in V_0} \int_\Omega |\grad v|^2\,dx .
-    \end{equation*}
-    Then, one simply infers the spaces of each function from the definition of the Gâteaux derivative. 
-    \item The solution $u$ was formulated in a space without boundary condition. This is important because the regularity theory will depend on the solution space being a Hilbert space, and the space $V_g$ is not even a vector space as it is not closed under addition. This can be solved by defining adequate \emph{lifting} operators, i.e. a function $G$ in $H^1(\Omega)$ such that $\gamma_0 G = g$ that allows us to write $u$ in $V_g$ as 
-    \begin{equation*}
-        u = u_0 + G,
-    \end{equation*}
-    where $u_0$ belongs to $V_0$. We can then rewrite the problem in $V_g$ as a problem in $V_0$ (and I encourage the reader to do this procedure at least once in their life). The existence of a lifting function in this case is given by the surjectivity of the Dirichlet trace, but it can be tricky in other contexts. This is also tricky in nonlinear problems, which justifies that nonlinear problems are typically studied with homogeneous boundary conditions.  
-    \item We note that the Laplacian is now being interpreted as a \emph{distribution}, and thus the strong problem (including the boundary conditions) yields the definition of the \emph{action} of the distribution. In particular, this means that the action of the distribution naturally changes with the boundary conditions. This observation is fundamental to understand Discontinuous Galerkin methods, or other formulations defined on broken spaces, i.e. spaces that allow for discontinuities. 
-\end{itemize}
+namely prescribing the function value itself ($\gamma_D u = g$, a \emph{Dirichlet} condition) or prescribing its outward normal derivative ($\gamma_N(\grad u) = \grad u \cdot \vec n = h$, a \emph{Neumann} condition).
 
-\section{Elliptic problems and the Lax-Milgram lemma}
-A broad class of PDEs where we can prove existence and uniqueness of solutions are \emph{elliptic} problems, whose weak formulations involve elliptic forms. 
-\begin{definition}[Elliptic forms]\label{def:elliptic-form}
-    A bilinear form $a(\cdot, \cdot)$ defined on a Hilbert space $X$ is said to be \emph{elliptic} if there exists a constant $\alpha>0$ such that
-    \begin{equation}\label{eq:elliptic-form}
-        a(x, x) \geq \alpha \| x \|^2_X \qquad \forall x\in X.
-    \end{equation}
-\end{definition}
-
-The ellipticity property~\eqref{eq:elliptic-form} is the basis of the Lax-Milgram lemma, which gives sufficient conditions for the existence and uniqueness of solutions of elliptic problems.
-\begin{lemma}[Lax-Milgram]\label{lemma:lax-milgram}
-    Consider a bounded bilinear form $a: H\times H\to \R$ defined on a Hilbert space $H$ that is elliptic with constants $C$ and $\alpha$ respectively, and a linear functional $f\in H'$. Then, problem~\eqref{eq:well-posedness-abstract-problem} is well-posed, i.e. there exists a unique solution $u\in H$ such that $a(u,v)=f(v)$ for all $v\in H'$, and it satisfies the \emph{a priori estimate}
-    \begin{equation}\label{eq:lax-milgram-a-priori}
-        \| u\|_H \leq \frac 1 \alpha \| f \|_{H'} .
-    \end{equation}
-\end{lemma}
-
-Before providing a proof, we note that every continuous bilinear form $a:H\times H\to \R$ induces an operator $A:H\to H'$ given by
-\begin{equation}\label{eq:form-induced-by-matrix}
-    (Au)[v] = a(u,v),
-\end{equation}
-which one could also write as $Au = a(u, \cdot)$. Naturally, the bilinear form $a$ is bounded if and only if the operator $A$ is bounded. 
-
-\begin{proof}
-    It will be seen further ahead that this can be easily proved using the inf-sup conditions. Still, we present a more elementary proof that uses only the properties of the bilinear form and a fixed point argument. Consider $\rho>0$ and the fixed-point map $T:H\to H$ given by 
-    \begin{equation*}
-        T(u) = u - \rho \mathcal R^{-1}\circ (Au - F),
-    \end{equation*}
-    where it can be seen that $T$ is linear, and $\mathcal R$ is the Riesz map between $H$ and $H'$. Now, we look for $\rho$ such that $T$ is a contraction, which we do simply by hand. Consider thus two functions $u,v$ in $H$, then: 
-    \begin{tightalign*}
-        \| T(u) - T(v)\|_H^2 &= \|T(u - v) \|_H^2 \\
-        &= (u-v, u-v)_H - 2\rho(u-v, \mathcal R^{-1}\circ A(u-v))_H\\
-        &\phantom{=  } + \rho^2(\mathcal R^{-1}\circ A(u-v), \mathcal R^{-1}\circ A(u-v))_H \\
-        &= \|u-v\|_H^2 - 2\rho\langle A(u-v), u-v\rangle_{H'\times H} + \rho^2 \| \mathcal R^{-1} \circ A(u-v)\|_H^2.
-    \end{tightalign*}
-    We bound the second and third terms as follows: 
-    \begin{tightalign*}
-        \langle A(u-v), u-v\rangle &= a(u-v, u-v)  \tag{by definition of $A$}\\
-        &\geq \alpha \| u-v\|_H^2, \tag{ellipticity}
-    \end{tightalign*}
-    \begin{tightalign*}
-        \| \mathcal R^{-1} \circ A(u-v) \|_H &= \| A(u-v) \|_{H'} \tag{Riesz isometry}\\
-        &\leq  C \| u-v \|_H. \tag{continuity}
-    \end{tightalign*}
-    Plugging this into our previous estimate we get
-    \begin{equation*}
-        \| Tu - Tv \|_H \leq (1 - 2\rho \alpha + \rho^2 C^2)^{1/2}\| u-v \|_H ,
-    \end{equation*}
-    which shows that $T$ is a contraction whenever $\rho\in (0,\frac{2\alpha}{C^2})$. Stability follows naturally from the properties of $a$:
-    \begin{tightalign*}
-        \alpha \| u \|^2 & \leq a(u,u) \tag{ellipticity}\\
-        & = f(u) \\
-        & \leq \| f \|_{H'} \|u \|_H,
-    \end{tightalign*}
-    which shows the desired stability estimate: 
-    \begin{equation*}
-        \| u \|_H \leq \frac{1}{\alpha} \| f \|_{H'}.
-    \end{equation*}
-\end{proof}
-
-In the case that $a$ is symmetric and non-negative, problem~\ref{eq:well-posedness-abstract-problem} is equivalent to the optimization problem 
-\begin{equation*}
-    \min_{u\in V} J(u) \coloneqq \min_{u\in V} \left\{\frac{1}{2}a(u,u) - f(u)\right\},
-\end{equation*}
-and the Lax-Milgram lemma implies that there exists a unique minimizer. In this sense, the ellipticity of $a$ translates to the strong convexity of $J$, which represents an \emph{energy functional}. 
-The generalization of the Lax-Milgram lemma for the setting where $W$ is a Banach space and $V$ is a reflexive Banach space is covered in Chapter~\ref{chapter:nonlinear}, where we state the \emph{generalized Lax-Milgram lemma} and the \emph{inf-sup condition}. 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Well-posedness of non-trivial boundary conditions}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-In the previous sections, we mostly considered homogeneous Dirichlet boundary conditions defined over the entire boundary $\partial\Omega$. In practice, physical models often require imposing different types of conditions on distinct portions of the boundary, or non-homogeneous data. To rigorously handle these cases, we must extend our functional framework in order to verify their well-posedness. As we will see, the tools we have developed so far are mostly sufficient.
-
-We consider a partition of the boundary $\overline{\partial\Omega} = \overline{\Gamma_D} \cup \overline{\Gamma_N}$, where $\Gamma_D$ and $\Gamma_N$ are disjoint, open surface segments, and we assume that the measure of the Dirichlet boundary is strictly positive, i.e., $|\Gamma_D| > 0$:
+More generally, consider a partition of the boundary $\overline{\partial\Omega} = \overline{\Gamma_D}\cup\overline{\Gamma_N}$ into two disjoint, relatively open surface segments $\Gamma_D$ and $\Gamma_N$:
 
 \begin{center}
-\begin{tikzpicture}[scale=1.5]
+\begin{tikzpicture}[scale=1.35]
     % Domain
     \draw[thick, fill=blue!5] (0,0) to[out=90,in=180] (1.5,1.5) to[out=0,in=90] (3,0) to[out=270,in=0] (1.5,-1.5) to[out=180,in=270] (0,0);
     % Dirichlet Boundary
@@ -163,307 +51,368 @@ We consider a partition of the boundary $\overline{\partial\Omega} = \overline{\
 \end{tikzpicture}
 \end{center}
 
-
-To formalize the space of functions that vanish only on $\Gamma_D$, we return to the density arguments used to construct $H^1_0(\Omega)$. Let us define the space of smooth functions that vanish in a neighborhood of $\Gamma_D$:
-$$ C^\infty_{\Gamma_D}(\bar{\Omega}) := \{ \phi \in C^\infty(\bar{\Omega}) : \text{supp}(\phi) \cap \Gamma_D = \emptyset \}. $$
-We define the space $V_0$ (also denoted $H^1_{\Gamma_D}(\Omega)$) as the closure of this set with respect to the $H^1(\Omega)$ norm:
-$$ V_0 := \overline{C^\infty_{\Gamma_D}(\bar{\Omega})}^{\|\cdot\|_{1,\Omega}}. $$
-This construction identifies the subspace of functions $v \in H^1(\Omega)$ such that their trace satisfies $\gamma_0 v = 0$ almost everywhere on $\Gamma_D$. Here the trace $\gamma_0: H^1(\Omega) \to H^{1/2}(\Gamma_D)$ is understood as $\gamma_0 v = v|_{\Gamma_D}$, i.e. the restriction only to the corresponding boundary part. For the remaining boundary $\Gamma_N$, the trace operator restricts to a fractional Sobolev space $H^{1/2}(\Gamma_N)$, whose topological dual is $H^{-1/2}(\Gamma_N)$.
-
-\begin{remark}
-As long as $|\Gamma_D| > 0$, the generalized Poincar\'e inequality still holds for functions in $V_0$. Consequently, the $H^1$ semi-norm $|\cdot|_{1,\Omega}$ remains a valid and equivalent norm on $V_0$. This, coupled with the trace inequality extended to $\Gamma_N$, ensures that weak formulations with non-homogeneous Neumann boundary conditions on $\Gamma_N$ are well-posed by a direct application of the Lax-Milgram lemma.
-\end{remark}
-
-We now turn our attention to non-homogeneous Dirichlet boundary conditions. Consider the Poisson problem:
-\begin{align*}
-    -\Delta u &= f \quad \text{in } \Omega, \\
-    u &= g \quad \text{on } \Gamma_D, \\
-    \nabla u \cdot n &= h \quad \text{on } \Gamma_N.
-\end{align*}
-For this problem, the functions satisfying the essential boundary condition belong to the set:
-$$ V_g := \{ v \in H^1(\Omega) : \gamma_0 v = g \text{ on } \Gamma_D \}. $$
-Testing the strong form against a function $v \in V_0$ and integrating by parts yields the weak formulation: Find $u \in V_g$ such that
-$$ \int_\Omega \nabla u \cdot \nabla v \, dx = \langle f,  v \rangle_{H^1_{\Gamma_D}(\Omega), [H^1_{\Gamma_D}(\Omega)]'} + \langle h,  v \rangle_{H^{-1/2}(\Gamma_N), H^{1/2}(\Gamma_N)} \quad \forall v \in V_0. $$
-This problem cannot be analyzed directly with the Lax-Milgram lemma because $V_g$ is an affine space, not a vector space (it does not contain the zero element if $g \neq 0$, and is not closed under addition).
-
-To circumvent this, we use a lifting operator. Because the trace operator $\gamma_0 : H^1(\Omega) \to H^{1/2}(\Gamma_D)$ is surjective, there exists a lifting function $u_g \in H^1(\Omega)$ such that $\gamma_0 u_g = g$ on $\Gamma_D$.
-
-We can then decompose our unknown continuous solution as $u = u_0 + u_g$, where $u_0 \in V_0$ is now an unknown function with strictly homogeneous Dirichlet boundary conditions. Substituting this decomposition into the weak formulation yields:
-$$ \int_\Omega \nabla(u_0 + u_g) \cdot \nabla v \, dx = \langle f,  v \rangle_{H^1_{\Gamma_D}(\Omega), [H^1_{\Gamma_D}(\Omega)]'} + \langle h,  v \rangle_{H^{-1/2}(\Gamma_N), H^{1/2}(\Gamma_N)} \quad \forall v \in V_0. $$
-By the linearity of the integral, we rearrange the terms to keep all unknowns on the left-hand side:
-$$ \int_\Omega \nabla u_0 \cdot \nabla v \, dx = \langle f,  v \rangle_{H^1_{\Gamma_D}(\Omega), [H^1_{\Gamma_D}(\Omega)]'} + \langle h,  v \rangle_{H^{-1/2}(\Gamma_N), H^{1/2}(\Gamma_N)} - \int_\Omega \nabla u_g \cdot \nabla v \, dx \quad \forall v \in V_0. $$
-This allows us to frame the problem as finding $u_0 \in V_0$ such that
-$$ a(u_0, v) = \tilde{\ell}(v) \quad \forall v \in V_0, $$
-where $a(u_0, v) := (\nabla u_0, \nabla v)_{0,\Omega}$ and the modified linear functional is
-$$ \tilde{\ell}(v) := \langle f,  v \rangle_{H^1_{\Gamma_D}(\Omega), [H^1_{\Gamma_D}(\Omega)]'} + \langle h,  v \rangle_{H^{-1/2}(\Gamma_N), H^{1/2}(\Gamma_N)} - \int_\Omega \nabla u_g \cdot \nabla v \, dx \quad. $$
-
-We can now apply the Lax-Milgram lemma. The space $V_0$ is a Hilbert space. The bilinear form $a(\cdot, \cdot)$ is continuous, and it is elliptic over $V_0 \times V_0$ due to the Poincar\'e inequality. The functional $\tilde{\ell}(\cdot)$ is bounded on $V_0$ by applying the Cauchy-Schwarz inequality, the trace inequality for the $\Gamma_N$ term, and the continuity of the gradient for the lifting term. Therefore, there exists a unique $u_0 \in V_0$ solving the modified problem, which consequently guarantees the existence and uniqueness of the full solution $u = u_0 + u_g \in V_g$.
-
-\section{Galerkin methods}\label{sec:galerkin}
-Instead of discretizing the differential operator, as one would do in the case of finite differences to obtain discrete derivatives, one can consider discrete functional spaces, with the idea that the discrete space somehow converges to the continuous space. This is known as a \emph{Galerkin scheme} or \emph{Galerkin method}.
-
-\paragraph{The discrete Galerkin setting}
-Consider thus an abstract differential problem given by finding $u$ in $W$ such that
-\begin{equation}
-    a(u, v) = f(v), \quad \forall v \in V,
-\end{equation}
-such that the hypotheses the Lax-Milgram lemma~\ref{lemma:lax-milgram} hold. We can consider a discrete \emph{solution (or trial) space} $W_h$ and a discrete \emph{test space} $V_h$ that approximate $W$ and $V$, where the subindex $h$ refers to the characteristic size of the elements of a discrete mesh of the domain $\Omega$. and define a \emph{Petrov-Galerkin method (or scheme)} as the following discrete problem: find $u_h \in W_h$ such that 
-\begin{equation}\label{eq:galerkinscheme}
-    a_h(u_h, v_h) = f_h(v_h) \qquad \forall v_h \in V_h,
-\end{equation}
-where $a_h$ and $f_h$ are approximations of $a$ and $f$, respectively. 
-We assume that both spaces $W_h$ and $V_h$ are equipped with some norms $\|\cdot\|_{W_h}$ and $\|\cdot\|_{V_h}$. In most references, the particular case of~\ref{eq:galerkinscheme} when $W_h = V_h$ is known as a \emph{standard Galerkin}, \emph{Bubnov-Galerkin} or simply \emph{Galerkin method}. 
-
-We note that Galerkin methods are simply linear systems. To see this, consider~\ref{eq:galerkinscheme} and fix $M=\dim W_h$, $N=\dim V_h$. We can then fix $\{\psi_1,\dots,\psi_M\}$ a basis of $W_h$ and $\{\varphi_1,\dots,\varphi_N\}$ a basis of $V_h$. The expansion of $u_h\in W_h$ reads 
-\begin{equation}
-    u_h = \sum_{i=1}^M U_i \psi_i,
-\end{equation}
-where we denote the coordinate vector of $u_h$ as $\vec U = (U_i)_i\in\R^M$ with respect to the basis $\{\psi_1,\dots,\psi_M\}$. Denote the matrix $\ten A\in\R^{N\times M}$ and the vector $\vec F \in \R^N$ component-wise as 
-\begin{equation}
-    A_{ij} \coloneqq a_h(\psi_j, \varphi_i),\quad F_i\coloneqq f_h(\varphi_i),
-\end{equation}
-and one can readily verify that $u_h$ solves~\ref{eq:galerkinscheme} if and only if $\ten A\vec U  =\vec F$. When working with a computational implementation of a Galerkin method, we have to take advantage of the structure of $\ten A$ to propose fast methods for solving the linear system on $\vec U$.
-
-The choice of the $W_h$ and $V_h$ depends on the scheme used, and one may or may not choose them as subsets of the corresponding continuous function spaces. For instance, when approximating $W=C^2$ functions in 1D, one could choose the space $W_h$ as the space of piecewise linear functions, where $W_h\not\subset W$, or as the space of cubic splines, where $W_h\subset W$. This property is known as \emph{conformity}. 
-\begin{definition}[Conformity]
-    An approximation setting (such as a Galerkin scheme) is said to be \emph{conformal} if $W_h\subset W$ and $V_h\subset V$, and is said to be \emph{non-conformal} otherwise.
-\end{definition}
-
-Naturally, we would expect the continuous solution $u\in W$ to be a solution
-\begin{equation*}
-    a_h(u, v_h) = f_h(v_h),\quad \forall v_h\in V_h,
-\end{equation*}
-where $a_h$ is appropriately extended to handle $u$. In this case, we say that our method is \emph{consistent}, otherwise it is \emph{non-consistent}. This property implies an additional property: by subtracting equations 
-\begin{tightalign*}
-    a_h(u, v_h) &= f_h(v_h),\quad \forall v_h\in V_h,\\
-    a_h(u_h, v_h) &= f_h(v_h),\quad \forall v_h\in V_h,
-\end{tightalign*}
-and by the bilinearity of $a_h$ we preserve in the approximation $a_h\approx a$, we obtain the \emph{Galerkin orthogonality} property
-\begin{equation}\label{eq:galerkin-orthogonality}
-    a_h(u-u_h, v_h) = 0,\quad \forall v_h\in V_h.
-\end{equation}
-
-Most of the time we will use conformal, consistent, standard Galerkin methods, where $W_h=V_h$ and $V_h\subset V$. When $a$ is elliptic, it is easy to verify that all the hypotheses of the Lax-Milgram lemma are satisfied, and thus the Galerkin scheme is invertible and we obtain a discrete a priori estimate 
-\begin{equation*}
-    \|u_h\|_V \leq \frac{1}{\alpha}\|f\|_{V'}.
-\end{equation*}
-One can further prove that for elliptic problems, the matrix $\ten{A}$ associated to the Galerkin scheme is positive-definite, and if $a$ is symmetric, then $\ten{A}$ is symmetric as well. The general case, when $a$ is not necessarily elliptic, is covered in~\ref{sec:inf-sup}.
-
-\paragraph{Error analysis}
-The natural question is whether the discrete solution $u_h\in W_h$ converges to the continuous solution $u\in W$, which is studied through the \emph{error equation}. We define the \emph{approximation error} $e_h$ as 
-\begin{equation}
-    e_h\coloneqq u - u_h.
-\end{equation}
-
-We can use the Galerkin orthogonality~\ref{eq:galerkin-orthogonality} to compute the error estimate for consistent, conformal approximations of elliptic problems. This estimate is known as \emph{Céa's estimate}.
-\begin{lemma}[Céa's estimate]\label{lemma:cea-estimate}
-    Consider a consistent, conformal approximation of~\ref{eq:galerkinscheme}, i.e. with $W_h=V_h$ and $W=V$. Assume that the bilinear form $a$ is elliptic with ellipticity constant $\alpha$ and continuity constant $C$. Then, we have the error estimate 
-    \begin{equation}
-        \| u - u_h \|_V \leq \frac C \alpha \inf_{v_h\in V_h} \|u - v_h\|_V.
-    \end{equation}
-    \begin{proof}
-        Let $z_h\in V_h$ be an arbitrary test function. We proceed directly:
-        \begin{tightalign*}
-            \alpha \| e_h \|_V^2 &\leq a(e_h, e_h) \tag{$a$ elliptic}\\ 
-            &= a(e_h, u - z_h) \tag{Galerkin orthogonality} \\
-            &\leq C\|e_h\|_V \|u - z_h\|_V \tag{$a$ continuous},
-        \end{tightalign*}
-        where one obtains that for all $z_h$ it holds that
-        \begin{equation}
-            \| e_h \|_V \leq \frac C \alpha \|u - z_h\|_V.
-        \end{equation}
-        Taking the infimum over $z_h$ we get the desired bound.
-    \end{proof}
-\end{lemma}
-
-This inequality can reveal many things. For example, if the number $C/\alpha$ is very big, it can hint on a very wide gap between the optimal solution (i.e. the projection) and the discrete one computed from the space $V_h$. This estimate can be sharpened when $a$ is symmetric via an energy norm, and it extended to the non-elliptic case, as we will study in~\ref{sec:inf-sup}, as well as the non-consistent and non-conformal case, see~\cite[Sect. 2.3.2]{ern2004theory}. A more precise characterization of the approximation properties of a space can be given by the \emph{Kolmogorov width}, which has been studied in~\cite{evans2009n}.
-
-\paragraph{The Aubin-Nitsche lemma} We can derive an error estimate in a weaker norm than Céa's estimate. For simplicity, we consider the conformal, consistent, standard Galerkin variant of~\ref{eq:galerkinscheme}, where $W_h=V_h$ and $W=V$. We assume that our continuous and discrete problems are well-posed, as well as two additional assumptions: 
-\begin{enumerate}
-    \item There exists a Hilbert space $H$ into which $V$ can be continuously embedded, i.e. for $\|v\|_H \leq c\|v\|_V$ for all $v\in V$. Assume that $H$ is equipped with a continuous, symmetric, positive bilinear form $\ell(\cdot,\cdot)$, which induces a seminorm $|\cdot|_H \coloneqq\sqrt{\ell(\cdot,\cdot)}$. Further, assume that there exists a Banach space $Z\subset V$ and a stability constant $c_S>0$ such that for all $g\in H$, the function $\sigma(g)\in V$ solves the auxiliary problem
-    \begin{equation*}
-        a(v, \sigma(g)) = \ell(g, v),\quad \forall v\in V,
-    \end{equation*}
-    and satisfies the a priori estimate $\|\sigma(g)\|_Z \leq c_S |g|_H$.
-    \item There exists an interpolation constant $c_h>0$ such that for all mesh sizes $h$, 
-    \begin{equation*}
-        \inf_{v_h\in V_h} \|v-v_h\|_V \leq c_h h \|v\|_Z.
-    \end{equation*}
-\end{enumerate}
-
-With these two assumptions, we can derive an error estimate in the seminorm $|\cdot|_H$.
-\begin{lemma}[Aubin-Nitsche lemma]
-    Under the above assumptions, for all mesh sizes $h$ we have 
-    \begin{equation*}
-        |u-u_h|_H \leq c h \|u-u_h\|_V,
-    \end{equation*}
-    where $c=c_hc_S \|a\|_{W\times V}$.
-    \begin{proof}
-        Setting the error $e_h = u-u_h$, we can see that 
-        \begin{equation*}
-            |e_h|_H = \sup_{g\in H}\frac{\ell(g,e_h)}{|g|_H}=\sup_{g\in H}\frac{a(e_h, \sigma(g))}{|g|_H}.
-        \end{equation*}
-        Galerkin orthogonality implies that $a(e_h,\sigma(g)) = a(e_h, \sigma(g)-v_h)$ for all $v_h\in V_h$, and thus 
-        \begin{tightalign*}
-            a(e_h, \sigma(g)) &\leq \|a\|_{W\times V} \|e_h\|_V \inf_{v_h\in V_h} \|\sigma(g) - v_h\|_V\\
-            &\leq \|a\|_{W\times V} \|e_h\|_V c_h h \|\sigma(g)\|_Z\tag{first assumption}\\
-            &\leq \|a\|_{W\times V} \|e_h\|_V c_h h c_S |g|_H, \tag{second assumption}
-        \end{tightalign*}
-        which yields the estimate we wanted.
-    \end{proof}
-\end{lemma}
-
-\paragraph{Examples}
-\paragraph{The Poisson problem} Consider $f$ in $H^{-1}(\Omega)$ and $g$ in $H^{1/2}(\Gamma)$ with $\Gamma\coloneqq \partial\Omega$. The Poisson problem in strong form is given as the following boundary value problem: 
-\begin{equation*}
+Suppose we impose mixed boundary conditions:
+\begin{equation}\label{eq:mixed-poisson-strong}
     \begin{aligned}
-        -\Delta u  &= f &&\tin\Omega\\
-        \gamma_0 u &= g &&\ton\Gamma.
+        -\Delta u &= f && \tin \Omega, \\
+        \gamma_D u &= g && \ton \Gamma_D, \\
+        \gamma_N(\grad u) &= h && \ton \Gamma_N.
     \end{aligned}
+\end{equation}
+To formalize the test space of functions vanishing on $\Gamma_D$, we define the smooth functions vanishing near $\Gamma_D$,
+\begin{equation*}
+    C^\infty_{\Gamma_D}(\bar{\Omega}) \coloneqq \{ \phi \in C^\infty(\bar{\Omega}) : \supp(\phi) \cap \overline{\Gamma_D} = \emptyset \},
 \end{equation*}
-Note that the strong form must be understood in the distributional sense, i.e. as an equation in $H^{-1}(\Omega)$. To derive the weak formulation, consider a function $v$ in $H_0^1(\Omega)$, then using the boundary conditions we obtain that 
-\begin{equation}
-    -\langle \Delta u,v\rangle = (\grad u, \grad v),
-\end{equation}
-where $(\cdot, \cdot)$ is the $L^2(\Omega)$ product. Thus the weak formulation reads: find $u$ in $H_0^1(\Omega)$ such that 
-\begin{equation}
-    \int_\Omega \grad u\cdot \grad v\,dx = \int_\Omega fv\, dx \qquad \forall v\in H_0^1(\Omega),
-\end{equation}
-or more compactly, $(\nabla u, \nabla v) = (f, v)$. This problem can be shown to be well-posed using Lax-Milgram's lemma and the Poincaré inequality. A good exercise is to extend the proof to the case of non-homogeneous Dirichlet boundary conditions.
-
-In the case of having a boundary condition defined only on a portion $\Gamma_D$ of the boundary, the formulation changes, because (i) we need further information regarding the Neumann trace on the complement of the boundary, (ii) the test space looks different. In particular, we define the solution space given by 
+and define the closed Hilbert subspace $V_0$ (also denoted $H^1_{\Gamma_D}(\Omega)$) as its $H^1(\Omega)$-closure, equivalently characterized via the restricted Dirichlet trace:
 \begin{equation}\label{eq:def-V0}
-    V_0 = \{v\in H^1(\Omega): \quad v = 0 \ton \Gamma_D\},
+    V_0 \equiv H^1_{\Gamma_D}(\Omega) \coloneqq \overline{C^\infty_{\Gamma_D}(\bar{\Omega})}^{\|\cdot\|_{1,\Omega}} = \{v\in H^1(\Omega): \gamma_D v = 0 \ton \Gamma_D\}.
 \end{equation}
-which using the generalized Poincaré inequality can be shown to still satisfy an ellipticity estimate. 
+(Notice that when $\Gamma_D = \partial\Omega$ and $\Gamma_N = \emptyset$, $V_0$ reduces to $H_0^1(\Omega)$.) The candidate solutions satisfying the Dirichlet condition on $\Gamma_D$ lie in the trial set
+\begin{equation*}
+    V_g \coloneqq \{v \in H^1(\Omega): \gamma_D v = g \ton\Gamma_D\}.
+\end{equation*}
+Testing $-\Delta u = f$ against any $v\in V_0$, the boundary integral over $\Gamma_D$ vanishes because $\gamma_D v|_{\Gamma_D} = 0$, while on $\Gamma_N$ we substitute the Neumann condition $\gamma_N(\grad u) = h$:
+\begin{equation*}
+    \int_{\partial\Omega}(\gamma_D v)\, \gamma_N(\grad u)\,ds = \int_{\Gamma_N} h\, \gamma_D v\,ds.
+\end{equation*}
+Extending by density from smooth functions to $H^1(\Omega)$, we arrive at the \emph{weak formulation} of~\eqref{eq:mixed-poisson-strong}: given $f\in V_0'$ and $h\in H^{-1/2}(\Gamma_N)$, find $u\in V_g$ such that
+\begin{equation}\label{eq:weak-form-poisson}
+    (\grad u, \grad v)_{0,\Omega} = \langle f, v\rangle_{V_0'\times V_0} + \langle h, \gamma_D v\rangle_{H^{-1/2}(\Gamma_N)\times H^{1/2}(\Gamma_N)} \qquad \forall v\in V_0.
+\end{equation}
+In the homogeneous Dirichlet case ($g=0$ on $\Gamma_D = \partial\Omega$, $\Gamma_N = \emptyset$), this simplifies to: given $f\in H^{-1}(\Omega)$, find $u\in H_0^1(\Omega)$ such that
+\begin{equation}\label{eq:weak-form-homogeneous-poisson}
+    (\grad u, \grad v)_{0,\Omega} = \langle f, v\rangle_{H^{-1}(\Omega)\times H_0^1(\Omega)} \qquad \forall v\in H_0^1(\Omega),
+\end{equation}
+where $\langle f, v\rangle = (f,v)_{0,\Omega}$ whenever $f\in L^2(\Omega)$.
 
-\paragraph{The pure Neumann problem} In general, having Neumann boundary conditions is problematic for two reasons: (i) it results in a \emph{data compatibility} condition, and (ii) it results in having a non-trivial kernel in the problem. The problem in general reads: find $u$ in $H^1(\Omega)$ such that
-\begin{equation}
-    \begin{aligned}
-        -\Delta u &= f && \tin\Omega ,\\
-        \grad u \cdot \vec n &= h && \ton\partial\Omega.
-    \end{aligned}
-\end{equation}
-The weak formulation is 
-\begin{equation}
-    (\grad u, \grad v) = (f, v) \qquad \forall v\in H^1(\Omega),
-\end{equation}
-where it is easy to see that if $u$ is a solution, then $u+c$ is also a solution for all $c\in \R$. This means that the problem has a kernel, which is given by the space of constant functions, i.e. $\spanned(\{1\})$. The other problem is that, when one considers a test function in the kernel of the problem, this yields the following: 
-\begin{equation}
-    (\grad u, \grad 1) = 0 = (f, 1) .
-\end{equation}
-This is a compatibility condition on the data, and it shows that having compatible data is \emph{necessary} for having a well-posed formulation. Because of these reasons, one considers a solution (and test) space that is orthogonal to the kernel: 
-\begin{equation}
-    V = \{u\in H^1(\Omega): \int_\Omega u \,dx = 0\},
-\end{equation}
-where the null average condition can be seen as 
-\begin{equation}
-    \int_\Omega u \,dx = (u, 1)_0 = (u,1)_0 + (\grad u, \grad 1)_0 = (u, 1)_1,
-\end{equation}
-and thus the orthogonality is being considered with respect to the natural space $H^1(\Omega)$. With it, the weak formulation is given as: Consider $f$ a compatible function in $H^{-1}(\Omega)$, then find $u$ in $V$ such that
-\begin{equation}
-    (\grad u, \grad v) = (f, v) \qquad \forall v\in V.
-\end{equation}
+Several structural features of~\eqref{eq:weak-form-poisson} deserve emphasis:
+\begin{itemize}
+    \item \emph{Essential vs.\ natural boundary conditions}: The Dirichlet condition $\gamma_D u = g$ must be built directly into the trial set $V_g$ (because $\grad u$ only has $L^2$ regularity, so $\gamma_N(\grad u)$ cannot be evaluated pointwise on $\Gamma_D$ without testing against $\gamma_D v = 0$), whereas the Neumann condition $\gamma_N(\grad u) = h$ enters naturally as a linear functional on the right-hand side. For this reason, Dirichlet conditions are called \emph{essential} and Neumann conditions are called \emph{natural}.
+    \item \emph{Trial vs.\ test spaces and energy minimization}: When $g=0$, the trial and test spaces coincide ($V_0$). This symmetry reflects the fact that~\eqref{eq:weak-form-poisson} (with $g=0$) is the first-order optimality condition ($dJ(u)[v] = 0$ for all $v\in V_0$) of the quadratic \emph{Dirichlet energy} minimization problem
+    \begin{equation*}
+        \min_{v \in V_0} J(v) \coloneqq \min_{v \in V_0} \left\{\frac{1}{2}\int_\Omega |\grad v|^2\,dx - \langle f, v\rangle - \langle h, \gamma_D v\rangle\right\}.
+    \end{equation*}
+    When $g\neq 0$, $V_g$ is an \emph{affine space} rather than a vector space (it is not closed under addition and does not contain $0$), which we will reduce to $V_0$ via a \emph{lifting} function in Section~\ref{sec:well-posedness-bcs}.
+    \item \emph{Distributional meaning}: Equation~\eqref{eq:weak-form-poisson} defines the distributional action of $-\Delta u$ together with its Neumann boundary data against test functions in $V_0$. Notice how the action depends on the boundary conditions—an observation that becomes central in Discontinuous Galerkin (DG) methods and formulations on broken spaces.
+\end{itemize}
 
-To conclude this section, we wanted to establish that if the solution is sufficiently regular, then the weak form is equivalent to the strong form. The main tool for this is the fundamental lemma of the calculus of variations: 
+\subsection{Equivalence with the strong form}
+Whenever a weak solution $u\in V_g$ of~\eqref{eq:weak-form-poisson} is sufficiently regular (say $u\in H^2(\Omega)$, with $f\in L^2(\Omega)$ and $h\in L^2(\Gamma_N)$), it satisfies the original PDE and boundary conditions~\eqref{eq:mixed-poisson-strong} almost everywhere. The key tool is the following density lemma.
 
 \begin{lemma}[Fundamental lemma of the calculus of variations]\label{lemma:lema-calvar}
-    Consider $\Omega\subset \R^d$ bounded and set $f\in L^1(\Omega)$ such that
+    Consider $\Omega\subset \R^d$ open and set $w\in L^1_{\text{loc}}(\Omega)$ such that
     \begin{equation}\label{eq:lemma-calvar}
-        \int_\Omega f\varphi\,dx = 0 \qquad \forall \varphi \in C_0^\infty(\Omega).
+        \int_\Omega w\,\varphi\,dx = 0 \qquad \forall \varphi \in C_0^\infty(\Omega).
     \end{equation}
-    Then, $f=0$ almost everywhere.
+    Then $w=0$ almost everywhere in $\Omega$.
 \end{lemma}
 
-Consider now the weak formulation of the Poisson problem: Find $u$ in $V_0$ such that 
-\begin{equation}
-    (\grad u, \grad v) = (f, v) - (\grad u_g, \grad v) + \langle t, v\rangle_{-1/2, 1/2},
-\end{equation}
-where $f$ and $t$ are integrable. Then, integrating by parts one obtains
+Assume $u\in V_g \cap H^2(\Omega)$ solves~\eqref{eq:weak-form-poisson}. By definition of $V_g$, $\gamma_D u = g$ on $\Gamma_D$ already holds. Since $u\in H^2(\Omega)$, Green's first identity holds in $L^2$: for every $v\in V_0$,
 \begin{equation}\label{eq:ibp-nonhomogeneous-poisson}
-    (-\Delta (u+u_g) - f, v)+\langle \grad u \cdot \vec n, v\rangle = \langle t, v\rangle_{-1/2,1/2}.
+    (-\Delta u - f, v)_{0,\Omega} + (\grad u \cdot \vec n - h, \gamma_D v)_{0,\Gamma_N} = 0.
 \end{equation}
-If we consider test functions $v$ in $C_0^\infty(\Omega)$, then the problem reduces to
-\begin{equation}
-    (-\Delta (u+u_g) - f, v) = 0,
-\end{equation}
-and if $u$ and the lifting function $u_g$ are integrable, then Lemma~\ref{lemma:lema-calvar} yields
+First, restricting to test functions $v\in C_0^\infty(\Omega) \subset V_0$ makes the boundary term vanish, leaving
 \begin{equation*}
-    -\Delta \tilde u = f,
+    (-\Delta u - f, v)_{0,\Omega} = 0 \qquad \forall v\in C_0^\infty(\Omega).
 \end{equation*}
-which is the strong form for the combined solution $\tilde u= u + u_g$. Substituting this back into equation~\eqref{eq:ibp-nonhomogeneous-poisson}, we obtain the weak form
+Since $-\Delta u - f \in L^2(\Omega) \subset L^1_{\text{loc}}(\Omega)$, Lemma~\ref{lemma:lema-calvar} yields $-\Delta u = f$ almost everywhere in $\Omega$. Substituting $-\Delta u - f = 0$ back into~\eqref{eq:ibp-nonhomogeneous-poisson} leaves
 \begin{equation*}
-    \langle \grad u \cdot \vec n, v\rangle = \langle t, v\rangle.
+    (\grad u \cdot \vec n - h, \gamma_D v)_{0,\Gamma_N} = 0 \qquad \forall v\in V_0.
 \end{equation*}
-Using again Lemma~\ref{lemma:lema-calvar} on the subspace topology of $C_0^\infty(\Gamma_N)$, then we obtain the equation
-\begin{equation*}
-    \grad u\cdot \vec n = t,
-\end{equation*}
-which holds strongly.\\
+Since the traces $\gamma_D(V_0)|_{\Gamma_N}$ contain $C_0^\infty(\Gamma_N)$, which is dense in $L^2(\Gamma_N)$, applying Lemma~\ref{lemma:lema-calvar} on $\Gamma_N$ yields $\grad u \cdot \vec n = h$ almost everywhere on $\Gamma_N$.
 
 \example{
-We encourage the reader to try to compute the weak formulation of the Poisson problem in mixed form. To do this, one must define the auxiliary variable $\vec \sigma \coloneqq \grad u$, so that the strong form of the problem now becomes
+We encourage the reader to derive the weak formulation of the Poisson problem in \emph{mixed form}. Introducing the auxiliary flux variable $\vec \sigma \coloneqq \grad u$, the strong form~\eqref{eq:mixed-poisson-strong} rewrites as the first-order system
 \begin{equation*}
     \begin{aligned}
         -\dive \vec\sigma &= f && \tin\Omega, \\
-        \vec \sigma - \grad u &= 0 &&\tin\Omega , \\
+        \vec \sigma - \grad u &= \vec 0 &&\tin\Omega , \\
         \gamma_D u &= g && \ton\Gamma_D, \\
-        \gamma_N \vec\sigma &= h &&\ton\Gamma_D . 
+        \gamma_N \vec\sigma &= h &&\ton\Gamma_N . 
     \end{aligned}
 \end{equation*}
-This problem will be studied in detail further ahead. 
+Notice that in mixed form, roles reverse: the flux condition $\gamma_N\vec\sigma = h$ on $\Gamma_N$ becomes \emph{essential} in $H(\dive;\Omega)$, while the Dirichlet condition $\gamma_D u = g$ on $\Gamma_D$ enters \emph{naturally} upon integrating $(\dive\tau, u)_{0,\Omega}$ by parts! This problem will be analyzed in detail in Section~\ref{sec:saddle-point}.
 }
-\paragraph{Non-conforming schemes}\label{sec:non-conforming-schemes}
-In order to have a good approximation, it is not necessary that the scheme is conforming. Some examples of conforming schemes are most finite element methods and spectral element methods, and among non-conforming schemes are discontinuous-Galerkin (DG) finite element methods, and methods that impose boundary conditions weakly. We will study several conforming finite element methods in Chapter~\ref{chapter:fem}. 
 
-\paragraph{Classical non-conforming schemes} Although conforming spaces have some nice properties, there exist some applications where the mesh and the domain boundaries may not match, or where traditional finite elements may not apply, forcing one to use other schemes such as spline-based methods, where the degrees of freedom are control points of the splines, rather than actual nodes. In these cases, we can use a non-conforming scheme. The following presentation is based on~\cite{Chouly2024}. Consider the Poisson problem with a nonhomogeneous Dirichlet boundary condition: find $u:\Omega\to \mathbb{R}$ such that
+\section{Elliptic problems and the Lax-Milgram lemma}
+A broad class of PDEs for which we can prove existence, uniqueness, and stability are \emph{elliptic} problems, whose weak formulations involve elliptic (coercive) bilinear forms. 
+\begin{definition}[Elliptic forms]\label{def:elliptic-form}
+    A bilinear form $a: H\times H \to \R$ defined on a Hilbert space $H$ is said to be \emph{elliptic} (or \emph{coercive}) if there exists a constant $\alpha>0$ such that
+    \begin{equation}\label{eq:elliptic-form}
+        a(v, v) \geq \alpha \| v \|^2_H \qquad \forall v\in H.
+    \end{equation}
+\end{definition}
+
+The ellipticity property~\eqref{eq:elliptic-form} is the basis of the Lax-Milgram lemma.
+\begin{lemma}[Lax-Milgram]\label{lemma:lax-milgram}
+    Consider a bilinear form $a: H\times H\to \R$ on a Hilbert space $H$ that is bounded with constant $C>0$ ($|a(u,v)|\leq C\|u\|_H\|v\|_H$) and elliptic with constant $\alpha>0$, and let $f\in H'$. Then problem~\eqref{eq:well-posedness-abstract-problem} is well-posed: there exists a unique solution $u\in H$ such that $a(u,v)=f(v)$ for all $v\in H$, and it satisfies the \emph{a priori estimate}
+    \begin{equation}\label{eq:lax-milgram-a-priori}
+        \| u\|_H \leq \frac{1}{\alpha} \| f \|_{H'} .
+    \end{equation}
+\end{lemma}
+
+Before giving the proof, note that every bounded bilinear form $a:H\times H\to \R$ induces a bounded linear operator $A\in\mathcal{L}(H, H')$ via
+\begin{equation}\label{eq:form-induced-by-matrix}
+    \langle Au, v\rangle_{H'\times H} \coloneqq a(u,v) \qquad \forall u,v\in H,
+\end{equation}
+with $\|A\|_{\mathcal{L}(H,H')} \leq C$.
+
+\begin{proof}
+    Although Lax-Milgram also follows as a corollary of the inf-sup theory in Chapter~\ref{chapter:beyond-ellipticity}, we give an elementary proof via the Banach fixed-point theorem (Theorem~\ref{thm:banach-fixed-point}). Let $\mathcal R : H \to H'$ denote the Riesz isometry (Theorem~\ref{thm:riesz-representation}). Finding $u\in H$ such that $Au = f$ in $H'$ is equivalent, for any parameter $\rho > 0$, to finding a fixed point $T(u) = u$ of the affine map $T:H\to H$ defined by
+    \begin{equation*}
+        T(u) \coloneqq u - \rho \mathcal R^{-1}(Au - f).
+    \end{equation*}
+    Let us choose $\rho > 0$ so that $T$ is a contraction. For any $u,v\in H$,
+    \begin{tightalign*}
+        \| T(u) - T(v)\|_H^2 &= \| (u - v) - \rho \mathcal R^{-1} A(u - v) \|_H^2 \\
+        &= \|u-v\|_H^2 - 2\rho\,(u-v, \mathcal R^{-1} A(u-v))_H + \rho^2 \| \mathcal R^{-1} A(u-v)\|_H^2 \\
+        &= \|u-v\|_H^2 - 2\rho\,\langle A(u-v), u-v\rangle_{H'\times H} + \rho^2 \| \mathcal R^{-1} A(u-v)\|_H^2.
+    \end{tightalign*}
+    We bound the second and third terms using ellipticity, the Riesz isometry, and continuity of $A$:
+    \begin{tightalign*}
+        \langle A(u-v), u-v\rangle_{H'\times H} &= a(u-v, u-v) \geq \alpha \| u-v\|_H^2, \\
+        \| \mathcal R^{-1} A(u-v) \|_H &= \| A(u-v) \|_{H'} \leq C \| u-v \|_H.
+    \end{tightalign*}
+    Substituting both estimates yields
+    \begin{equation*}
+        \| T(u) - T(v) \|_H \leq \left(1 - 2\rho \alpha + \rho^2 C^2\right)^{1/2}\| u-v \|_H.
+    \end{equation*}
+    Since $\alpha \leq C$, for any $\rho\in (0, \frac{2\alpha}{C^2})$ we have $0 \leq 1 - \frac{\alpha^2}{C^2} \leq 1 - 2\rho\alpha + \rho^2 C^2 < 1$, so $T$ is a contraction on the complete space $H$. By Theorem~\ref{thm:banach-fixed-point}, $T$ admits a unique fixed point $u\in H$, which is the unique solution of $a(u,v)=f(v)$ for all $v\in H$. Finally, testing with $v=u$ gives
+    \begin{equation*}
+        \alpha \| u \|_H^2 \leq a(u,u) = f(u) \leq \| f \|_{H'} \|u \|_H,
+    \end{equation*}
+    which yields~\eqref{eq:lax-milgram-a-priori}.
+\end{proof}
+
+When $a$ is symmetric and elliptic on $V$, problem~\eqref{eq:well-posedness-abstract-problem} is equivalent to minimizing the strictly convex energy functional
+\begin{equation*}
+    \min_{v\in V} J(v) \coloneqq \min_{v\in V} \left\{\frac{1}{2}a(v,v) - f(v)\right\},
+\end{equation*}
+and the Lax-Milgram lemma guarantees the existence of a unique minimizer. The generalization of the Lax-Milgram lemma to non-elliptic bilinear forms on Banach spaces $W\times V$ is covered in Chapter~\ref{chapter:beyond-ellipticity}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Well-posedness for general boundary conditions}\label{sec:well-posedness-bcs}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Let us apply the Lax-Milgram lemma to verify the well-posedness of the Poisson boundary value problems formulated in Section~\ref{sec:weak-formulations}.
+
+\paragraph{Mixed and non-homogeneous Dirichlet/Neumann conditions}
+Consider the mixed problem~\eqref{eq:mixed-poisson-strong} under the assumption $|\Gamma_D| > 0$ (on a connected bounded Lipschitz domain $\Omega$). On the closed subspace $V_0 = H_{\Gamma_D}^1(\Omega)$ defined in~\eqref{eq:def-V0}, the generalized Poincaré inequality $\|v\|_{0,\Omega} \leq C_P \|\grad v\|_{0,\Omega}$ holds for all $v\in V_0$, so the bilinear form $a(w,v) \coloneqq (\grad w, \grad v)_{0,\Omega}$ is bounded ($|a(w,v)| \leq \|w\|_{1,\Omega}\|v\|_{1,\Omega}$) and elliptic on $V_0$:
+\begin{equation*}
+    a(v,v) = \|\grad v\|_{0,\Omega}^2 \geq \frac{1}{1 + C_P^2}\|v\|_{1,\Omega}^2 \qquad \forall v\in V_0.
+\end{equation*}
+If $g = 0$ on $\Gamma_D$, then $V_g = V_0$ is already a Hilbert space; since $\ell(v) \coloneqq \langle f, v\rangle_{V_0'\times V_0} + \langle h, \gamma_D v\rangle_{H^{-1/2}(\Gamma_N)\times H^{1/2}(\Gamma_N)}$ belongs to $V_0'$ by the trace inequality, Lemma~\ref{lemma:lax-milgram} directly gives a unique solution $u\in V_0$.
+
+When $g \in H^{1/2}(\Gamma_D)$ is non-homogeneous ($g\neq 0$), $V_g$ is an affine space rather than a vector space, so Lax-Milgram cannot be applied directly on $V_g$. Instead, we use a \emph{lifting}: by the surjectivity of the trace operator, there exists $u_g \in H^1(\Omega)$ such that $\gamma_D u_g|_{\Gamma_D} = g$ (with $\|u_g\|_{1,\Omega} \leq C_T \|g\|_{1/2,\Gamma_D}$). Decomposing $u = u_0 + u_g$ with unknown $u_0 \in V_0$ and substituting into~\eqref{eq:weak-form-poisson} moves the known lifting to the right-hand side: find $u_0 \in V_0$ such that
+\begin{equation*}
+    a(u_0, v) = \tilde{\ell}(v) \coloneqq \langle f, v \rangle_{V_0'\times V_0} + \langle h, \gamma_D v \rangle_{H^{-1/2}(\Gamma_N)\times H^{1/2}(\Gamma_N)} - (\grad u_g, \grad v)_{0,\Omega} \qquad \forall v \in V_0.
+\end{equation*}
+Since $|(\grad u_g, \grad v)_{0,\Omega}| \leq \|u_g\|_{1,\Omega}\|v\|_{1,\Omega}$, we have $\tilde{\ell}\in V_0'$. Applying Lemma~\ref{lemma:lax-milgram} on $V_0$ yields a unique $u_0 \in V_0$, and hence a unique solution $u = u_0 + u_g \in V_g$ (one easily checks that $u$ is independent of the particular choice of lifting $u_g$, because the difference of two liftings lies in $V_0$). Note that lifting is straightforward for linear PDEs, whereas in nonlinear problems it modifies the nonlinear operator, which is why nonlinear analysis is frequently carried out for homogeneous boundary conditions.
+
+\paragraph{The pure Neumann problem}
+When $\Gamma_D = \emptyset$ and $\Gamma_N = \partial\Omega$, two new phenomena arise: (i) a \emph{non-trivial kernel}, and (ii) a \emph{data compatibility condition}. Consider finding $u\in H^1(\Omega)$ (on a connected bounded Lipschitz domain $\Omega$) such that
 \begin{equation}
     \begin{aligned}
-        -\Delta u &= f &&\tin \Omega \\
-        \gamma_0 u &= g &&\ton \partial\Omega,
+        -\Delta u &= f && \tin\Omega ,\\
+        \gamma_N(\grad u) &= h && \ton\partial\Omega,
     \end{aligned}
 \end{equation}
-which we rewrite in weak form as follows: find $u\in H^1(\Omega)$ such that $u|_{\partial\Omega} = g$ and
-\begin{equation}
-    a(u,v) = (f,v) \qquad \forall v\in H_0^1(\Omega),
+for given $f\in [H^1(\Omega)]'$ and $h\in H^{-1/2}(\partial\Omega)$. Its weak formulation reads: find $u\in H^1(\Omega)$ such that
+\begin{equation}\label{eq:pure-neumann-weak}
+    (\grad u, \grad v)_{0,\Omega} = \langle f, v\rangle_{[H^1(\Omega)]'\times H^1(\Omega)} + \langle h, \gamma_D v\rangle_{H^{-1/2}(\partial\Omega)\times H^{1/2}(\partial\Omega)} \qquad \forall v\in H^1(\Omega).
 \end{equation}
-where as usual we denote $a(u,v)=(\nabla u,\nabla v)$. Let $K^h$ be a discretization of $\Omega$ with mesh size $h$, which we assume is sufficiently regular. There exist several ways to enforce the Dirichlet boundary condition, such as the \emph{penalty method} and the \emph{Nitsche method}. We outline both methods below.
+First, if $u$ solves~\eqref{eq:pure-neumann-weak}, then $u+c$ is also a solution for every constant $c\in \R$, so the operator has kernel $\spanned\{1\}$. Second, testing~\eqref{eq:pure-neumann-weak} with the constant function $v = 1 \in H^1(\Omega)$ yields
+\begin{equation}\label{eq:neumann-compatibility}
+    0 = (\grad u, \grad 1)_{0,\Omega} = \langle f, 1\rangle + \langle h, 1\rangle_{\partial\Omega} \quad \Big(\text{i.e. } \int_\Omega f\,dx + \int_{\partial\Omega} h\,ds = 0 \text{ when } f\in L^2(\Omega),\; h\in L^2(\partial\Omega)\Big).
+\end{equation}
+Condition~\eqref{eq:neumann-compatibility} is \emph{necessary} for a solution to exist (notice also that $f$ must belong to $[H^1(\Omega)]'$, not $H^{-1}(\Omega) = [H_0^1(\Omega)]'$, since $1\notin H_0^1(\Omega)$). To restore uniqueness and coercivity, we restrict both trial and test functions to the closed subspace of $H^1(\Omega)$ orthogonal to constants:
+\begin{equation}
+    V \coloneqq \left\{v\in H^1(\Omega): \int_\Omega v \,dx = 0\right\},
+\end{equation}
+noting that $(v, 1)_{1,\Omega} = (v,1)_{0,\Omega} + (\grad v, \grad 1)_{0,\Omega} = \int_\Omega v\,dx$. By the Poincaré-Wirtinger inequality (Lemma~\ref{lemma:poincare-wirtinger-inequality}), $\|v\|_{0,\Omega} \leq C_{PW}\|\grad v\|_{0,\Omega}$ for all $v\in V$, so $a(u,v) = (\grad u, \grad v)_{0,\Omega}$ is elliptic on $V$. By the Lax-Milgram lemma, there exists a unique $u\in V$ satisfying~\eqref{eq:pure-neumann-weak} for all $v\in V$. Finally, whenever the compatibility condition~\eqref{eq:neumann-compatibility} holds, decomposing any $w\in H^1(\Omega)$ as $w = (w - \bar w) + \bar w$ with $w - \bar w \in V$ and $\bar w \in \R$ shows that $u$ satisfies~\eqref{eq:pure-neumann-weak} for \emph{all} $w\in H^1(\Omega)$!
+
+\section{Galerkin methods}\label{sec:galerkin}
+Instead of discretizing the differential operator pointwise on a grid, as in finite differences, one can restrict the weak formulation to finite-dimensional subspaces chosen to approximate the continuous function spaces. This is known as a \emph{Galerkin scheme} or \emph{Galerkin method}.
+
+\paragraph{The discrete Galerkin setting}
+Consider an abstract continuous variational problem: find $u\in W$ such that
+\begin{equation}
+    a(u, v) = f(v) \qquad \forall v \in V.
+\end{equation}
+Choosing finite-dimensional discrete \emph{trial} and \emph{test} spaces $W_h$ and $V_h$ (equipped with norms $\|\cdot\|_{W_h}$ and $\|\cdot\|_{V_h}$, where $h>0$ denotes a characteristic mesh size), a \emph{Petrov-Galerkin method} reads: find $u_h \in W_h$ such that 
+\begin{equation}\label{eq:galerkinscheme}
+    a_h(u_h, v_h) = f_h(v_h) \qquad \forall v_h \in V_h,
+\end{equation}
+where $a_h$ and $f_h$ are discrete approximations of $a$ and $f$, respectively. In most references, the particular case of~\eqref{eq:galerkinscheme} with $W_h = V_h$ (and $W = V$) is called a \emph{standard Galerkin}, \emph{Bubnov-Galerkin}, or simply \emph{Galerkin method}. 
+
+Galerkin methods reduce directly to finite-dimensional linear systems. Fix $M=\dim W_h$ and $N=\dim V_h$, with bases $\{\psi_1,\dots,\psi_M\}$ of $W_h$ and $\{\varphi_1,\dots,\varphi_N\}$ of $V_h$. Expanding $u_h\in W_h$ as
+\begin{equation}
+    u_h = \sum_{j=1}^M U_j \psi_j,
+\end{equation}
+with coordinate vector $\vec U = (U_1,\dots,U_M)^\top\in\R^M$, and defining the matrix $\mat A\in\R^{N\times M}$ and vector $\vec F \in \R^N$ by
+\begin{equation}
+    A_{ij} \coloneqq a_h(\psi_j, \varphi_i),\qquad F_i\coloneqq f_h(\varphi_i),
+\end{equation}
+linearity in the test argument shows that $u_h$ solves~\eqref{eq:galerkinscheme} if and only if $\mat A\vec U = \vec F$. In computational implementations, exploiting the sparsity and symmetry/definiteness structure of $\mat A$ is essential for fast linear solvers.
+
+One may or may not choose $W_h$ and $V_h$ as subspaces of the continuous spaces $W$ and $V$. For example, if a fourth-order 1D problem requires $W \subset H^2((a,b))$, piecewise-linear continuous functions satisfy $W_h \not\subset W$, whereas $C^1$ cubic splines satisfy $W_h \subset W$. This property is called \emph{conformity}. 
+\begin{definition}[Conformity]
+    An approximation setting (such as~\eqref{eq:galerkinscheme}) is said to be \emph{conforming} (or \emph{conformal}) if $W_h\subset W$ and $V_h\subset V$, and \emph{non-conforming} otherwise.
+\end{definition}
+
+Furthermore, if the exact continuous solution $u\in W$ satisfies the discrete variational equation
+\begin{equation*}
+    a_h(u, v_h) = f_h(v_h) \qquad \forall v_h\in V_h
+\end{equation*}
+(with $a_h$ suitably defined on $W + W_h$), the scheme is said to be \emph{consistent} (which holds automatically whenever $V_h \subset V$, $a_h = a$, and $f_h = f$). Subtracting~\eqref{eq:galerkinscheme} from this consistency identity and using bilinearity of $a_h$ yields \emph{Galerkin orthogonality}:
+\begin{equation}\label{eq:galerkin-orthogonality}
+    a_h(u-u_h, v_h) = 0 \qquad \forall v_h\in V_h.
+\end{equation}
+
+Most of the time we work with conforming, consistent, standard Galerkin methods ($W_h = V_h \subset V$, $a_h = a$, $f_h = f$). Because any finite-dimensional subspace $V_h$ of a Hilbert space $V$ is closed, $V_h$ is itself a Hilbert space under $\|\cdot\|_V$, and ellipticity and boundedness of $a$ are inherited verbatim on $V_h\times V_h$ with the \emph{exact same constants} $\alpha$ and $C$! Consequently, the Lax-Milgram lemma guarantees existence, uniqueness, and the uniform discrete stability bound
+\begin{equation*}
+    \|u_h\|_V \leq \frac{1}{\alpha}\|f\|_{V'}.
+\end{equation*}
+Moreover, for any $0 \neq \vec U \in \R^N$ with $w_h = \sum_{j=1}^N U_j \varphi_j \in V_h \setminus \{0\}$, we have $\vec U^\top \mat A \vec U = a(w_h, w_h) \geq \alpha\|w_h\|_V^2 > 0$, so $\mat A$ is positive definite (and symmetric positive definite whenever $a$ is symmetric). The non-elliptic case—where discrete stability is \emph{not} inherited automatically—is studied in Section~\ref{sec:inf-sup}.
+
+\paragraph{Error analysis}
+To quantify whether $u_h\in V_h$ converges to $u\in V$ as $h\to 0$, we study the \emph{approximation error}
+\begin{equation}
+    e_h\coloneqq u - u_h.
+\end{equation}
+Combining ellipticity with Galerkin orthogonality~\eqref{eq:galerkin-orthogonality} immediately yields \emph{Céa's estimate}.
+\begin{lemma}[Céa's estimate]\label{lemma:cea-estimate}
+    Consider a consistent, conforming Galerkin approximation of~\eqref{eq:well-posedness-abstract-problem} on a Hilbert space $V$ ($W_h=V_h\subset V=W$, $a_h=a$, $f_h=f$). Assume $a$ is bounded with constant $C$ and elliptic with constant $\alpha$. Then
+    \begin{equation}
+        \| u - u_h \|_V \leq \frac{C}{\alpha} \inf_{v_h\in V_h} \|u - v_h\|_V.
+    \end{equation}
+    \begin{proof}
+        If $\|e_h\|_V = 0$ the bound is trivial. Otherwise, for any $z_h\in V_h$,
+        \begin{tightalign*}
+            \alpha \| e_h \|_V^2 &\leq a(e_h, e_h) \tag{$a$ elliptic}\\ 
+            &= a(e_h, u - u_h + u_h - z_h) = a(e_h, u - z_h) \tag{Galerkin orthogonality, $u_h - z_h\in V_h$} \\
+            &\leq C\|e_h\|_V \|u - z_h\|_V \tag{$a$ continuous}.
+        \end{tightalign*}
+        Dividing by $\alpha\|e_h\|_V$ gives $\| e_h \|_V \leq \frac{C}{\alpha} \|u - z_h\|_V$ for all $z_h\in V_h$, and taking the infimum over $z_h\in V_h$ yields the result.
+    \end{proof}
+\end{lemma}
+
+Céa's estimate shows that the Galerkin solution is \emph{quasi-optimal} in $V$: up to the factor $C/\alpha$, its error is as small as the best approximation of $u$ in $V_h$ (when $a$ is symmetric, $a(\cdot,\cdot)$ is an inner product on $V$ and $u_h$ is the exact orthogonal projection of $u$ in the energy norm $\|v\|_a \coloneqq \sqrt{a(v,v)}$, sharpening the constant in $\|\cdot\|_a$ to $1$, and in $\|\cdot\|_V$ to $\sqrt{C/\alpha}$). Extensions to non-elliptic problems are developed in Section~\ref{sec:inf-sup}, and non-conforming/inconsistent variants (Strang's lemmas) can be found in~\cite[Section 2.3.2]{ern2004theory}. A sharper characterization of the intrinsic approximation power of finite-dimensional spaces is provided by the \emph{Kolmogorov $n$-width}~\cite{evans2009n}.
+
+\paragraph{The Aubin-Nitsche duality argument}
+For the homogeneous Dirichlet Poisson problem---finding $u \in V \coloneqq H_0^1(\Omega)$ such that
+\begin{equation*}
+    a(u, v) \coloneqq (\grad u, \grad v)_{0,\Omega} = \langle f, v \rangle \qquad \forall v \in H_0^1(\Omega),
+\end{equation*}
+and its conforming Galerkin approximation $u_h \in V_h \subset H_0^1(\Omega)$ satisfying $a(u_h, v_h) = \langle f, v_h\rangle$ for all $v_h \in V_h$---C\'ea's estimate (Lemma~\ref{lemma:cea-estimate}) controls the error in the energy seminorm $|\cdot|_{1,\Omega} \coloneqq \|\grad(\cdot)\|_{0,\Omega}$ (which is a norm on $H_0^1(\Omega)$ by the Poincar\'e inequality, with $C = \alpha = 1$):
+\begin{equation*}
+    |u - u_h|_{1,\Omega} \leq \inf_{v_h \in V_h} |u - v_h|_{1,\Omega}.
+\end{equation*}
+As we will prove in Chapter~\ref{chapter:fem}, when $V_h$ is constructed with piecewise-linear ($\mathbb{P}_1$) finite elements on a mesh of size $h$ and $u \in H^2(\Omega)$, the right-hand side is $\mathcal{O}(h)$, yielding $|u - u_h|_{1,\Omega} \leq C h |u|_{2,\Omega}$. Because $\|v\|_{0,\Omega} \leq C_P |v|_{1,\Omega}$, this immediately implies $\|u - u_h\|_{0,\Omega} = \mathcal{O}(h)$, which turns out to be suboptimal: numerically one observes $\mathcal{O}(h^2)$ convergence in $L^2(\Omega)$ (and $\mathcal{O}(h^{k+1})$ for degree-$k$ elements). Recovering this extra power of $h$ requires a duality technique known as the \emph{Aubin-Nitsche trick}.
+
+It relies on two ingredients:
+\begin{enumerate}
+    \item \emph{Elliptic $H^2$-regularity}: Assume $\Omega \subset \R^d$ is either convex (e.g. a convex polygon or polyhedron) or has a $C^2$ boundary. Then, for every right-hand side $g \in L^2(\Omega)$, the unique weak solution $w \in H_0^1(\Omega)$ of the auxiliary Poisson problem
+    \begin{equation}\label{eq:aubin-nitsche-dual}
+        \begin{aligned}
+            -\Delta w &= g && \tin \Omega, \\
+            w &= 0 && \ton \partial\Omega,
+        \end{aligned}
+    \end{equation}
+    actually belongs to $H^2(\Omega) \cap H_0^1(\Omega)$, and there exists a constant $C_{\text{reg}} > 0$ depending only on $\Omega$ such that
+    \begin{equation}\label{eq:elliptic-regularity}
+        \|w\|_{2,\Omega} \leq C_{\text{reg}} \|g\|_{0,\Omega}.
+    \end{equation}
+    \item \emph{Approximation property of $V_h$}: There exists a constant $C_I > 0$ independent of $h$ such that for every $w \in H^2(\Omega) \cap H_0^1(\Omega)$,
+    \begin{equation}\label{eq:aubin-nitsche-interp}
+        \inf_{v_h \in V_h} |w - v_h|_{1,\Omega} \leq C_I h \|w\|_{2,\Omega}.
+    \end{equation}
+\end{enumerate}
+
+\begin{lemma}[Aubin-Nitsche estimate for the Poisson problem]\label{lemma:aubin-nitsche}
+    Let $u \in H_0^1(\Omega)$ and $u_h \in V_h \subset H_0^1(\Omega)$ be the continuous and discrete Galerkin solutions of the homogeneous Dirichlet Poisson problem. Under assumptions~\eqref{eq:elliptic-regularity} and~\eqref{eq:aubin-nitsche-interp}, it holds that
+    \begin{equation}\label{eq:aubin-nitsche-bound}
+        \|u - u_h\|_{0,\Omega} \leq C h |u - u_h|_{1,\Omega},
+    \end{equation}
+    where $C = C_I C_{\text{reg}} > 0$ is independent of $h$.
+    \begin{proof}
+        Set the error $e_h \coloneqq u - u_h \in H_0^1(\Omega) \subset L^2(\Omega)$. If $\|e_h\|_{0,\Omega} = 0$, inequality~\eqref{eq:aubin-nitsche-bound} holds trivially, so assume $\|e_h\|_{0,\Omega} > 0$.
+
+        Since $e_h \in L^2(\Omega)$, we choose $g = e_h$ as the source term in the auxiliary problem~\eqref{eq:aubin-nitsche-dual}: let $w \in H_0^1(\Omega)$ be the unique solution of
+        \begin{equation*}
+            (\grad w, \grad v)_{0,\Omega} = (e_h, v)_{0,\Omega} \qquad \forall v \in H_0^1(\Omega).
+        \end{equation*}
+        Because $e_h \in H_0^1(\Omega)$, we may test this equation with $v = e_h$. Using the symmetry of the $L^2(\Omega)$ inner product, we obtain
+        \begin{equation*}
+            \|e_h\|_{0,\Omega}^2 = (e_h, e_h)_{0,\Omega} = (\grad w, \grad e_h)_{0,\Omega} = (\grad e_h, \grad w)_{0,\Omega} = a(e_h, w).
+        \end{equation*}
+        By Galerkin orthogonality~\eqref{eq:galerkin-orthogonality}, we have $a(e_h, v_h) = 0$ for every $v_h \in V_h$. Subtracting this zero term for an arbitrary $v_h \in V_h$ and applying the Cauchy-Schwarz inequality gives
+        \begin{tightalign*}
+            \|e_h\|_{0,\Omega}^2 &= a(e_h, w) - a(e_h, v_h) \\
+            &= a(e_h, w - v_h) \\
+            &= (\grad e_h, \grad(w - v_h))_{0,\Omega} \\
+            &\leq \|\grad e_h\|_{0,\Omega} \|\grad(w - v_h)\|_{0,\Omega} \\
+            &= |e_h|_{1,\Omega} |w - v_h|_{1,\Omega}.
+        \end{tightalign*}
+        Since $v_h \in V_h$ is arbitrary, we take the infimum over $v_h \in V_h$, and then invoke the approximation bound~\eqref{eq:aubin-nitsche-interp} followed by elliptic regularity~\eqref{eq:elliptic-regularity} with $g = e_h$:
+        \begin{tightalign*}
+            \|e_h\|_{0,\Omega}^2 &\leq |e_h|_{1,\Omega} \inf_{v_h \in V_h} |w - v_h|_{1,\Omega} \\
+            &\leq C_I h |e_h|_{1,\Omega} \|w\|_{2,\Omega} \\
+            &\leq C_I C_{\text{reg}} h |e_h|_{1,\Omega} \|e_h\|_{0,\Omega}.
+        \end{tightalign*}
+        Dividing both sides by $\|e_h\|_{0,\Omega} > 0$ yields~\eqref{eq:aubin-nitsche-bound}.
+    \end{proof}
+\end{lemma}
+
+\begin{remark}
+    Combining~\eqref{eq:aubin-nitsche-bound} with C\'ea's estimate for degree-$k$ Lagrange finite elements (where $|u - u_h|_{1,\Omega} \leq C' h^k |u|_{k+1,\Omega}$ whenever $u \in H^{k+1}(\Omega)$) immediately yields the optimal $L^2$ convergence rate $\|u - u_h\|_{0,\Omega} \leq C'' h^{k+1} |u|_{k+1,\Omega}$. Notice that $w$ only ever needs $H^2$-regularity (giving one extra factor of $h$), regardless of the polynomial degree $k \geq 1$. For a non-symmetric elliptic bilinear form $a(\cdot,\cdot)$, the exact same proof applies provided~\eqref{eq:aubin-nitsche-dual} is replaced by the \emph{adjoint} auxiliary problem: find $w \in V$ such that $a(v, w) = (e_h, v)_{0,\Omega}$ for all $v \in V$.
+\end{remark}
+
+\subsection{Non-conforming schemes}\label{sec:non-conforming-schemes}
+In order to obtain an accurate approximation, it is not mandatory that the scheme be conforming. Standard continuous finite element and spectral element methods are conforming, whereas Discontinuous Galerkin (DG) methods and schemes that impose essential boundary conditions weakly are non-conforming. Conforming finite element spaces are constructed systematically in Chapter~\ref{chapter:fem}; here we briefly outline two classical weak boundary-enforcement techniques, following~\cite{Chouly2024}, which are particularly useful on unfitted meshes or spline/isogeometric spaces where degrees of freedom are control points rather than boundary nodes.
+
+Consider the non-homogeneous Dirichlet Poisson problem:
+\begin{equation}
+    \begin{aligned}
+        -\Delta u &= f &&\tin \Omega, \\
+        \gamma_D u &= g &&\ton \partial\Omega,
+    \end{aligned}
+\end{equation}
+with $a(u,v) \coloneqq (\nabla u, \nabla v)_{0,\Omega}$, and let $\mathcal{T}_h$ be a shape-regular mesh of $\Omega$ of size $h$, with discrete space $V_h \subset H^1(\Omega)$ that does \emph{not} enforce $v_h|_{\partial\Omega} = 0$.
 \begin{itemize}
-    \item \emph{The penalty method}: at the continuous level, this method can be formulated as follows: find $u^\varepsilon\in H^1(\Omega)$ such that 
+    \item \emph{The penalty method}: at the continuous level, one relaxes the Dirichlet condition by finding $u^\varepsilon\in H^1(\Omega)$ such that 
     \begin{equation}
-        a(u^\varepsilon, v) + \frac{1}{\varepsilon} (u^\varepsilon, v)_{\partial\Omega} = (f,v) + \frac{1}{\varepsilon} (g,v)_{\partial\Omega} \qquad \forall v\in H^1(\Omega),
+        a(u^\varepsilon, v) + \frac{1}{\varepsilon} (\gamma_D u^\varepsilon, \gamma_D v)_{0,\partial\Omega} = (f,v)_{0,\Omega} + \frac{1}{\varepsilon} (g, \gamma_D v)_{0,\partial\Omega} \qquad \forall v\in H^1(\Omega),
     \end{equation}
-    where we introduced the penalty parameter $\varepsilon>0$. When going back to the strong form, we verify that $u^\varepsilon$ satisfies the Poisson equation $-\Delta u^\varepsilon = f$ and the Robin boundary condition 
+    with penalty parameter $\varepsilon>0$. Integrating back by parts shows that $u^\varepsilon$ solves $-\Delta u^\varepsilon = f$ in $\Omega$ with the Robin boundary condition 
     \begin{equation}
-        \nabla u^\varepsilon \cdot\vec n = -\frac{1}{\varepsilon}(u^\varepsilon - g) \implies \varepsilon (\nabla u^\varepsilon) \cdot \vec n = -(u^\varepsilon - g),
+        \nabla u^\varepsilon \cdot\vec n = -\frac{1}{\varepsilon}(u^\varepsilon - g) \iff \varepsilon (\nabla u^\varepsilon \cdot \vec n) + u^\varepsilon = g \quad \ton\partial\Omega,
     \end{equation}
-    which for $\varepsilon$ small enough approximates the nonhomogeneous Dirichlet boundary condition. By the Friedrich inequality, we can show that the bilinear form in the left hand side is elliptic on $H^1(\Omega)$ and thus the problem is well-posed by the Lax-Milgram lemma. In a discrete setting, we consider $\varepsilon = \varepsilon_0 h^\lambda$ for some $\varepsilon_0 > 0$ and $\lambda\geq 0$, both independent of the mesh, and we can prove that this discrete problem is well-posed and convergent. Often, the user has to manually tune the values of $\varepsilon_0$ and $\lambda$ to achieve good convergence rates. The critical choice lies in the value of $\varepsilon_0$: if the value is too small, the conditioning of the global stiffness matrix deteriorates, since its conditioning is $\mathcal{O}(\varepsilon_0^{-1}h^{-1-\lambda})$, and if the value is too large, the Dirichlet condition is approximated poorly. 
+    which formally approaches $u^\varepsilon = g$ as $\varepsilon \to 0^+$. By Friedrichs' inequality ($\|v\|_{1,\Omega}^2 \leq C_F(\|\nabla v\|_{0,\Omega}^2 + \|\gamma_D v\|_{0,\partial\Omega}^2)$), the penalized bilinear form is elliptic on $H^1(\Omega)$, so the problem is well-posed by Lax-Milgram. Discretely, one sets $\varepsilon = \varepsilon_0 h^\lambda$ with $\varepsilon_0 > 0$ and $\lambda \geq 1$: because the method is \emph{inconsistent} ($u$ does not satisfy the Robin condition), accuracy requires $\varepsilon$ small, whereas the stiffness matrix condition number scales as $\mathcal{O}(h^{-2} + \varepsilon_0^{-1}h^{-1-\lambda})$ and deteriorates if $\varepsilon$ is chosen too small.
 
-    \item \emph{The Nitsche method}: let $\gamma > 0$ be a positive function on $\partial\Omega$ and $\theta\in\mathbb{R}$ a fixed parameter. Integrating by parts the weak form of the Poisson problem we first get 
+    \item \emph{The Nitsche method}: let $\gamma > 0$ be a positive penalty function on $\partial\Omega$ and $\theta\in\mathbb{R}$ a fixed symmetry parameter (typically $\theta = 1$ for symmetric Nitsche, $\theta = -1$ for skew-symmetric Nitsche, or $\theta = 0$). For a smooth exact solution $u$, Green's first identity gives
     \begin{equation}
-        a(u,v) - (\nabla u\cdot \vec n, v)_{\partial\Omega} = (f,v),
+        a(u,v) - (\nabla u\cdot \vec n, v)_{0,\partial\Omega} = (f,v)_{0,\Omega},
     \end{equation}
-    and from the Dirichlet condition we can write 
+    while the Dirichlet condition $u = g$ on $\partial\Omega$ implies the zero-residual identity
     \begin{equation}
-        (u,\gamma v -\theta\nabla v\cdot \vec n)_{\partial\Omega} = (g,\gamma v - \theta \nabla v \cdot \vec n)_{\partial\Omega}.
+        (u,\gamma v -\theta\nabla v\cdot \vec n)_{0,\partial\Omega} = (g,\gamma v - \theta \nabla v \cdot \vec n)_{0,\partial\Omega}.
     \end{equation}
-    Adding these two equations together and rearranging, we get 
+    Adding both identities yields a \emph{consistent} variational formulation on $V_h$: find $u_h\in V_h$ such that for all $v_h\in V_h$,
     \begin{equation}
-        a(u,v) - (\nabla u \cdot \vec n, v)_{\partial\Omega} - \theta (u,\nabla v\cdot  \vec n) + (u,\gamma v)_{\partial\Omega} = (f,v) + (g,\gamma v - \theta \nabla v\cdot n)_{\partial\Omega}.
+        a(u_h,v_h) - (\nabla u_h \cdot \vec n, v_h)_{0,\partial\Omega} - \theta (u_h,\nabla v_h\cdot \vec n)_{0,\partial\Omega} + (\gamma u_h, v_h)_{0,\partial\Omega} = (f,v_h)_{0,\Omega} + (g,\gamma v_h - \theta \nabla v_h\cdot \vec n)_{0,\partial\Omega}.
     \end{equation}
-    Let $\zeta$ denote a piecewise constant function on the boundary, that is defined locally by the value of the diameter of every boundary facet. Taking $\gamma = \gamma_0 \zeta^{-1}$ for some $\gamma_0>0$, and recalling the trace inequality~\eqref{eq:trace-inequality},
+    Let $\zeta$ denote the piecewise-constant boundary function equal to the local facet diameter $h_F$ on each boundary facet $F$, and set $\gamma = \beta_0 \zeta^{-1}$ with parameter $\beta_0 > 0$. Using the discrete trace-inverse inequality on $V_h$ (see Section~\ref{sec:inverse-inequalities}),
     \begin{equation}
-        \|\nabla v_h\cdot \vec n\|^2_{-1/2,\partial\Omega} \leq c_T \|\nabla v_h\|^2_{0,\Omega},
+        \|\zeta^{1/2}\nabla v_h\cdot \vec n\|^2_{0,\partial\Omega} \leq c_I \|\nabla v_h\|^2_{0,\Omega} \qquad \forall v_h\in V_h,
     \end{equation}
-    we can prove that this problem is well-posed provided that 
+    Young's inequality shows that the discrete bilinear form is coercive on $V_h$ whenever
     \begin{equation}
-        \frac{(1+\theta)^2 c_T}{\gamma_0}\leq 1.
+        \beta_0 > \frac{(1+\theta)^2}{4} c_I
     \end{equation}
-    Moreover, this method is convergent in the $H^1$ norm for large enough $\gamma_0$. In the case that we expect more regularity, for $u\in H^s(\Omega)$ with $3/2<s<1+k$ (where $k$ is the degree of the polynomial approximation space), we get
+    (remarkably, for $\theta = -1$, any $\beta_0 > 0$ ensures coercivity!). Moreover, if $u\in H^s(\Omega)$ with $3/2 < s \leq k+1$ (where $k$ is the polynomial degree of $V_h$), one obtains the optimal error estimate
     \begin{equation}
-        \|u-u_h\| + \|\nabla u\cdot \vec n - \nabla u_h\cdot \vec n\|_{-1/2,\partial\Omega} \leq Ch^s\|u\|_{s,\Omega}.
+        \|\nabla(u-u_h)\|_{0,\Omega} + \|\zeta^{-1/2}(u - u_h)\|_{0,\partial\Omega} \leq Ch^{s-1}\|u\|_{s,\Omega}.
     \end{equation}
-    Remarkably, and in contrast to the penalty method, the constant $C>0$ does not depend on $\gamma_0$ provided that it is large enough, but does depend on the regularity of the mesh and on the polynomial order $k$. As expected, the value of $\gamma_0$ influences the condition number of the global stiffness matrix associated to the left hand side of this problem, and thus it must not be taken too large, but the impact of the value of $\gamma_0$ on the approximation of the Dirichlet boundary condition is much smaller than in the penalty method. 
+    Unlike the penalty method, Nitsche's method is consistent and achieves optimal convergence rates with $h$-scaling $\gamma \sim h^{-1}$ (keeping the condition number at standard $\mathcal{O}(h^{-2})$), requiring only $\beta_0$ above the stability threshold. See~\cite{Chouly2024} for penalty-free and Lagrange-multiplier variants.
 \end{itemize}
-
-In practice, the penalty method is much simpler to understand and to implement, but its accuracy in some specific problems may not always be satisfactory. The Nitsche method is still simple to implement, and it constitutes a better alternative to the penalty method, where one has to tune only one numerical parameter. There exist more variants to these methods, such as the penalty-free Nitsche method and methods with Lagrange multipliers. The interested reader is referred to~\cite{Chouly2024} for more details.

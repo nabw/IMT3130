@@ -1,4 +1,4 @@
-The classical notion of a derivative, as used in the finite difference method, requires functions to be smooth in a pointwise sense---a condition that is often too restrictive for the solutions of many partial differential equations. A key insight from calculus is the integration by parts formula, which allows us to transfer a derivative from one function to another within an integral. This raises a fundamental question: can we generalize the concept of a derivative for functions that are merely integrable, say in $L^p(\Omega)$, by defining it through this integral identity?
+The classical notion of a derivative, as used in the finite difference method and classical Sturm-Liouville theory, requires functions to be smooth in a pointwise sense---a condition that is often too restrictive for the solutions of many partial differential equations. A key insight from calculus is the integration by parts formula, which allows us to transfer a derivative from one function to another within an integral. This raises a fundamental question: can we generalize the concept of a derivative for functions that are merely integrable, say in $L^p(\Omega)$, by defining it through this integral identity?
 
 The affirmative answer to this question leads to the theory of \emph{weak derivatives} and the construction of \emph{Sobolev spaces}. These spaces, denoted $W^{m,p}(\Omega)$, are comprised of functions in $L^p(\Omega)$ whose weak derivatives up to order $m$ are also in $L^p(\Omega)$. They provide the natural functional setting for the modern theory of PDEs, allowing us to handle solutions with limited regularity, such as those with kinks or jumps in their derivatives.
 
@@ -12,9 +12,9 @@ In this chapter, we will formally develop these concepts. We will define weak de
 Classical derivatives require functions to be pointwise differentiable – a condition too restrictive for many problems in PDEs. The language of distributions, introduced by L. Schwartz, provides a rigorous framework in which every locally integrable function is infinitely differentiable in a generalised sense. The key idea is to interpret a function not by its pointwise values, but by its action on a space of very smooth ``test functions'' through integration. Differentiation is then transferred to the test function via integration by parts, giving a definition that makes sense for a much larger class of objects.
 
 \begin{definition}[Test functions]
-Let $\Omega\subset\mathbb R^n$ be open. The space of test functions is
+Let $\Omega\subset\mathbb R^d$ be open. For a multi-index $\alpha = (\alpha_1,\dots,\alpha_d)\in\N_0^d$ of order $|\alpha| \coloneqq \alpha_1 + \dots + \alpha_d$, we write $\partial^\alpha \equiv D^\alpha \coloneqq \partial_{x_1}^{\alpha_1}\cdots\partial_{x_d}^{\alpha_d}$. The space of test functions is
 \[
-\mathcal D(\Omega):=C_c^\infty(\Omega)=\{\phi\in C^\infty(\Omega):\operatorname{supp}\phi\text{ is compact}\}.
+\mathcal D(\Omega):=C_c^\infty(\Omega)=\{\phi\in C^\infty(\Omega):\operatorname{supp}\phi\text{ is compact in }\Omega\}.
 \]
 We say that a sequence $\{\phi_k\}_{k\in\mathbb N}\subset\mathcal D(\Omega)$ converges to $\phi\in\mathcal D(\Omega)$ in $\mathcal D(\Omega)$ if
 \begin{itemize}
@@ -82,86 +82,88 @@ The right‑hand side is well defined because $\partial^\alpha\phi\in\mathcal D(
 When a distribution $T$ can be identified with a function $u\in L^1_{\text{loc}}(\Omega)$ and its distributional derivative $\partial^\alpha T$ can also be identified with a function $v\in L^1_{\text{loc}}(\Omega)$, we say that $v$ is the \emph{weak derivative} of $u$ and write $\partial^\alpha u=v$. This is exactly the notion that will be used to define Sobolev spaces in the next section.
 \end{remark}
 
-For vector‑valued distributions $\mathbf T=(T_1,\dots,T_n)$, we define the distributional divergence and curl componentwise in the obvious way, e.g.
+For vector‑valued distributions $\mathbf T=(T_1,\dots,T_d)$, we define the distributional divergence and curl componentwise in the obvious way, e.g.
 \[
-\langle\operatorname{div}\mathbf T,\phi\rangle := -\langle\mathbf T,\nabla\phi\rangle = -\sum_{i=1}^n\langle T_i,\partial_i\phi\rangle\qquad(\phi\in\mathcal D(\Omega)),
+\langle\operatorname{div}\mathbf T,\phi\rangle := -\langle\mathbf T,\nabla\phi\rangle = -\sum_{i=1}^d\langle T_i,\partial_i\phi\rangle\qquad(\phi\in\mathcal D(\Omega)),
 \]
 and for $\mathbf T$ in $\mathbb R^3$,
 \[
-\langle\operatorname{curl}\mathbf T,\boldsymbol\psi\rangle := \langle\mathbf T,\operatorname{curl}\boldsymbol\psi\rangle\qquad(\boldsymbol\psi\in\mathcal D(\Omega)^3).
+\langle\operatorname{curl}\mathbf T,\boldsymbol\psi\rangle := \langle\mathbf T,\operatorname{curl}\boldsymbol\psi\rangle\qquad(\boldsymbol\psi\in[\mathcal D(\Omega)]^3).
 \]
 
 
 
-\paragraph{Sobolev spaces} The notion of weak derivatives allows us to define differentiable Banach spaces, which are known as \emph{Sobolev spaces}.
+\subsection{Sobolev spaces}
+The notion of weak derivatives allows us to define differentiable Banach spaces, which are known as \emph{Sobolev spaces}.
 \begin{definition}[Sobolev spaces]
-    Let $\Omega\subset\R^n$ be an open set, and let $1\leq p\leq \infty$. The Sobolev space $W^{1,p}=W^{1,p}(\Omega)$ is defined as the subspace of scalar-valued functions in $L^p(\Omega)$ whose first (weak) derivative is also in $L^p(\Omega)$, i.e.
+    Let $\Omega\subset\R^d$ be an open set, and let $1\leq p\leq \infty$. The Sobolev space $W^{1,p}=W^{1,p}(\Omega)$ is defined as the subspace of scalar-valued functions in $L^p(\Omega)$ whose first (weak) derivatives are also in $L^p(\Omega)$, i.e.
     \begin{tightalign}\label{eq:sobolev-space-1}
-        W^{1,p}(\Omega) &\coloneqq \{ f\in L^p(\Omega): \forall |\alpha|=1,D^\alpha f \in L^p(\Omega)\} \notag\\
-        &= \{ f\in L^p(\Omega): \grad f \in [L^p(\Omega)]^n\}.
+        W^{1,p}(\Omega) &\coloneqq \{ u\in L^p(\Omega): \forall |\alpha|=1,\; D^\alpha u \in L^p(\Omega)\} \notag\\
+        &= \{ u\in L^p(\Omega): \grad u \in [L^p(\Omega)]^d\}.
     \end{tightalign}
     This space is a Banach space equipped with the norm 
     \begin{equation}\label{eq:norm-sobolev-1}
-        \| x \|_{W^{1,p}(\Omega)} \coloneqq \| x \|_{L^p(\Omega)} + \| \grad x \|_{L^p(\Omega)}.
+        \| u \|_{W^{1,p}(\Omega)} \coloneqq \| u \|_{L^p(\Omega)} + \| \grad u \|_{L^p(\Omega)}.
     \end{equation}
     If $m\geq 2$, we define the space 
     \begin{equation}\label{eq:sobolev-space-m}
-        W^{m,p}(\Omega) \coloneqq \{ f\in L^p(\Omega): \forall |\alpha|\leq m, D^\alpha f \in L^p(\Omega)\},
+        W^{m,p}(\Omega) \coloneqq \{ u\in L^p(\Omega): \forall |\alpha|\leq m,\; D^\alpha u \in L^p(\Omega)\},
     \end{equation}
-    where now all (weak) derivatives up to order $m$ are also in $L^p$. This space is also Banach, and we equip it with the norm 
+    where now all (weak) derivatives up to order $m$ are also in $L^p(\Omega)$. This space is also Banach, and we equip it with the norm 
     \begin{equation}\label{eq:norm-sobolev-m}
-        \|x\|_{W^{m,p}(\Omega)} \coloneqq \sum_{0\leq |\alpha|\leq m} \|D^\alpha x\|_{L^p(\Omega)}.
+        \|u\|_{W^{m,p}(\Omega)} \coloneqq \sum_{0\leq |\alpha|\leq m} \|D^\alpha u\|_{L^p(\Omega)}.
     \end{equation}
 \end{definition}
 
-Note that~\eqref{eq:norm-sobolev-1} is the graph norm of the $\nabla$ operator, and it can be further seen as the $1$-norm of the two-dimensional vector $(\|x\|_{L^p(\Omega)}, \|\grad x\|_{L^p(\Omega)})$, and thus all vector norms for such a vector induce equivalent norms for Sobolev spaces. It is very common to use the following notations:   
+Note that~\eqref{eq:norm-sobolev-1} is the graph norm~\eqref{eq:banach-induced-norm} of the $\nabla$ operator, and it can be further seen as the $1$-norm of the two-dimensional vector $(\|u\|_{L^p(\Omega)}, \|\grad u\|_{L^p(\Omega)})$, and thus all vector norms for such a vector induce equivalent norms for Sobolev spaces. It is very common to use the following notations:   
 \begin{itemize}
     \item $H^1(\Omega) = W^{1,2}(\Omega)$.
     \item $H^m(\Omega) = W^{m,2}(\Omega)$.
-    \item $\| x \|_{L^2(\Omega)} = \| x \|_{0,\Omega}$, or even simply $ \| x\|_0$, depending on the laziness of the person writing.
-    \item $\| x \|_{H^1(\Omega)} = \|x\|_{1,\Omega}$.
+    \item $\| u \|_{L^2(\Omega)} = \| u \|_{0,\Omega}$, or even simply $ \| u\|_0$, depending on the laziness of the person writing.
+    \item $\| u \|_{H^1(\Omega)} = \|u\|_{1,\Omega}$, and the seminorm $|u|_{H^m(\Omega)} = |u|_{m,\Omega} \coloneqq \left(\sum_{|\alpha|=m}\|D^\alpha u\|_{0,\Omega}^2\right)^{1/2}$.
 \end{itemize}
-The space $H^m(\Omega)$ equipped with the scalar product 
+The space $H^m(\Omega)$ equipped with the inner product 
 \begin{equation}
     (u,v)_{H^m(\Omega)} \coloneqq \sum_{0\leq |\alpha|\leq m}(D^\alpha u, D^\alpha v)_{L^2(\Omega)}
 \end{equation}
 is a Hilbert space~\cite{BrezisFA}, and the most important one for our applications is $H^1(\Omega)$, where the inner product reads
 \begin{equation}
-    (x,y)_{1,\Omega} \coloneqq (x,y)_{0,\Omega} + (\grad x, \grad y)_{0,\Omega}.
+    (u,v)_{1,\Omega} \coloneqq (u,v)_{0,\Omega} + (\grad u, \grad v)_{0,\Omega}.
 \end{equation}
-Analogously, we can define the spaces of functions whose divergence or curl is also in $L^p$:
+Analogously, we can define the spaces of vector fields whose divergence or curl is also in $L^2$:
 \begin{equation}\label{eq:def-hdiv}
-    H(\dive; \Omega) = \left\{f\in L^2(\Omega): \dive f \in L^2(\Omega)\right\}
+    H(\dive; \Omega) = \left\{\vec f\in [L^2(\Omega)]^d: \dive \vec f \in L^2(\Omega)\right\}
 \end{equation}
-and    
+and (for $d=3$)
 \begin{equation}\label{eq:def-hcurl}
-    H(\curl; \Omega) = \left\{f\in L^2(\Omega): \curl f \in L^2(\Omega)\right\}
+    H(\curl; \Omega) = \left\{\vec f\in [L^2(\Omega)]^3: \curl \vec f \in [L^2(\Omega)]^3\right\}.
 \end{equation}
-Their application depends on the context, so we only keep here their definition. They are also Hilbert spaces, with the inner product defined as the one in $H^1$ but with the corresponding differential operators. Note that $\vec H^1$ functions belong to both $H(\dive)$ and $H(\curl)$, but inclusions among them are not clear. Further, we note that vector-valued Sobolev spaces are constructed component-wise, and we will often encounter special cases of $[W^{m,p}]^n$, such as $[H^p(\Omega)]^n$, which appear when studying the regularity needed in elasticity equations. We will often use bold notation for the vector-valued space, i.e. $\vec H^p(\Omega) \coloneqq [H^p(\Omega)]^n$.
+Their application depends on the context, so we only keep here their definition. They are also Hilbert spaces, with the inner product defined as in $H^1$ using the corresponding differential operators (inducing the norms $\|\vec v\|_{\dive} \coloneqq (\|\vec v\|_{0,\Omega}^2 + \|\dive\vec v\|_{0,\Omega}^2)^{1/2}$ and $\|\vec v\|_{H(\curl)} \coloneqq (\|\vec v\|_{0,\Omega}^2 + \|\curl\vec v\|_{0,\Omega}^2)^{1/2}$). Note that $\vec H^1(\Omega)$ functions belong to both $H(\dive;\Omega)$ and $H(\curl;\Omega)$, whereas neither $H(\dive;\Omega)$ nor $H(\curl;\Omega)$ is contained in the other. Further, vector-valued Sobolev spaces are constructed component-wise, and we will often encounter special cases of $[W^{m,p}(\Omega)]^d$, such as $[H^m(\Omega)]^d$, which appear when studying the regularity needed in elasticity and fluid equations. We will often use bold notation for the vector-valued space, i.e. $\vec H^m(\Omega) \coloneqq [H^m(\Omega)]^d$.
 
 We conclude this section with the celebrated Sobolev embedding results, which allow us to obtain certain inclusions (embeddings) between Sobolev spaces, and the compactness of those embeddings: 
 \begin{theorem}[Sobolev embeddings (continuous)]
-Consider $\Omega$ a bounded Lipschitz domain in $\R^n$, set $m,j$ two non-negative integers, and $p$ in $[1,\infty]$. Then the following embeddings hold: 
+Consider $\Omega$ a bounded Lipschitz domain in $\R^d$, set $m\geq 1$ and $j\geq 0$ two integers, and $p\in [1,\infty)$. Then the following continuous embeddings hold: 
 \begin{enumerate}
-    \item If $mp < d$ then for $p \leq q \leq \frac{dp}{d-mp}$:
+    \item If $mp < d$, then for $p \leq q \leq \frac{dp}{d-mp}$:
         \begin{equation}
             W^{j+m, p}(\Omega) \hookrightarrow W^{j,q}(\Omega).
         \end{equation}
     \item If $mp = d$, then for $p \leq q < \infty$:
         \begin{equation}
-            W^{j+m, p}(\Omega) \hookrightarrow W^{j,q}(\Omega).
+            W^{j+m, p}(\Omega) \hookrightarrow W^{j,q}(\Omega)
         \end{equation}
-    \item If $mp > d \geq (m-1)p$, then 
+        (and if $p=1$ and $m=d$, one even has $W^{j+d,1}(\Omega)\hookrightarrow C^j(\bar\Omega)$).
+    \item If $mp > d$, then 
         \begin{equation}
             W^{j+m,p}(\Omega) \hookrightarrow C^j(\bar\Omega).
         \end{equation}
     \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Sobolev embeddings (compact)]
-Consider $\Omega$ a bounded Lipschitz domain in $\R^n$, $m\geq 1$ integer, $j\geq 0$ integer and let $p$ in $[1,\infty)$. Then the following embeddings are compact:
+\begin{theorem}[Sobolev embeddings (compact; Rellich-Kondrachov)]
+Consider $\Omega$ a bounded Lipschitz domain in $\R^d$, $m\geq 1$ integer, $j\geq 0$ integer, and $p\in [1,\infty)$. Then the following embeddings are compact:
 \begin{enumerate}
-    \item If $mp \leq d$  then for $q$ in $[1, \frac{dp}{d - mp})$:
+    \item If $mp \leq d$, then for $q \in [1, \frac{dp}{d - mp})$ (interpreting $\frac{dp}{0} = +\infty$ when $mp=d$):
         \begin{equation}
             W^{j+m, p}(\Omega) \hookrightarrow W^{j,q}(\Omega).
         \end{equation}
@@ -170,104 +172,93 @@ Consider $\Omega$ a bounded Lipschitz domain in $\R^n$, $m\geq 1$ integer, $j\ge
             W^{j+m, p}(\Omega) \hookrightarrow C^j(\bar\Omega).
         \end{equation}
 \end{enumerate}
-These inclusions hold also if the arrival domain is an arbitrary subdomain of $\Omega$. 
+These inclusions hold also if the arrival domain is an arbitrary Lipschitz subdomain of $\Omega$. 
 \end{theorem}
-These theorems hold in greater generality, and are typically used together with the weak compactness of the unit ball (c.f. Banach-Alaoglu theorem) to show the existence of a strongly convergent subsequence. We will see examples of this further ahead. One fundamental consequence is that $H^1$ is compactly embedded in $L^2$.
+These theorems hold in greater generality, and are typically used together with the weak compactness of the unit ball in reflexive spaces to show the existence of a strongly convergent subsequence. We will see examples of this further ahead. One fundamental consequence is that $H^1(\Omega)$ is compactly embedded in $L^2(\Omega)$.
 
-It is important to note that the embeddings are done through the identity map, and the main difference lies in the norms. In this sense, one immediately sees that, for example, the embedding $I:W^{1,p}(\Omega)\to L^p(\Omega)$ is continuous. In fact, it is defined by $Ix=x$, and we get
+It is important to note that the embeddings act through the identity map, and the main difference lies in the norms. For instance, one immediately sees that the trivial embedding $I:W^{1,p}(\Omega)\to L^p(\Omega)$ defined by $Iu=u$ is continuous:
 \begin{equation*}
-    \|Ix\|_{L^p(\Omega)} = \|x\|_{L^p(\Omega)} \leq \|x\|_{L^p(\Omega)} + \|\nabla x\|_{L^p(\Omega)} = \|x\|_{W^{1,p}(\Omega)},
+    \|Iu\|_{L^p(\Omega)} = \|u\|_{L^p(\Omega)} \leq \|u\|_{L^p(\Omega)} + \|\nabla u\|_{L^p(\Omega)} = \|u\|_{W^{1,p}(\Omega)},
 \end{equation*}
-which shows that the map $I$ is continuous with norm 
+which shows that $I$ is continuous with operator norm $\|I\|_{\mathcal{L}(W^{1,p}(\Omega), L^p(\Omega))}\leq 1$. In 1D, we can directly verify how differentiability forces continuity. Consider $f:I\to \R$ with $I=(a,b)$ and $f\in H^1(I)$. For smooth $f$ (and by density for all $f\in H^1(I)$), the fundamental theorem of calculus gives for $x, x+h\in I$ ($h>0$):
 \begin{equation*}
-    \|I\|_{L(W^{1,p}(\Omega), L^p(\Omega))}\leq 1.
-\end{equation*}
-Also, we can see in $\R$ how this can be non-trivial and unexpected. Consider $f:I\to \R$ with $I=(a,b)$ and $f'\in L^2(I)$. Then, the fundamental theorem of calculus gives
-\begin{equation*}
-    f(x+h) = f(x) + \int_x^{x+h}f'(s)\mathrm{d}s,
+    f(x+h) = f(x) + \int_x^{x+h}f'(s)\,\mathrm{d}s,
 \end{equation*}
 and thus we can bound
 \begin{equation*}
-    |f(x+h)-f(x)|\leq \left|\int_x^{x+h}f'(s)\mathrm{d}s\right|\leq \int_x^{x+h}|f'(s)|\mathrm{d}s \overset{\text{C-S}}{\leq} \|f'\|_{L^2((x,x+h))}h \leq \|f'\|_{L^2(I)}h \quad \forall x\in I.
+    |f(x+h)-f(x)|\leq \left|\int_x^{x+h}f'(s)\,\mathrm{d}s\right|\leq \int_x^{x+h} 1\cdot |f'(s)|\,\mathrm{d}s \overset{\text{C-S}}{\leq} \|f'\|_{L^2((x,x+h))}\sqrt{h} \leq \|f'\|_{L^2(I)}\sqrt{h}.
 \end{equation*}
-This shows that if $f'\in L^2(I)$, then $f$ is uniformly continuous. In particular, we have the injection $H^1(I)\to C^0(\overline{I})$. 
+This shows that if $f\in H^1(I)$, then $f$ admits a uniformly (in fact, $1/2$-Hölder) continuous representative on $\overline{I}$; in particular, we recover the continuous embedding $H^1(I)\hookrightarrow C^0(\overline{I})$. 
 
-%! revise.
-% \example{
-%     An embedding $W^{j+m,p}(\Omega) \hookrightarrow W^{j,q}(\Omega)$ means that any function that is in the first space is guaranteed to also be in the second, and the identity map between them is continuous. Essentially, having a certain amount of differentiability (controlled by $m$) in $L^p$ forces the function to have a certain amount of integrability (controlled by $q$) or even continuity. Let's see this in action for a function in $H^1(\Omega) = W^{1,2}(\Omega)$, so $m=1, p=2, j=0$. 
-    
-%     In 2D ($d=2$), we have $mp = 1\cdot 2 = 2$, which equals the dimension $d$. Case 2 of the continuous embedding theorem applies. This gives us the embedding $H^1(\Omega) \hookrightarrow L^q(\Omega)$ for any $q \in [2, \infty)$. A function with one $L^2$ derivative in 2D is so regular that it belongs to \emph{all} $L^q$ spaces.
-    
-%     In 3D ($d=3$), we have $mp = 1\cdot 2 = 2$, which is less than the dimension $d$. Case 1 of the theorem applies. The critical exponent is $q = \frac{dp}{d-mp} = \frac{3 \cdot 2}{3 - 2} = 6$. This gives us the embedding $H^1(\Omega) \hookrightarrow L^q(\Omega)$ only for $q \in [2, 6]$. In 3D, having one $L^2$ derivative is less powerful; the function is guaranteed to be in $L^6$, but might not be, for instance, in $L^7$.
-    
-%     In 1D ($d=1$), we have $mp = 1\cdot 2 = 2$, which is greater than the dimension $d$. Case 3 of the theorem applies. This gives the powerful result $H^1(\Omega) \hookrightarrow C^0(\overline{\Omega})$, meaning any $H^1$ function on an interval is guaranteed to be continuous. This specific result was demonstrated directly earlier in the text.
-% }
+\example{
+    An embedding $W^{j+m,p}(\Omega) \hookrightarrow W^{j,q}(\Omega)$ means that any function in the first space is guaranteed to belong to the second, with $\|u\|_{W^{j,q}(\Omega)} \leq C\|u\|_{W^{j+m,p}(\Omega)}$. Essentially, trading differentiability ($m$) in $L^p$ buys higher integrability ($q$) or even classical continuity. Let us see this in action for $H^1(\Omega) = W^{1,2}(\Omega)$ ($m=1, p=2, j=0$):
+    \begin{itemize}
+        \item In 1D ($d=1$), $mp = 2 > d$. Case 3 applies and gives $H^1(\Omega) \hookrightarrow C^0(\overline{\Omega})$: every $H^1$ function on an interval is continuous, as just shown directly above.
+        \item In 2D ($d=2$), $mp = 2 = d$. Case 2 applies and gives $H^1(\Omega) \hookrightarrow L^q(\Omega)$ for every finite $q \in [2, \infty)$ (though not $L^\infty(\Omega)$: for instance, $u(x) = \ln|\ln|x||$ on a small ball around the origin belongs to $H^1$ in 2D but is unbounded!).
+        \item In 3D ($d=3$), $mp = 2 < d$. Case 1 applies with critical exponent $q^* = \frac{dp}{d-mp} = \frac{6}{3-2} = 6$, yielding $H^1(\Omega) \hookrightarrow L^q(\Omega)$ for $q \in [2, 6]$ (and compactly for $q \in [1, 6)$).
+    \end{itemize}\vspace{-10pt}
+}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Traces}\label{sec:traces}
-Traces or trace operators are the ones that restrict a function in $\R^n$ to some set in $\R^{n-1}$, most commonly the boundary of a domain. They are fundamental to adequately define boundary conditions. For the presentation of this section, we follow~\cite{gatica2014simple} and~\cite{monk2003finite}. Some details about Sobolev spaces are drawn from~\cite{adams2003sobolev}. The fundamental difficulty of defining trace operators is that the domain where the boundary condition is defined has measure 0 in the measure of the starting domain, so some regularity of the function is required to guarantee that this operation makes sense. We will not enter the details of how a Lipschitz boundary is defined, see~\cite{monk2003finite} for further details.
+Traces or trace operators restrict a function defined on a domain $\Omega\subset\R^d$ to a lower-dimensional manifold, most commonly the $(d-1)$-dimensional boundary $\partial\Omega$. They are fundamental to adequately define boundary conditions. For the presentation of this section, we follow~\cite{gatica2014simple} and~\cite{monk2003finite}. Some details about Sobolev spaces are drawn from~\cite{adams2003sobolev}. The fundamental difficulty in defining trace operators is that $\partial\Omega$ has $d$-dimensional Lebesgue measure zero, so functions in $L^p(\Omega)$ (which are only defined almost everywhere) have no meaningful boundary values without extra Sobolev regularity. We will not enter the geometric details of how a Lipschitz boundary is defined; see~\cite{monk2003finite}.
 
-There are several definitions and constructions here that are needed for everything to make sense. We will follow them in a reasonable order, but this might be a very personal vision, so please read other formulations to have a more well-rounded vision. We will denote with $C_0^\infty(X)$ the space of functions with compact support in $X$, and also with $\D(\bar\Omega)$ the functions in $C_0^\infty(\R^n)$ with support in an open set $U$ such that $\bar\Omega\subset U$. This belongs to a wider set known as the Schwartz class of functions. If the set $X$ is open, we may denote $\D(X)$ as $C_0^\infty(X)$ with a bit of an abuse of notation.
-The preliminary notions we will need are the following:
+We denote by $C_0^\infty(X) \equiv C_c^\infty(X)$ the space of smooth functions with compact support in an open set $X$, and by $\D(\bar\Omega) \coloneqq \{\varphi|_{\bar\Omega} : \varphi \in C_0^\infty(\R^d)\} = C^\infty(\bar\Omega)$ (when $\Omega$ is bounded) the space of restrictions to $\bar\Omega$ of smooth compactly-supported functions on $\R^d$. The preliminary density and extension facts we will need are the following:
 \begin{itemize}
-    \item $\D(\bar\Omega)$ is dense in $L^p(\Omega)$ if $\Omega$ is bounded and Lipschitz.
-    \item $C^\infty(\bar\Omega)$ is dense in $W^{s,p}(\Omega)$ for $s$ a positive integer and $p\in [1,\infty)$.
-    \item For $s$ a positive integer and $p\in (1,\infty)$, we have that there is a continuous linear extension $\Pi: W^{s,p}(\Omega) \to W^{s,p}(\R^n)$ such that $\Pi u|_\Omega = u$ for all $u$ in $W^{s,p}(\Omega)$. A detailed analysis of extension operators in Sobolev spaces is done in~\cite[Section 9.2]{BrezisFA}.
+    \item $\D(\bar\Omega)$ is dense in $L^p(\Omega)$ for $p\in [1,\infty)$ if $\Omega$ is bounded.
+    \item $\D(\bar\Omega) = C^\infty(\bar\Omega)$ is dense in $W^{m,p}(\Omega)$ for any integer $m\geq 1$ and $p\in [1,\infty)$ when $\Omega$ is bounded and Lipschitz.
+    \item For any integer $m\geq 1$ and $p\in [1,\infty]$, if $\Omega$ is bounded and Lipschitz there exists a continuous linear extension operator $\Pi: W^{m,p}(\Omega) \to W^{m,p}(\R^d)$ such that $(\Pi u)|_\Omega = u$ for all $u$ in $W^{m,p}(\Omega)$; see~\cite[Section 9.2]{BrezisFA}.
 \end{itemize}
 
-Some technicalities arise when $\Omega$ is unbounded. For the sake of this course, all domains are bounded and Lipschitz unless otherwise stated. 
+Some technicalities arise when $\Omega$ is unbounded. For the sake of this course, all domains are assumed bounded and Lipschitz unless otherwise stated. 
 \paragraph{Dirichlet trace}
-We start by defining the (Dirichlet) trace operator and the trace inequality. 
-\begin{definition}[Trace]\label{def:trace}
-    Let $\Omega\subset\R^n$ be a bounded, Lipschitz domain. The \emph{trace operator} $\gamma_0$ is defined as 
+We start by defining the Dirichlet trace operator $\gamma_D$ on smooth functions and stating the trace inequality. 
+\begin{definition}[Dirichlet trace]\label{def:trace}
+    Let $\Omega\subset\R^d$ be a bounded, Lipschitz domain. The \emph{Dirichlet trace operator} $\gamma_D$ is defined on smooth functions as 
     \begin{tightalign}\label{eq:def-trace}
-        \gamma_0: \D(\bar\Omega) &\to C^\infty(\partial\Omega)\notag \\
-        u &\mapsto \gamma_0 u \coloneqq u|_{\partial\Omega}.
-        \end{tightalign}
+        \gamma_D: \D(\bar\Omega) &\to C(\partial\Omega)\notag \\
+        u &\mapsto \gamma_D u \coloneqq u|_{\partial\Omega}.
+    \end{tightalign}
 \end{definition}
-This trace is sometimes referred to as the \emph{Dirichlet} trace, as it is used to define Dirichlet boundary conditions. To be able to bound the images of the trace operator, we need a \emph{trace inequality}, which we state below. 
+To bound the images of $\gamma_D$ and extend it to Sobolev spaces by density, we need the \emph{trace inequality}. 
 \begin{theorem}[Trace inequality]\label{thm:trace-inequality}
-    Let $\Omega\subset\R^n$ be a bounded, Lipschitz domain, and let $\gamma_0$ be the trace operator defined in~\ref{eq:def-trace}. There exists $C>0$ such that 
+    Let $\Omega\subset\R^d$ be a bounded, Lipschitz domain, and let $\gamma_D$ be the Dirichlet trace operator defined in~\eqref{eq:def-trace}. There exists $C>0$ such that 
     \begin{equation}\label{eq:trace-inequality}
-        \| \gamma_0 f \|_{0,\partial\Omega} \leq C \| f \|_{1,\Omega} \qquad\forall f \in \mathcal D(\bar\Omega).
+        \| \gamma_D f \|_{0,\partial\Omega} \leq C \| f \|_{1,\Omega} \qquad\forall f \in \mathcal D(\bar\Omega).
     \end{equation}
 \end{theorem}
 
-In practice, we need $\gamma_0$ to be extended to a more general domain, which is justified via a trace theorem. The more general case of functions in $W^{m,p}$, i.e. with higher-order differentiability, is treated with Sobolev-Slobodeckij spaces, which is out of the scope of this course. Thus, we will restrict ourselves to the extension to $W^{1,p}$, which is studied in the trace theorem below.
+In practice, we need $\gamma_D$ extended to Sobolev spaces, which is justified via the trace theorem below (where fractional boundary spaces $W^{s-1/p,p}(\partial\Omega)$ are defined via Sobolev-Slobodeckij seminorms; see~\cite{adams2003sobolev}).
 \begin{theorem}[Trace theorem]\label{thm:trace-theorem}
-    Let $\Omega$ be a bounded and Lipschitz domain. Then, considering $1/p < s \leq 1$, there exists a continuous \emph{and surjective} extension of $\gamma_0$ given by $\gamma_0: W^{s,p}(\Omega) \to W^{s-1/p, p}(\partial\Omega)$. The image of the trace operator, $W^{s-1/p, p}(\partial\Omega)$, is called the \emph{trace space} associated to $W^{s,p}(\Omega)$.
+    Let $\Omega\subset\R^d$ be a bounded Lipschitz domain, $p\in (1,\infty)$, and $1/p < s \leq 1$. Then there exists a unique continuous \emph{and surjective} linear extension $\gamma_D: W^{s,p}(\Omega) \to W^{s-1/p, p}(\partial\Omega)$. The image space $W^{s-1/p, p}(\partial\Omega)$ is called the \emph{trace space} associated to $W^{s,p}(\Omega)$.
     \begin{proof}
-        We refer to~\cite{adams2003sobolev} for a complete proof. We will simply see how to extend $\gamma_0$ from smooth functions to a linear bounded operator from $H^1(\Omega)$ to $L^2(\partial\Omega)$. This result requires the density of $\mathcal D$ in $H^1$ and the trace inequality. Consider thus a Cauchy sequence $\{\varphi_i\}_i$ in $\mathcal D(\bar\Omega)$ converging to some $v$ in $H^1(\Omega)$. Using linearity and continuity, we get that for some pair of indexes $i,j$: 
+        We refer to~\cite{adams2003sobolev} for the full fractional-order proof and show here how to extend $\gamma_D$ from $\D(\bar\Omega)$ to a bounded linear operator from $H^1(\Omega)$ to $L^2(\partial\Omega)$. By density of $\mathcal D(\bar\Omega)$ in $H^1(\Omega)$, for any $v\in H^1(\Omega)$ choose a sequence $\{\varphi_i\}_i \subset \mathcal D(\bar\Omega)$ converging to $v$ in $H^1(\Omega)$. Using linearity and the trace inequality~\eqref{eq:trace-inequality}, for any indices $i,j$: 
         \begin{equation*}
-            \| \gamma_0 \varphi_i - \gamma_0 \varphi_j \|_{0,\partial\Omega} = \| \gamma_0 (\varphi_i - \varphi_j) \|_{0,\partial\Omega} \leq C \| \varphi_i - \varphi_j \|_{1,\Omega}.
+            \| \gamma_D \varphi_i - \gamma_D \varphi_j \|_{0,\partial\Omega} = \| \gamma_D (\varphi_i - \varphi_j) \|_{0,\partial\Omega} \leq C \| \varphi_i - \varphi_j \|_{1,\Omega}.
         \end{equation*}
-        This states that $\{ \gamma_0 \varphi_i \}_i $ is a Cauchy sequence in $L^2$, and thus has a limit $\xi$ in $L^2(\partial\Omega)$. Before setting $\xi$ as our extension, we need to check it is independent of the chosen sequence. This can be simply done by choosing another sequence such that $\{\tilde \varphi_i\}_i$ converges also to $v$. Then, it holds that 
+        Since $\{\varphi_i\}_i$ is Cauchy in $H^1(\Omega)$, $\{ \gamma_D \varphi_i \}_i$ is Cauchy in $L^2(\partial\Omega)$, and thus converges to a limit $\xi \in L^2(\partial\Omega)$. To verify that $\xi$ is independent of the chosen approximating sequence, let $\{\tilde \varphi_i\}_i \subset \D(\bar\Omega)$ also converge to $v$ in $H^1(\Omega)$. Then
         \begin{equation*}
-            \| \gamma_0 \tilde \varphi_i - \xi \| \leq \| \gamma_0(\tilde\varphi_i - \varphi_i) + \gamma_0 \varphi_i - \xi \| \leq \| \gamma_0(\tilde\varphi_i - \varphi_i) \| + \| \gamma\varphi_i - \xi \|.
+            \| \gamma_D \tilde \varphi_i - \xi \|_{0,\partial\Omega} \leq \| \gamma_D(\tilde\varphi_i - \varphi_i) \|_{0,\partial\Omega} + \| \gamma_D\varphi_i - \xi \|_{0,\partial\Omega} \leq C \|\tilde\varphi_i - \varphi_i\|_{1,\Omega} + \| \gamma_D\varphi_i - \xi \|_{0,\partial\Omega}.
         \end{equation*}
-        The second term goes to zero as we showed previously. For the first one, we use the trace inequality again to obtain 
-        \begin{equation*}
-            \| \gamma_0(\varphi_i - \tilde\varphi_i) \| \leq C \|\varphi_i - \tilde \varphi_i \|,
-        \end{equation*}
-        which concludes the proof. 
+        Both terms on the right tend to zero as $i\to\infty$ (since $\tilde\varphi_i \to v$ and $\varphi_i \to v$ in $H^1(\Omega)$), so setting $\gamma_D v \coloneqq \xi$ yields a well-defined bounded linear operator with $\|\gamma_D v\|_{0,\partial\Omega} \leq C\|v\|_{1,\Omega}$. 
     \end{proof}
 \end{theorem}
 
-We can now define the Sobolev spaces ``with boundary conditions'' via the kernel of the trace operator, and their corresponding dual spaces, which will be useful when dealing with weak formulations.
-\begin{definition}[Kernel of the trace operator]\label{def:sobolev-spaces-zerobc}
-    Let $\gamma_0: W^{s,p}(\Omega) \to W^{s-1/p, p}(\partial\Omega)$ be the trace operator extended as stated in the trace theorem~\ref{thm:trace-theorem}. We define the space $W_0^{s,p}$ as the kernel of the trace operator, i.e.
+We can now define the Sobolev spaces ``with homogeneous Dirichlet boundary conditions'' via the kernel of $\gamma_D$, along with their dual spaces.
+\begin{definition}[Kernel of the Dirichlet trace operator]\label{def:sobolev-spaces-zerobc}
+    Let $\gamma_D: W^{s,p}(\Omega) \to W^{s-1/p, p}(\partial\Omega)$ be the Dirichlet trace operator from Theorem~\ref{thm:trace-theorem}. We define $W_0^{s,p}(\Omega)$ as its kernel:
     \begin{equation}\label{eq:def-W0sp}
-        W_0^{s,p} \coloneqq \ker \gamma_0 = \{ u \in W^{s,p} \text{ and } \gamma_0 u = 0 \}.
+        W_0^{s,p}(\Omega) \coloneqq \ker \gamma_D = \{ u \in W^{s,p}(\Omega) : \gamma_D u = 0 \}.
     \end{equation}
-    In the case $s=1$ and $p=2$, we have
+    In the Hilbert case $s=1$ and $p=2$, we have
     \begin{equation*}
-        \gamma_0: H^1(\Omega)=W^{1,2}(\Omega)\to W^{1/2,2}(\partial\Omega) \eqqcolon H^{1/2}(\partial\Omega),
+        \gamma_D: H^1(\Omega)=W^{1,2}(\Omega)\to W^{1/2,2}(\partial\Omega) \eqqcolon H^{1/2}(\partial\Omega),
     \end{equation*}
-    whose kernel, i.e. the set of $H^1(\Omega)$ functions with zero boundary trace, is defined as
+    whose kernel (the space of $H^1(\Omega)$ functions with zero boundary trace) is denoted by
     \begin{equation}\label{def:H_0^1}
         H_0^1(\Omega) \coloneqq W_0^{1,2}(\Omega),
     \end{equation}
-    and whose dual space is 
+    with topological dual space
     \begin{equation}\label{def:H^-1}
         H^{-1}(\Omega) \coloneqq [H_0^1(\Omega)]'.
     \end{equation}
@@ -276,195 +267,187 @@ As stated above, the trace space associated to $H^1(\Omega)$ is
 \begin{equation}
     H^{1/2}(\partial\Omega) \coloneqq W^{1/2,2}(\partial\Omega),
 \end{equation}
-which is a particular case of the case $p=2$ in the trace theorem~\ref{thm:trace-theorem}, where the extension is 
-\begin{equation*}
-    \gamma_0: H^{s}(\Omega) \to H^{s-1/2}(\partial\Omega).
-\end{equation*}
-Moreover, the dual of this space is 
+which is a particular case of $p=2$ in Theorem~\ref{thm:trace-theorem}, where $\gamma_D: H^{s}(\Omega) \to H^{s-1/2}(\partial\Omega)$ for $1/2 < s \leq 1$, and its dual space is denoted by
 \begin{equation}
-    H^{-1/2}(\partial\Omega) = [H^{1/2}(\partial\Omega)]'.
+    H^{-1/2}(\partial\Omega) \coloneqq [H^{1/2}(\partial\Omega)]'.
 \end{equation}
-Having the trace operator at hand allows us to formally interpret the Dirichlet boundary conditions in a boundary value problem. Indeed, recalling the Poisson problem of finding $u\in H^1(\Omega)$ such that
+Having $\gamma_D$ at hand allows us to rigorously interpret Dirichlet boundary conditions in a boundary value problem. Indeed, recalling the Poisson problem of finding $u\in H^1(\Omega)$ such that
 \begin{equation*}
     \begin{aligned}
-        -\Delta u &= f &&\tin \Omega\\
-        \gamma_0 u &= g &&\ton \partial\Omega
+        -\Delta u &= f &&\tin \Omega,\\
+        \gamma_D u &= g &&\ton \partial\Omega,
     \end{aligned}
 \end{equation*}
-we can conclude two things. First, the Dirichlet condition $\gamma_0 u = g$ makes sense in $H^{1/2}(\partial\Omega)$ since $u\in H^1(\Omega)$, which is a necessary regularity requirement for the Laplacian to be well defined. Second, the Dirichlet condition $\gamma_0 u = g$ only makes sense when $g\in H^{1/2}(\partial\Omega)$, otherwise there does not exist a solution $u\in H^1(\Omega)$ of the boundary value problem, due to the surjectivity of the trace operator. % https://www.ltcc.ac.uk/media/london-taught-course-centre/documents/Applied-Computational-Methods---Notes-4.pdf
-\paragraph{The trace spaces} The trace space $H^{1/2}(\partial\Omega)$ has some nice properties, which we detail now. Its norm\footnote{Sobolev spaces of fractional order are a beast on their own. The rigorous definition can be given using either Fourier transforms or by using the Slobodeckij seminorm. Both are very cumbersome and seldom used.} is given by 
+we conclude two things: (i) the Dirichlet condition $\gamma_D u = g$ holds in $H^{1/2}(\partial\Omega)$ whenever $u\in H^1(\Omega)$, and (ii) a solution $u\in H^1(\Omega)$ can exist \emph{only} when $g\in H^{1/2}(\partial\Omega)$, due to the surjectivity of $\gamma_D : H^1(\Omega)\to H^{1/2}(\partial\Omega)$.
+
+\paragraph{The trace spaces} The trace space $H^{1/2}(\partial\Omega)$ can be equipped with the quotient norm\footnote{Sobolev spaces of fractional order can also be equipped with intrinsic norms defined via Fourier transforms or the Slobodeckij double-integral seminorm, which are equivalent to~\eqref{eq:norm-trace-1/2}.}
 \begin{equation}\label{eq:norm-trace-1/2}
-    \| u \|_{1/2,\partial\Omega} \coloneqq \inf\{\|U\|_{1,\Omega}: U \in H^1(\Omega) \text{ and } u = \gamma_0 U\},
+    \| u \|_{1/2,\partial\Omega} \coloneqq \inf\{\|U\|_{1,\Omega}: U \in H^1(\Omega) \text{ and } \gamma_D U = u\},
 \end{equation}
-which naturally yields the following continuity estimate for the trace operator: 
+which immediately yields unit-norm continuity for the Dirichlet trace operator: 
 \begin{equation}
-    \| \gamma_0 U\|_{1/2,\partial\Omega} \leq \| U \|_{1,\Omega} .
+    \| \gamma_D U\|_{1/2,\partial\Omega} \leq \| U \|_{1,\Omega} \qquad \forall U\in H^1(\Omega).
 \end{equation}
-The trace space $H^{1/2}$ can be seen as a quotient space derived from $H^1$, so it is also a Hilbert space. A natural question is what the inner product looks like. To do that, we consider for a given $u$ in $H^{1/2}(\partial\Omega)$, an element that yields the norm, i.e. $U$ in $H^1(\Omega)$ such that $\gamma_0 U = u$ and $\| u \|_{1/2,\partial\Omega} = \| U \|_{1,\Omega}$. In such a case, we can consider the following inner product: 
+Because $H_0^1(\Omega) = \ker\gamma_D$ is a closed subspace of the Hilbert space $H^1(\Omega)$, the orthogonal decomposition $H^1(\Omega) = H_0^1(\Omega) \oplus (H_0^1(\Omega))^\perp$ (Theorem~\ref{thm:orthogonal-decomposition}) identifies the quotient space $H^1(\Omega)/H_0^1(\Omega) \cong H^{1/2}(\partial\Omega)$ isometrically with $(H_0^1(\Omega))^\perp$. Specifically, for each $v\in H^{1/2}(\partial\Omega)$ there exists a unique minimum-norm extension $V\in (H_0^1(\Omega))^\perp \subset H^1(\Omega)$ (solving $-\Delta V + V = 0$ weakly in $\Omega$ with $\gamma_D V = v$) achieving $\|v\|_{1/2,\partial\Omega} = \|V\|_{1,\Omega}$, so $H^{1/2}(\partial\Omega)$ is a Hilbert space under the inner product
 \begin{equation}\label{eq:inner-product-trace-1/2}
     (v_1, v_2)_{1/2,\partial\Omega} \coloneqq (V_1, V_2)_{1,\Omega},
 \end{equation}
-where $V_i$ are the extension functions such that $\gamma_0 V_i = v_i$. Finally, it will be useful to know that $H_0^1(\Omega)$ (and indeed also $W_0^{s,p}$) can be defined as a closure in terms of the $H^1$ norm: 
+where $V_1, V_2 \in (H_0^1(\Omega))^\perp$ are the minimum-norm extensions of $v_1, v_2$. Finally, it is very useful to know that $H_0^1(\Omega)$ (and more generally $W_0^{s,p}(\Omega)$ for $p\in [1,\infty)$) coincides with the closure of compactly-supported smooth functions:
 \begin{equation}\label{eq:def-H01-closure}
-    H_0^1(\Omega) \coloneqq \overline{C_0^\infty(\Omega)}^{\|\cdot \|_{1,\Omega}}.
+    H_0^1(\Omega) = \overline{C_0^\infty(\Omega)}^{\|\cdot \|_{1,\Omega}}.
 \end{equation}
-More generally, this type of definition was originally used Sobolev spaces, and their distinction was not clear. On one hand, one defines the Sobolev space $W^{m,p}(\Omega)$ as the space of $L^p(\Omega)$ functions whose weak derivatives up to order $m$ are in $L^p(\Omega)$ as well. On the other hand, one can also define the space $H^{m,p}(\Omega)$ as
-$$ H^{m,p}(\Omega) \coloneqq \overline{C^\infty(\Omega)\cap W^{m,p}(\Omega)}^{\|\cdot \|_{W^{m,p}(\Omega)}}, $$
-    i.e. the closure of $C^\infty(\Omega)\cap W^{m,p}(\Omega)$ in the $W^{m,p}(\Omega)$ norm. It has been shown that both definitions coincide, in a result known as the Meyers-Serrin Theorem \cite{adams2003sobolev}\footnote{The original work is very short and a nice read. It is also notably unciteable. Here is the DOI: https://doi.org/10.1073/pnas.51.6.1055}.
+More generally, this type of closure definition was originally used for Sobolev spaces, and its equivalence with the weak-derivative definition was not initially obvious: on one hand, $W^{m,p}(\Omega)$ is the space of $L^p(\Omega)$ functions whose weak derivatives up to order $m$ lie in $L^p(\Omega)$; on the other hand, for $p\in [1,\infty)$ one can define
+$$ H^{m,p}(\Omega) \coloneqq \overline{C^\infty(\Omega)\cap W^{m,p}(\Omega)}^{\|\cdot \|_{W^{m,p}(\Omega)}}. $$
+Both definitions coincide on any open set $\Omega$ for $1\leq p < \infty$, a celebrated result known as the Meyers-Serrin theorem (``$H=W$'')~\cite{adams2003sobolev}\footnote{The original 1964 paper is two pages long and a wonderful read (DOI: \url{https://doi.org/10.1073/pnas.51.6.1055}).}.
 
 \paragraph{Normal and tangential traces}
-In a similar fashion to the Dirichlet trace, we need to define normal and tangential traces to extend the above notions to Neumann boundary conditions and to the $H(\dive)$ and $H(\curl)$ spaces, and to perform integration by parts in our future weak formulations.
+In a similar fashion to the Dirichlet trace $\gamma_D$, we need to define normal and tangential traces to handle Neumann boundary conditions and the spaces $H(\dive;\Omega)$ and $H(\curl;\Omega)$, and to perform integration by parts in weak formulations.
 
 All integration by parts formulas stem from the divergence theorem, which we state below.
 \begin{theorem}[Divergence theorem]\label{thm:divergence}
-    Consider a bounded Lipschitz domain $\Omega$ in $\R^{d=2,3}$ and consider a vector field $\vec F:\R^n \to \R^n$ in $[C^1(\bar\Omega)]^d$. Then it holds that
+    Consider a bounded Lipschitz domain $\Omega\subset\R^d$ and a vector field $\vec F\in [C^1(\bar\Omega)]^d$. Then it holds that
     \begin{equation*}
         \int_\Omega \dive \vec F\,dx = \int_{\partial\Omega}\vec F\cdot \vec n\,ds,
     \end{equation*}
-    where $\vec n$ is the outwards normal vector, $dx$ is the volume measure and $ds$ is the surface measure.
+    where $\vec n$ is the outward unit normal vector on $\partial\Omega$, $dx$ is the volume measure and $ds$ is the surface measure.
 \end{theorem}
-The relevant formulas are the following: 
+The relevant integration by parts formulas are:
 \begin{itemize}
-    \item If $\xi$ in $C^1(\bar\Omega)$ and $\vec u$ in $[C^1(\bar\Omega)]^d$:
+    \item If $\xi\in C^1(\bar\Omega)$ and $\vec u\in [C^1(\bar\Omega)]^d$:
     \begin{equation}
-        \int_\Omega (\dive \vec u) \xi\,dx = -\int_\Omega\vec u\cdot \grad \xi\,dx + \int_{\partial\Omega} \vec u \cdot \vec n \xi\,ds.
+        \int_\Omega (\dive \vec u) \xi\,dx = -\int_\Omega\vec u\cdot \grad \xi\,dx + \int_{\partial\Omega} (\vec u \cdot \vec n) \xi\,ds.
     \end{equation}
-    \item (Green's (first) identity)\footnote{See~\cite{monk2003finite} for the second one. It is useful to derive Boundary Element (BEM) methods.} If $\xi$ in $C^1(\bar\Omega)$ and $p$ in $C^2(\bar\Omega)$:
+    \item (Green's first identity)\footnote{See~\cite{monk2003finite} for Green's second identity, which is useful to derive Boundary Element Methods (BEM).} If $\xi\in C^1(\bar\Omega)$ and $p\in C^2(\bar\Omega)$:
     \begin{equation}
         -\int_\Omega (\Delta p) \xi\,dx = \int_\Omega\grad p\cdot \grad \xi\,dx - \int_{\partial\Omega}\left(\grad p\cdot \vec n\right)\xi\,ds.
     \end{equation}
-    \item Consider $\vec u,\vec \phi$ in $[C^1(\bar\Omega)]^d$: 
+    \item If $d=3$ and $\vec u,\vec \phi\in [C^1(\bar\Omega)]^3$: 
     \begin{equation}
         \int_\Omega (\curl \vec u) \cdot \vec\phi\,dx = \int_\Omega \vec u \cdot (\curl \vec \phi)\,dx  + \int_{\partial\Omega}(\vec n\times \vec u)\cdot \vec\phi\,ds.
     \end{equation}
 \end{itemize}
 
-\paragraph{\texorpdfstring{$H(\dive)$ and the normal trace}{H(div) and the normal trace}} In this space, we have a first simple density result: 
+\paragraph{\texorpdfstring{$H(\dive)$ and the normal trace}{H(div) and the normal trace}} In this space, we have a first density result: 
 \begin{theorem}\label{thm:def-Hdiv-closure}
-Consider a bounded and Lipschitz domain $\Omega$ in $\R^n$, then $H(\dive;\Omega)$ is the closure of $[C(\bar\Omega)]^d$ in the $H(\dive)$ norm.
+Consider a bounded Lipschitz domain $\Omega\subset\R^d$. Then $H(\dive;\Omega)$ is the closure of $[C^\infty(\bar\Omega)]^d$ in the $H(\dive;\Omega)$ norm.
 \begin{proof}
-We only present a sketch of the proof, which is covered in more detail in~\cite[Theorem 3.22]{monk2003finite}. The main idea is to show that the orthogonal complement of $[C(\bar\Omega)]^d$ in $H(\dive;\Omega)$ is the trivial one. Then, one uses the fact that the orthogonality condition 
+We only present a sketch of the proof, which is covered in detail in~\cite[Theorem 3.22]{monk2003finite}. The main idea is to show that the orthogonal complement of $[C^\infty(\bar\Omega)]^d$ in $H(\dive;\Omega)$ is trivial. If $\vec u\in H(\dive;\Omega)$ satisfies the orthogonality condition
 \begin{equation*}
-    (\vec u, \vec \phi) + (\dive \vec u, \dive \vec \phi) = 0
+    (\vec u, \vec \phi)_{0,\Omega} + (\dive \vec u, \dive \vec \phi)_{0,\Omega} = 0 \qquad \forall \vec\phi\in [C^\infty(\bar\Omega)]^d,
 \end{equation*}
-for all $\vec\phi$ in $[C(\Omega)]^d$ implies that $\grad \dive\vec u = \vec u$ is in $L^2$, and thus $\dive \vec u$ is in $H^1$. An adequate extension to all $\R^n$ and a density argument concludes the proof.
+testing first against $\vec\phi\in [C_0^\infty(\Omega)]^d$ implies distributionally that $\grad(\dive\vec u) = \vec u \in [L^2(\Omega)]^d$, so $\dive \vec u\in H^1(\Omega)$. Extending $\dive\vec u$ to $H^1(\R^d)$ and integrating by parts against smooth functions on $\R^d$ shows $\dive\vec u \in H_0^1(\Omega)$, whence $\vec u = \vec 0$.
 \end{proof}
 \end{theorem}
-\begin{definition}[Normal trace]\label{def:normal-trace}
-    The normal trace operator $\gamma_N$ for a smooth, vector-valued function $\vec v$ is defined as 
+\begin{definition}[Normal (Neumann) trace]\label{def:normal-trace}
+    The \emph{normal trace operator} $\gamma_N$ for a smooth vector field $\vec v\in [C^\infty(\bar\Omega)]^d$ is defined as 
     \begin{equation}\label{eq:def-normal-trace}
-        \gamma_N \vec v = \vec v|_{\partial\Omega} \cdot n,
+        \gamma_N \vec v \coloneqq \vec v|_{\partial\Omega} \cdot \vec n,
     \end{equation}
-    where $\vec n $ is the outwards normal vector. This can be extended up to functions in $H(\dive)$ as stated in the following theorem.
+    where $\vec n$ is the outward unit normal vector. For a sufficiently smooth scalar field $u$, its Neumann trace (normal derivative) is accordingly $\gamma_N(\grad u) = \grad u|_{\partial\Omega}\cdot\vec n$. The operator $\gamma_N$ extends to $H(\dive;\Omega)$ as follows.
 \end{definition}
 \begin{theorem}[Normal trace theorem]\label{thm:normal-trace}
-Consider a bounded Lipschitz domain $\Omega$ in $\R^n$ with outwards unit normal $\vec n$. Then, the mapping $\gamma_N$ can be extended to a continuous linear map $\gamma_N: H(\dive; \Omega) \to H^{-1/2}(\partial\Omega)$, and the following integration by parts formula holds: 
+Consider a bounded Lipschitz domain $\Omega\subset\R^d$ with outward unit normal $\vec n$. Then $\gamma_N$ extends uniquely to a continuous \emph{and surjective} linear operator $\gamma_N: H(\dive; \Omega) \to H^{-1/2}(\partial\Omega)$, and the following integration by parts formula holds: 
 \begin{equation}\label{eq:ibp-normal-trace}
-    \langle \gamma_N \vec v, \phi \rangle_{-1/2, 1/2} = (\vec v, \grad \phi) + (\dive \vec v, \phi) \qquad \forall \vec v\in H(\dive;\Omega), \phi \in H^1(\Omega).
+    \langle \gamma_N \vec v, \gamma_D \phi \rangle_{-1/2, 1/2} = (\vec v, \grad \phi)_{0,\Omega} + (\dive \vec v, \phi)_{0,\Omega} \qquad \forall \vec v\in H(\dive;\Omega),\; \forall \phi \in H^1(\Omega).
 \end{equation}
 \begin{proof}
-First, we note that the integration by parts formula, which holds for $C^\infty$ functions initially, can be extended by density to functions $\phi$ in $H^1(\Omega)$:
+For $\vec v \in [C^\infty(\bar\Omega)]^d$, the classical integration by parts formula extends by density of $C^\infty(\bar\Omega)$ in $H^1(\Omega)$ to all $\phi \in H^1(\Omega)$:
 \begin{equation*}
-    \langle \vec v\cdot \vec n, \phi \rangle = (\vec v, \grad \phi) + (\dive \vec v, \phi) \qquad \forall \vec v\in H(\dive;\Omega), \phi \in H^1(\Omega).
+    \int_{\partial\Omega} (\vec v\cdot \vec n)\,\gamma_D\phi\,ds = (\vec v, \grad \phi)_{0,\Omega} + (\dive \vec v, \phi)_{0,\Omega} \qquad \forall \phi \in H^1(\Omega).
 \end{equation*}
-Cauchy-Schwartz further yields
+Note that the right-hand side vanishes whenever $\phi\in H_0^1(\Omega) = \ker\gamma_D$, so for any $\mu \in H^{1/2}(\partial\Omega)$ (using the surjectivity of $\gamma_D: H^1(\Omega)\to H^{1/2}(\partial\Omega)$) we may take any $\phi\in H^1(\Omega)$ with $\gamma_D\phi = \mu$ and apply Cauchy-Schwarz to get
 \begin{equation*}
-    |\langle \vec v\cdot \vec n, \phi\rangle | \leq \| \vec v \|_{\dive} \| \phi \|_1.
+    \left|\int_{\partial\Omega} (\vec v\cdot \vec n)\,\mu\,ds\right| \leq \| \vec v \|_{\dive} \| \phi \|_{1,\Omega}.
 \end{equation*}
-In particular, using the surjectivity of the Dirichlet trace, we get that for all $\mu$ in $H^{1/2}(\partial\Omega)$ it also holds that
+Taking the infimum over all $\phi\in H^1(\Omega)$ such that $\gamma_D\phi = \mu$ and recalling~\eqref{eq:norm-trace-1/2} yields
 \begin{equation*}
-    |\langle \vec v\cdot \vec n, \mu\rangle | \leq \| \vec v \|_{\dive} \| \mu \|_{1/2},
+    \left|\int_{\partial\Omega} (\vec v\cdot \vec n)\,\mu\,ds\right| \leq \| \vec v \|_{\dive} \| \mu \|_{1/2,\partial\Omega} \implies \| \gamma_N \vec v \|_{-1/2,\partial\Omega} \leq \| \vec v\|_{\dive}.
 \end{equation*}
-which naturally yields
+Thus $\gamma_N$ is a bounded linear map from $[C^\infty(\bar\Omega)]^d$ (equipped with $\|\cdot\|_{\dive}$) into $H^{-1/2}(\partial\Omega)$, and by Theorem~\ref{thm:def-Hdiv-closure} it extends uniquely by density to $H(\dive;\Omega)$ while preserving~\eqref{eq:ibp-normal-trace}. To prove surjectivity, fix $\eta \in H^{-1/2}(\partial\Omega)$ and consider the variational problem (well-posed by the Lax-Milgram lemma in Chapter~\ref{chapter:weak-forms-galerkin}): find $\phi \in H^1(\Omega)$ such that
 \begin{equation*}
-    \| \vec v \cdot \vec n\|_{-1/2} \leq \| \vec v\|_{\dive}.
+    (\grad \phi, \grad \psi)_{0,\Omega} + (\phi, \psi)_{0,\Omega} = \langle \eta, \gamma_D \psi \rangle_{-1/2,1/2} \qquad\forall \psi \in H^1(\Omega).
 \end{equation*}
-This all implies that $\gamma_N$ is a bounded linear map from $[C(\bar\Omega)]^d$ to $H^{-1/2}(\partial\Omega)$, meaning that it can be extended by density to be defined in $H(\dive;\Omega)$ as well. We are only missing the surjectivity, for which we consider a generic function $\eta$ in $H^{-1/2}(\partial\Omega)$, and define the following problem: Find $\phi$ in $H^1(\Omega)$ such that
+Testing against $\psi_0 \in H_0^1(\Omega)$ gives
 \begin{equation*}
-    (\grad \phi, \grad \psi) + (\phi, \psi) = \langle \eta, \gamma_0 \psi \rangle_{-1/2,1/2} \qquad\forall \psi \in H^1(\Omega).
+    (\grad \phi, \grad \psi_0)_{0,\Omega} + (\phi, \psi_0)_{0,\Omega} = 0 \qquad\forall \psi_0 \in H_0^1(\Omega),
 \end{equation*}
-This in particular implies that 
-\begin{equation*}
-    (\grad \phi, \grad \psi_0) + (\phi, \psi_0) = 0 \qquad\forall \psi_0 \in H_0^1(\Omega),
-\end{equation*}
-so that, as in the previous proof, $-\dive \grad \phi = \phi$ distributionally and thus $\vec v \coloneqq \grad \phi$ is the $H(\dive;\Omega)$ function we were looking for.
+which means distributionally that $\dive(\grad \phi) = \phi \in L^2(\Omega)$. Setting $\vec v \coloneqq \grad \phi \in [L^2(\Omega)]^d$, we therefore have $\dive\vec v = \phi \in L^2(\Omega)$, so $\vec v \in H(\dive;\Omega)$, and comparing with~\eqref{eq:ibp-normal-trace} gives $\langle \gamma_N \vec v, \gamma_D\psi\rangle_{-1/2,1/2} = \langle \eta, \gamma_D\psi\rangle_{-1/2,1/2}$ for all $\psi\in H^1(\Omega)$, i.e. $\gamma_N \vec v = \eta$.
 \end{proof}
 \end{theorem}
-Finally, we will use the space of functions with null normal trace, so that we initially define
+Finally, we define the subspace of $H(\dive;\Omega)$ functions with vanishing normal trace via closure:
 \begin{equation}\label{eq:def-H0div-closure}
-H_0(\dive, \Omega) \coloneqq \overline{[C_0^\infty(\Omega)]^d}^{\|\cdot \|_{\dive}},
+H_0(\dive; \Omega) \coloneqq \overline{[C_0^\infty(\Omega)]^d}^{\|\cdot \|_{\dive}}.
 \end{equation}
-i.e. the closure in the $\dive$ norm. The following result makes all the trouble worth it. 
+The following result shows that this closure coincides with $\ker\gamma_N$. 
 \begin{theorem}
-Consider a bounded Lipschitz domain $\Omega$ in $\R^n$. Then: 
+Consider a bounded Lipschitz domain $\Omega\subset\R^d$. Then: 
 \begin{equation}\label{def-H0div-kernel}
 H_0(\dive;\Omega) = \{\vec v\in H(\dive;\Omega): \gamma_N \vec v = 0 \}.
 \end{equation}
 \begin{proof}
-    The proof is done through the orthogonal complement. All techniques have been already shown here, so we simply refer the interested reader to~\cite[Thm 3.25]{monk2003finite}.
+    The proof uses an orthogonal-complement argument; see~\cite[Theorem 3.25]{monk2003finite}.
 \end{proof}
 \end{theorem}
 
-\paragraph{\texorpdfstring{$H(\curl)$ and the tangential traces}{H(curl) and the tangential traces}} In the proofs involving $H(\dive)$, we heavily used the fact that the $\grad$ and $\dive$ are the transpose of one another. This is not the case for the $\curl$ operator, so the proofs for this case are notoriously more complicated. Instead, it will suffice to state the relevant results:
+\paragraph{\texorpdfstring{$H(\curl)$ and the tangential traces}{H(curl) and the tangential traces}} In the proofs involving $H(\dive;\Omega)$, we heavily used that $-\grad$ and $\dive$ are formal adjoints of one another. For the $\curl$ operator in $\R^3$, $\curl$ is formally self-adjoint and has an infinite-dimensional kernel ($\grad H^1(\Omega)$), making its trace theory more intricate. For a bounded Lipschitz domain $\Omega\subset\R^3$, it suffices to state the relevant results:
 \begin{itemize}
-    \item As with the previous spaces, one can define $H_0(\curl,\Omega)$ by density with the appropriate norm:
+    \item One defines $H_0(\curl;\Omega)$ by closure in the $H(\curl;\Omega)$ norm:
     \begin{equation}\label{eq:def-Hcurl-density}
-        H_0(\curl, \Omega) \coloneqq \overline{[C_0^\infty(\Omega)]^d}^{\|\cdot\|_{H(\curl)}}.
+        H_0(\curl; \Omega) \coloneqq \overline{[C_0^\infty(\Omega)]^3}^{\|\cdot\|_{H(\curl)}}.
     \end{equation}
-    \item For a bounded Lipschitz domain $\Omega$ it holds that, if $\vec u$ in $H(\curl;\Omega)$ is such that
+    \item If $\vec u\in H(\curl;\Omega)$ satisfies
     \begin{equation*}
-        (\curl \vec u, \vec \phi) - ( \vec u, \curl \vec \phi) = 0
+        (\curl \vec u, \vec \phi)_{0,\Omega} - ( \vec u, \curl \vec \phi)_{0,\Omega} = 0 \qquad \forall \vec \phi \in [C^\infty(\bar\Omega)]^3,
     \end{equation*}
-    for all $\vec \phi$ in $[C^\infty(\bar\Omega)]^3$, then $\vec u\in H_0(\curl;\Omega)$.
-    \item The trace operators here are two: 
+    then $\vec u\in H_0(\curl;\Omega)$.
+    \item There are two tangential trace operators on smooth vector fields: 
     \begin{tightalign}
-        \gamma_t \vec v &= \vec n \times \vec v, \\
-        \gamma_T \vec v &= (\vec n \times \vec v) \times \vec n. 
+        \gamma_t \vec v &= \vec n \times \vec v|_{\partial\Omega}, \\
+        \gamma_T \vec v &= (\vec n \times \vec v|_{\partial\Omega}) \times \vec n. 
     \end{tightalign}
-    \item Characterizing $\gamma_T$ is out of scope in this course. 
-    \item The following theorems:
+    \item Characterizing the exact trace space of $\gamma_t$ and $\gamma_T$ is out of the scope of this course (see~\cite{monk2003finite}), but the following basic properties hold:
     \begin{theorem}\label{thm:curl-identity-H0}
-        For a bounded Lipschitz domain $\Omega\subset\R^n$ it holds that the extension
+        For a bounded Lipschitz domain $\Omega\subset\R^3$, $\gamma_t$ extends to a bounded linear operator
         \begin{equation}
-            \gamma_t: H(\curl;\Omega) \to H^{-1/2}(\partial\Omega)
+            \gamma_t: H(\curl;\Omega) \to [H^{-1/2}(\partial\Omega)]^3
         \end{equation}
-        is bounded and linear, with the following integration by parts formula: 
+        satisfying the integration by parts formula
         \begin{equation}
-            (\curl \vec v, \vec\phi) - (\vec v, \curl\vec \phi) = \langle \gamma_t \vec v, \vec \phi\rangle \qquad\forall \vec v \in H(\curl;\Omega), \vec\phi \in \vec H^1(\Omega).
+            (\curl \vec v, \vec\phi)_{0,\Omega} - (\vec v, \curl\vec \phi)_{0,\Omega} = \langle \gamma_t \vec v, \gamma_D\vec \phi\rangle_{-1/2,1/2} \qquad\forall \vec v \in H(\curl;\Omega),\; \forall \vec\phi \in \vec H^1(\Omega).
         \end{equation}
     \end{theorem}
-    The operator $\gamma_t$ is not surjective, simply because it is the limit of tangential vectors which will never have a normal component (at least intuitively). 
+    Note that $\gamma_t : H(\curl;\Omega)\to [H^{-1/2}(\partial\Omega)]^3$ is \emph{not} surjective onto $[H^{-1/2}(\partial\Omega)]^3$, intuitively because $\vec n\times \vec v$ is purely tangential and satisfies an additional surface-divergence constraint.
     \begin{theorem}\label{thm:H0curl-characterization-gammat}
-        Consider a bounded Lipschitz domain $\Omega$. Then, 
+        For a bounded Lipschitz domain $\Omega\subset\R^3$, 
         \begin{equation}
             H_0(\curl;\Omega) = \{ \vec v \in H(\curl;\Omega): \gamma_t \vec v = \vec 0\}.
         \end{equation}
     \end{theorem}
     \begin{theorem}\label{thm:density-C-Hcurl}
-        For a bounded Lipschitz domain $\Omega$, it holds that $[C(\bar\Omega)]^3$ is dense in $H(\curl;\Omega)$.
+        For a bounded Lipschitz domain $\Omega\subset\R^3$, $[C^\infty(\bar\Omega)]^3$ is dense in $H(\curl;\Omega)$.
     \end{theorem}
 \end{itemize}
 
 \example{
-One interesting context in which these trace operators show up is when considering normal or tangential boundary conditions. As we will see, one typically requires boundary information on all components of the solution on the boundary, but how this is done is highly context dependent. One nice example are \emph{slip} boundary conditions in fluid dynamics, where only the normal component of the fluid velocity is required to be 0: 
+One interesting context in which these trace operators show up is when considering normal or tangential boundary conditions. As we will see, one typically requires boundary information on all components of a vector field on the boundary, and how this is split is context-dependent. A classical example is \emph{slip} boundary conditions in fluid dynamics, where only the normal component of the fluid velocity vanishes: 
 \begin{equation*}
     \vec u \cdot \vec n = 0.
 \end{equation*}
-This has to be complemented with conditions in the tangential direction. One possibility would be to prescribe some tangential velocity: 
+This has to be complemented with conditions in the tangential directions. One possibility is to prescribe a tangential velocity: 
 \begin{equation*}
     (\ten I - \vec n \otimes \vec n)\vec u = (\vec n \times \vec u) \times \vec n = \vec v_\tau,
 \end{equation*}
-but one can also look at the tangential components of the stress tensor, thus generating a "tangential" Neumann boundary condition: 
+or one can prescribe the tangential components of the traction vector $\ten\sigma(\vec u)\vec n$, yielding a ``tangential Neumann'' (navier-slip / free-slip) condition: 
 \begin{equation*}
-    (I - \vec n \otimes \vec n)[\sigma(\vec u)\vec n] = \vec g_\tau.
+    (\ten I - \vec n \otimes \vec n)[\ten\sigma(\vec u)\vec n] = \vec g_\tau.
 \end{equation*}\vspace{-20pt}
 }
 
 \section{Poincaré inequalities}\label{sec:poincare-inequalities}
-Using all of the previous definitions, we can finally look at actual problems and some first well-posedness results. For all of them, the Poincaré inequality will be fundamental.
+Using all of the previous definitions, we can finally prove the fundamental inequalities that guarantee coercivity of elliptic PDEs.
 
 \begin{lemma}[Poincaré inequality]\label{lemma:poincare-inequality}
-    Let $\Omega\subset \R^n$ be a bounded Lipschitz domain. Then, there exists $C>0$ such that
+    Let $\Omega\subset \R^d$ be a bounded Lipschitz domain. Then, there exists $C>0$ such that
     \begin{equation}\label{eq:poincare-inequality}
         \|u\|_{0,\Omega} \leq C\|\nabla u\|_{0,\Omega} \qquad \forall u\in H^1_0(\Omega).
     \end{equation}
@@ -473,64 +456,64 @@ Using all of the previous definitions, we can finally look at actual problems an
         \begin{equation*}
             \|\nabla v_n\|_{0,\Omega} < \frac{1}{n} \qquad \forall n\in \mathbb{N}.
         \end{equation*}
-        Then, as $(v_n)_n$ is bounded in the reflexive space $H^1(\Omega)$, there exists a weakly convergent subsequence $(v_{n_k})_k$ to some $v\in H^1(\Omega)$, which converges strongly in $L^2(\Omega)$ by the Rellich-Kondrachov theorem, and in particular, it converges in norm, that is,
+        Then, as $(v_n)_n$ is bounded in the reflexive space $H^1(\Omega)$, there exists a subsequence $(v_{n_k})_k$ converging weakly to some $v\in H^1(\Omega)$, which converges strongly in $L^2(\Omega)$ by the Rellich-Kondrachov theorem, and in particular converges in norm:
         \begin{equation*}
             \|v\|_{0,\Omega} = \lim_{k\to\infty} \underbrace{\|v_{n_k}\|_{0,\Omega}}_{=1} = 1.
         \end{equation*}
-        Given a vector field $\vec\phi = (\phi_1,\dots,\phi_d)\in (C_0^\infty(\Omega))^d$, we can show that for $w$ in $H_0^1$ the map $\varphi_{\vec{\phi}}:H^1(\Omega)\to\R$ given by $\varphi_{\vec{\phi}}(w) = (w, \nabla\cdot \vec \phi)$ is continuous:
+        Given a vector field $\vec\phi = (\phi_1,\dots,\phi_d)\in [C_0^\infty(\Omega)]^d$, the linear functional $\varphi_{\vec{\phi}}:H^1(\Omega)\to\R$ defined by $\varphi_{\vec{\phi}}(w) = (w, \nabla\cdot \vec \phi)_{0,\Omega}$ is bounded on $H^1(\Omega)$ (using integration by parts for $w\in H^1(\Omega)$ and compact support of $\vec\phi$):
         \begin{equation*}
-            |(w,\nabla\cdot\vec\phi)| = |-(\nabla w, \vec\phi)| \leq \|\nabla w\|_{0,\Omega}\|\vec\phi\|_{0,\Omega} \leq \|w\|_{1,\Omega}\|\vec\phi\|_{0,\Omega},
+            |(w,\nabla\cdot\vec\phi)_{0,\Omega}| = |-(\nabla w, \vec\phi)_{0,\Omega}| \leq \|\nabla w\|_{0,\Omega}\|\vec\phi\|_{0,\Omega} \leq \|w\|_{1,\Omega}\|\vec\phi\|_{0,\Omega},
         \end{equation*}
-        that is, $\varphi_{\vec{\phi}} \in (H^1(\Omega))'$. We note that for the subsequence $(v_{n_k})_k$ and for any $\vec\phi \in [C_0^\infty(\Omega)]^d$ we have 
+        that is, $\varphi_{\vec{\phi}} \in [H^1(\Omega)]'$. For the subsequence $(v_{n_k})_k$ and any $\vec\phi \in [C_0^\infty(\Omega)]^d$, we have
         \begin{equation*}
-            |(v_{n_k},\nabla\cdot\vec\phi)| \leq \|\nabla v_{n_k}\|_{0,\Omega}\|\vec\phi\|_{0,\Omega} < \frac{1}{n_k}\|\vec\phi\|_{0,\Omega}\overset{k\to\infty}{\longrightarrow} 0.
+            |(v_{n_k},\nabla\cdot\vec\phi)_{0,\Omega}| \leq \|\nabla v_{n_k}\|_{0,\Omega}\|\vec\phi\|_{0,\Omega} < \frac{1}{n_k}\|\vec\phi\|_{0,\Omega}\overset{k\to\infty}{\longrightarrow} 0.
         \end{equation*}
-        Since $v_{n_k} \rightharpoonup v$ weakly in $H^1(\Omega)$, we have that for any $\vec\phi \in (C_0^\infty(\Omega))^d$ it holds that
+        Since $v_{n_k} \rightharpoonup v$ weakly in $H^1(\Omega)$, it follows that for every $\vec\phi \in [C_0^\infty(\Omega)]^d$,
         \begin{equation*}
-            (\nabla v,\vec\phi) = -(v,\nabla\cdot\vec\phi) = -\varphi_{\vec{\phi}}(v) = -\lim_{k\to\infty} \varphi_{\vec{\phi}}(v_{n_k}) = -\lim_{k\to\infty} (v_{n_k},\nabla\cdot\vec\phi) = 0,
+            (\nabla v,\vec\phi)_{0,\Omega} = -(v,\nabla\cdot\vec\phi)_{0,\Omega} = -\varphi_{\vec{\phi}}(v) = -\lim_{k\to\infty} \varphi_{\vec{\phi}}(v_{n_k}) = -\lim_{k\to\infty} (v_{n_k},\nabla\cdot\vec\phi)_{0,\Omega} = 0,
         \end{equation*}
-        and thus $\nabla v = 0$. Since $\Omega$ is Lipschitz, it is connected, and by the generalized mean value theorem we can prove that $\nabla v = 0$ implies that $v=c$ almost everywhere for $c\in \mathbb{R}$. Now, consider $\vec\phi$ in $[C^\infty(\overline{\Omega})]^d$ and the functional $\psi_{\vec{\phi}}:H^1(\Omega)\to \mathbb{R}$ such that 
+        and thus $\nabla v = \vec 0$ a.e. in $\Omega$. On each connected component of $\Omega$ (and on all of $\Omega$ when $\Omega$ is connected), vanishing weak gradient implies $v=c$ almost everywhere for some constant $c\in \mathbb{R}$. Now, consider $\vec\phi\in [C^\infty(\overline{\Omega})]^d$ and the functional $\psi_{\vec{\phi}}:H^1(\Omega)\to \mathbb{R}$ defined by
         \begin{equation*}
-            \psi_{\vec{\phi}}(u) = \int_{\partial\Omega} \gamma_D u \vec\phi\cdot\vec n \mathrm{d}S,
-            \end{equation*}
-        which is linear and continuous due to the trace inequality. Weak convergence implies
-        \begin{equation*}
-            \psi_{\vec{\phi}}(v) = \lim_{k\to\infty} \psi_{\vec{\phi}}(v_{n_k}) = \lim_{k\to\infty} \int_{\partial\Omega} v_{n_k} \vec\phi\cdot\vec n \mathrm{d}S = 0,
+            \psi_{\vec{\phi}}(u) = \int_{\partial\Omega} (\gamma_D u)\, (\vec\phi\cdot\vec n)\, \mathrm{d}S,
         \end{equation*}
-        since  $v_{n_k}|_{\partial\Omega} = 0$. Now replacing $v=c$ we get
+        which is linear and continuous by the trace inequality~\eqref{eq:trace-inequality}. Weak convergence in $H^1(\Omega)$ implies
         \begin{equation*}
-            0 = \psi_{\vec{\phi}}(v) = \int_{\partial\Omega} v\vec\phi \cdot\vec n\mathrm{d}S = c\int_{\partial\Omega} \vec\phi\cdot\vec n \mathrm{d}S \qquad \forall \vec\phi \in [C^\infty(\overline\Omega)]^d,
+            \psi_{\vec{\phi}}(v) = \lim_{k\to\infty} \psi_{\vec{\phi}}(v_{n_k}) = \lim_{k\to\infty} \int_{\partial\Omega} v_{n_k} (\vec\phi\cdot\vec n)\, \mathrm{d}S = 0,
         \end{equation*}
-        and thus $c=0$, which is a contradiction since we assumed that $\|v\|_{0,\Omega}=1$. 
+        since $v_{n_k}\in C_0^\infty(\Omega)$. Substituting $v=c$ (and choosing e.g. $\vec\phi(\vec x) = \vec x$, for which $\int_{\partial\Omega}\vec x\cdot\vec n\,\mathrm{d}S = \int_\Omega \dive\vec x\,\mathrm{d}x = d|\Omega| > 0$) gives
+        \begin{equation*}
+            0 = \psi_{\vec{\phi}}(v) = c\int_{\partial\Omega} \vec\phi\cdot\vec n\, \mathrm{d}S \implies c = 0,
+        \end{equation*}
+        which contradicts $\|v\|_{0,\Omega}=1$. 
     \end{proof}
 \end{lemma}
 
-This proof can be modified to accomodate for boundary conditions holding only in some portion of the boundary $|\Gamma_D|>0$. We can further generalize this inequality for $u\in H^1(\Omega)$ by fixing the average of a function. 
+This proof adapts immediately to homogeneous Dirichlet conditions holding only on a portion of the boundary $\Gamma_D \subset \partial\Omega$ of positive surface measure $|\Gamma_D|>0$ (when $\Omega$ is connected). For functions without Dirichlet boundary conditions, we instead subtract the mean value:
 
 \begin{lemma}[Poincaré-Wirtinger inequality]\label{lemma:poincare-wirtinger-inequality}
-    Consider an open connected bounded domain $\Omega$ as previously. Then, if we define the volumetric average as $\bar u = \int_\Omega u\,dx$, then it holds that
+    Let $\Omega\subset\R^d$ be a bounded, connected, Lipschitz domain and $1\leq p < \infty$. Defining the volumetric average $\bar u \coloneqq \frac{1}{|\Omega|}\int_\Omega u\,dx$, there exists $C>0$ such that
     \begin{equation}\label{eq:poincare-wirtinger-inequality}
-        \| u - \bar u \|_{L^p(\Omega)} \leq C \| \grad u \|_{L^p(\Omega)}.
+        \| u - \bar u \|_{L^p(\Omega)} \leq C \| \grad u \|_{L^p(\Omega)} \qquad \forall u\in W^{1,p}(\Omega).
     \end{equation}
     \begin{proof}
-        The proof has been taken from~\cite{evans2022partial}. By contradiction, we assume that there exists a sequence of functions $(u_k)_k$ in $W^{1,p}(\Omega)$ such that
+        Following~\cite{evans2022partial}, assume by contradiction that for every $k\in\N$ there exists $u_k \in W^{1,p}(\Omega)$ such that
         \begin{equation*}
-            \| u_k - \bar u_k \|_p > k \| \grad u_k \|_p.
+            \| u_k - \bar u_k \|_{L^p(\Omega)} > k \| \grad u_k \|_{L^p(\Omega)}.
         \end{equation*}
-        We can renormalize the sequence by setting
+        Renormalize by setting
         \begin{equation*}
-            v_k = \frac{u_k - \bar u_k}{\|u_k - \bar u_k\|_p},
+            v_k \coloneqq \frac{u_k - \bar u_k}{\|u_k - \bar u_k\|_{L^p(\Omega)}},
         \end{equation*}
-        so that $ \bar v_k = 0$ and $\| v_k \| = 1$. Our hypothesis yields
+        so that $\bar v_k = 0$ and $\| v_k \|_{L^p(\Omega)} = 1$. Our hypothesis yields
         \begin{equation*}
-            \| \grad v_k \|_p = \| \|u_k - \bar u_k\|_p^{-1} \grad (u_k - \bar u_k) \|_p < \frac 1 k,
+            \| \grad v_k \|_{L^p(\Omega)} = \frac{\|\grad u_k\|_{L^p(\Omega)}}{\|u_k - \bar u_k\|_{L^p(\Omega)}} < \frac{1}{k},
         \end{equation*}
-        which in particular means that $(v_k)_k$ is a bounded sequence in $W^{1,p}(\Omega)$. This means that $(v_k)_k$ has a weakly convergent sequence in $W^{1,p}(\Omega)$, and as this space is compactly embedded in $L^p(\Omega)$ (Rellich-Kondrachov), then there exists an element $v$ in $L^p(\Omega)$ such that, possibly up to a subsequence, $v_{k_j} \to v$. This implies that $\bar v=0$ and $\|v\|_p=1$. Using the bound on $\grad v_k$, one can also show that for smooth functions $\phi$, 
+        so $(v_k)_k$ is bounded in $W^{1,p}(\Omega)$. By the Rellich-Kondrachov compact embedding $W^{1,p}(\Omega)\hookrightarrow L^p(\Omega)$, there exist a subsequence $(v_{k_j})_j$ and a function $v\in L^p(\Omega)$ such that $v_{k_j} \to v$ strongly in $L^p(\Omega)$. Passing to the limit gives $\bar v=0$ and $\|v\|_{L^p(\Omega)}=1$. Moreover, for every $\phi\in C_0^\infty(\Omega)$ and $i\in\{1,\dots,d\}$,
         \begin{equation*}
-            \int_\Omega v \partial_i \phi\,dx = \lim_k \int v_k \partial_i \phi\,dx = - \lim_k \int_\Omega \partial_i v_k \phi = 0.
+            \int_\Omega v\, \partial_i \phi\,dx = \lim_{j\to\infty} \int_\Omega v_{k_j} \partial_i \phi\,dx = - \lim_{j\to\infty} \int_\Omega (\partial_i v_{k_j}) \phi\,dx = 0,
         \end{equation*}
-        This establishes that $\grad v=0$, which implies that $v$ is constant (it is not trivial to check that null weak derivatives implies being a constant), and the null average condition yields that $v=0$. This contradicts the initial hypothesis. 
+        since $\|\grad v_{k_j}\|_{L^p(\Omega)} < 1/k_j \to 0$. Thus $v\in W^{1,p}(\Omega)$ with $\grad v=\vec 0$, and connectedness of $\Omega$ implies that $v$ is constant a.e. in $\Omega$. The zero-average condition $\bar v = 0$ then forces $v=0$, contradicting $\|v\|_{L^p(\Omega)}=1$. 
     \end{proof}
 \end{lemma}
 
-Probably the most important consequence of this is that the semi-norm given by $| x | \coloneqq \|\grad x\|_{0,\Omega}$, sometimes referred to as the $H_0^1$ semi-norm, is equivalent to the $H^1$ norm in the following cases: (i) homogeneous Dirichlet boundary conditions, (ii) homogeneous Neumann boundary conditions, and (iii) mixed homogeneous Dirichlet and Neumann boundary conditions. Verifying this is a simple but fundamental exercise.
+Probably the most important consequence of these inequalities is that the $H^1$ seminorm $| u |_{1,\Omega} \coloneqq \|\grad u\|_{0,\Omega}$ is a full norm equivalent to $\|\cdot\|_{1,\Omega}$ on the closed subspaces of $H^1(\Omega)$ associated with: (i) homogeneous Dirichlet boundary conditions ($H_0^1(\Omega)$), (ii) mixed homogeneous Dirichlet conditions on $\Gamma_D\subset\partial\Omega$ with $|\Gamma_D|>0$ ($H_{\Gamma_D}^1(\Omega)$), and (iii) zero-average functions $\{u\in H^1(\Omega): \int_\Omega u\,dx = 0\}$ (used for pure Neumann problems). Verifying this is a simple but fundamental exercise.

@@ -1,11 +1,11 @@
 Our analysis so far has focused on stationary problems. We now turn our attention to the more general case of time-dependent problems, where the solution $u(t,x)$ evolves over a time interval $[0,T]$. The inclusion of a time derivative fundamentally alters the nature of the governing equations, leading to a rich classification of physical behaviors. 
 
-This chapter introduces framework for analyzing such evolution problems. We begin by distinguishing between two primary classes of time-dependent systems based on their energy behavior: \emph{parabolic} systems, which are dissipative and model processes like heat diffusion, and \emph{hyperbolic} systems, which are conservative and describe wave propagation.
+This chapter introduces the framework for analyzing such evolution problems. We begin by distinguishing between two primary classes of time-dependent systems based on their energy behavior: \emph{parabolic} systems, which are dissipative and model processes like heat diffusion, and \emph{hyperbolic} systems, which are conservative and describe wave propagation.
 
-To rigorously formulate these problems, we must extend our functional analysis toolkit to handle functions that map time to a function space. This leads naturally to the theory of \emph{Bochner spaces}, such as $L^2(0,T;V)$, which provide the proper setting for our analysis. With this machinery in place, we will establish the well-posedness of parabolic problems using the powerful \emph{Faedo-Galerkin method}. This constructive proof serves as the foundation for the numerical discretization strategy known as the \emph{method of lines}, where we first discretize in space to obtain a large system of ordinary differential equations, and then apply a subsequent time-stepping scheme to obtain a fully-discrete solution. This chapter follows the presentations from~\cite{thomee2007galerkin,quarteroni2008numerical}.
+To rigorously formulate these problems, we must extend our functional analysis toolkit to handle functions that map time into a function space. This leads naturally to the theory of \emph{Bochner spaces}, such as $L^2(0,T;V)$, which provide the proper setting for our analysis. With this machinery in place, we will establish the well-posedness of parabolic problems using the \emph{Faedo-Galerkin method}. This constructive proof serves as the foundation for the numerical discretization strategy known as the \emph{method of lines}, where we first discretize in space to obtain a system of ordinary differential equations, and then apply a time-stepping scheme to obtain a fully discrete solution. This chapter follows the presentations from~\cite{thomee2007galerkin,quarteroni2008numerical}.
 
 \section{Parabolic and hyperbolic systems}\label{sec:parabolic-hyperbolic-systems}
-From now on, our time-dependent solutions are functions $V\ni u:[0,T]\times \Omega\to \R$. In this section, we consider $A:V\to V'$ an elliptic operator.
+From now on, our time-dependent solutions are functions $u:[0,T]\times \Omega\to \R$ such that $u(t,\cdot)\in V$ for a.e.\ $t\in [0,T]$. In this section, we consider an elliptic operator $A:V\to V'$.
 
 \begin{definition}[Parabolic and hyperbolic generic operators]\label{def:parabolic-hyperbolic-operators}
     Let $\partial_t$ and $\partial_{tt}$ represent the first and second order time derivative operators, respectively. Then, we say that
@@ -14,409 +14,308 @@ From now on, our time-dependent solutions are functions $V\ni u:[0,T]\times \Ome
         \partial_{tt} + A &\quad \text{is hyperbolic.}
     \end{tightalign*}
 \end{definition}
-The fundamental difference between parabolic and hyperbolic systems is the behaviour of their \emph{energy} $E(t)$. Let us formally derive this fact.
+The fundamental difference between parabolic and hyperbolic systems is the behavior of their \emph{energy} $E(t)$. Let us formally derive this fact.
 \begin{enumerate}
-    \item Parabolic systems: we can readily write the weak form of the parabolic equation $(\partial_t + A)u=0$ as
+    \item \emph{Parabolic systems}: we write the spatial weak form of the homogeneous parabolic equation $(\partial_t + A)u=0$ as
     \begin{equation}
-        (\partial_t u, v) + (Au, v) = 0 \qquad \forall v\in V.
+        (\partial_t u, v)_{0,\Omega} + \langle Au, v\rangle = 0 \qquad \forall v\in V.
     \end{equation}
-    We note that this weak formulation seems unbalanced as it is being tested only on the space variable. We will accept this for now, but see later on that it is indeed a good weak formulation for analyzing the problem using our knowledge of elliptic and Gårding operators. Since this is true for all $v\in V$, we can choose $v=u$, and we obtain
+    Notice that this weak formulation tests only in the spatial variable. We will justify this rigorously via Bochner spaces below. Choosing $v=u(t,\cdot)\in V$ at time $t$ yields
     \begin{equation*}
-        (\partial_t u, u) + (Au,u) = 0.
+        (\partial_t u, u)_{0,\Omega} + a(u,u) = 0,
     \end{equation*}
-    Note that $\partial_t(u^2) = 2u\dot{u}$, and thus we can write $(\partial_t u, u) = \int_\Omega u\dot{u} = \frac{1}{2}\int_\Omega \partial_t (u^2)$, which leads to
+    where $a(u,v) \coloneqq \langle Au, v\rangle$. Since $\partial_t(u^2) = 2u\dot{u}$, we have $(\partial_t u, u)_{0,\Omega} = \frac{1}{2}\frac{d}{dt}\int_\Omega u^2\,dx$, which leads to
     \begin{equation*}
-        \frac{1}{2}\int_\Omega \partial_t (u^2) + \underbrace{\int Au \cdot u}_{ \coloneqq  a(u,u)} = 0, 
+        \frac{1}{2}\frac{d}{dt}\int_\Omega u^2\,dx + a(u,u) = 0.
     \end{equation*}
-    and integrating in time in $[0,t]$ with $t\leq T$ we get
+    Integrating in time over $[0,t]$ for any $t\in (0,T]$ gives
     \begin{equation*}
-        \frac{1}{2} \int_\Omega (u(t)^2-u(0)^2)  + \int_0^T a(u,u)ds = 0,
+        \frac{1}{2} \int_\Omega u(t)^2\,dx - \frac{1}{2}\int_\Omega u(0)^2\,dx + \int_0^t a(u(s),u(s))\,ds = 0,
     \end{equation*}
-    where $u(0) = u(0,x)$ is a (fixed) initial condition. This implies that
-    \begin{equation*}
-        \frac{1}{2}\int_\Omega u(t)^2 =  \frac{1}{2} \int_\Omega u(0)^2 - \int_0^T a(u,u)ds.
-    \end{equation*}
-    Defining the energy as $E(t) \coloneqq \int_\Omega u(t)^2$, we get
+    where $u(0) = u(0,\cdot)$ is the initial condition. Defining the energy $E(t) \coloneqq \int_\Omega u(t)^2\,dx$, we obtain
     \begin{equation}
-        \frac{1}{2}E(t) = \frac{1}{2}E(0) - \int_0^T \underbrace{a(u,u)}_{\geq \alpha\|u\|^2>0} ds \implies \boxed{E(t) < E(0)}.
+        \frac{1}{2}E(t) = \frac{1}{2}E(0) - \int_0^t \underbrace{a(u(s),u(s))}_{\geq \alpha\|u(s)\|_V^2 \geq 0} ds \implies \boxed{E(t) \leq E(0)}
     \end{equation}
-    We observe that energy decreases from the initial condition in a parabolic system. Thus, parabolic systems are called \emph{dissipative}.
-    \item Hyperbolic systems: since we need a second-order time derivative, we note that $\partial_t(\dot{u}^2) = 2\dot{u}\ddot{u}$, and thus as before we can write
+    (with strict inequality $E(t) < E(0)$ whenever $u_0 \neq 0$ and $t > 0$). Because energy decreases monotonically from its initial value, parabolic systems are \emph{dissipative}.
+    \item \emph{Hyperbolic systems}: for the second-order equation $(\partial_{tt} + A)u = 0$, testing in space against $v\in V$ gives
     \begin{equation}
-        \int_\Omega \ddot{u}v + \int_\Omega A u\cdot v = 0 \qquad \forall v\in V.
+        (\ddot{u}, v)_{0,\Omega} + a(u, v) = 0 \qquad \forall v\in V.
     \end{equation}
-    Setting $v=\dot{u}$, we obtain
+    Setting $v=\dot{u}(t,\cdot)$ and noting $\partial_t(\dot{u}^2) = 2\dot{u}\ddot{u}$, we obtain
     \begin{equation}
-        \frac{1}{2}\int_\Omega \partial_t (\dot{u}^2) + \int_\Omega Au\cdot \dot{u} = 0 \qquad \forall v\in V.
+        \frac{1}{2}\frac{d}{dt}\int_\Omega \dot{u}^2\,dx + a(u, \dot{u}) = 0.
     \end{equation}
-    We now restrict ourselves to elliptic operators $A$ that can be written as $A=B^\top B$, such that $Au\cdot v = Bu\cdot Bv$. This way, we see that 
+    Restricting to symmetric elliptic forms $a(u,v) = (Bu, Bv)_{0,\Omega}$ (for instance, $A = -\Delta = B^* B$ with $B = \grad$), symmetry gives
     \begin{equation}
-        \partial_t (Bu)^2 = 2Bu \cdot B\dot{u} = 2Au\cdot \dot{u}.
+        \frac{d}{dt}\|Bu\|_{0,\Omega}^2 = 2(Bu, B\dot{u})_{0,\Omega} = 2a(u, \dot{u}).
     \end{equation}
-    As before, we integrate in time and get 
+    Integrating in time over $[0,t]$ yields
     \begin{equation}
-        \frac{1}{2} \int_\Omega \left[\dot{u}^2(t) + (Bu(t))^2\right] = \frac{1}{2} \int_\Omega \left[\dot{u}^2(0) + (Bu(0))^2\right].
+        \frac{1}{2} \int_\Omega \left[\dot{u}(t)^2 + |Bu(t)|^2\right]dx = \frac{1}{2} \int_\Omega \left[\dot{u}(0)^2 + |Bu(0)|^2\right]dx.
     \end{equation}
-    Now, setting the energy as $E(t)  \coloneqq  \int_\Omega \left[u(t)^2 + (Bu(t))^2\right]$, we conclude that $E(t) = E(0)$. Thus, hyperbolic systems are \emph{conservative}.
+    Defining the total (kinetic plus potential) energy $E(t) \coloneqq \frac{1}{2}\int_\Omega \left[\dot{u}(t)^2 + |Bu(t)|^2\right]dx$, we conclude that $\boxed{E(t) = E(0)}$ for all $t\in [0,T]$. Thus, hyperbolic systems are \emph{conservative}.
 \end{enumerate}
-Our generic, parabolic initial boundary value problem is given by
+Our generic parabolic initial-boundary value problem is given by
 \begin{equation}\label{eq:parabolic-IBVP}
     \begin{aligned}
-        \partial_t + Au &= f &&\quad \tin\Omega_T  \coloneqq  (0,T) \times \Omega\\
-        \hfill Bu &= g &&\quad \tin\Sigma_T  \coloneqq  (0,T) \times \partial\Omega\\
-        \hfill u(0,x)&= u_0(x) &&\quad \tin\Omega,
+        \partial_t u + Au &= f &&\quad \tin\Omega_T \coloneqq (0,T) \times \Omega,\\
+        Bu &= g &&\quad \ton\Sigma_T \coloneqq (0,T) \times \partial\Omega,\\
+        u(0,x)&= u_0(x) &&\quad \tin\Omega,
     \end{aligned}
 \end{equation}
-with $f,g:\Omega_T\to \R$ and $u_0:\Omega\to\R$. We can analyze how to deal with the time dependence of our system by introducing the \emph{Bochner integral}.
+with $f:\Omega_T\to \R$, $g:\Sigma_T\to\R$, and $u_0:\Omega\to\R$. To formalize time integration of Banach-space-valued maps $t \mapsto u(t)$, we introduce the \emph{Bochner integral}.
 
 \section{The Bochner integral}\label{sec:bochner}
-We seek to integrate functions $f:\R\to X$, where $X$ is a Banach space. To this end, we need to redefine our notion of simple functions. 
+We seek to integrate functions $f:I\to X$ on a measurable interval $I\subset\R$, where $X$ is a Banach space. 
 \begin{definition}[Bochner integral]\label{def:bochner-integral}
-    We seek to integrate functions  We extend the notion of simple functions introduced in~\ref{def:simple-functions} as
+    Extending the scalar simple functions of~\eqref{def:simple-functions}, a Banach-space-valued simple function has the form
     \begin{equation}
-        f^N(t) = \sum_{i=1}^N \lambda_i \phi_i(t),
+        f^N(t) = \sum_{i=1}^N \lambda_i 1_{S_i}(t),
     \end{equation}
-    where $\lambda_i \in X$ $\forall i\in\{1,\dots,N\}$, and $\phi_i(t)$ are indicator functions. If $I\subset \R$, then the time integral yields
+    where $\lambda_i \in X$ and $\{S_i\}_{i=1}^N$ are disjoint measurable subsets of $I$ of finite measure, with integral
     \begin{equation}
-        \int_I f^N(t) dt = \sum_{i=1}^N \lambda_i \int_I \phi_i(t) dt.
+        \int_I f^N(t)\, dt \coloneqq \sum_{i=1}^N \lambda_i |S_i \cap I|.
     \end{equation}
-    Here, if we have absolute convergence of the corresponding series, i.e. 
+    A function $f:I\to X$ is \emph{Bochner measurable} if there exists a sequence of simple functions $\{f^N\}_{N\in\N}$ such that $\|f^N(t) - f(t)\|_X \to 0$ for a.e.\ $t\in I$. If, in addition,
     \begin{equation}
-        \sum_{i=0}^{\infty} \|\lambda_i\|_X \int_I \phi_i(t)dt <\infty,
+        \lim_{N\to\infty} \int_I \|f^N(t) - f(t)\|_X\,dt = 0,
     \end{equation}
-    and if $f(t) = \sum_{i=1}^{\infty} \lambda_i \phi_i(t)$ for every $t$ where the series converges, then we say $f$ is \emph{Bochner integrable}, and
+    we say $f$ is \emph{Bochner integrable} on $I$, and define its \emph{Bochner integral} in $X$ by
     \begin{equation}
-        \int_0^T f(s)ds \coloneqq  \sum_{i=1}^\infty \lambda_i \int_0^T \phi_i(s)ds.
+        \int_I f(s)\,ds \coloneqq \lim_{N\to\infty} \int_I f^N(s)\,ds.
     \end{equation}    
 \end{definition}
-\begin{corollary}
-    If $f$ is Bochner integrable, then $|f|$ is Lebesgue integrable. 
+\begin{corollary}[Bochner's theorem]
+    A Bochner-measurable function $f:I\to X$ is Bochner integrable if and only if $t\mapsto \|f(t)\|_X$ is Lebesgue integrable, and in that case $\left\|\int_I f(s)\,ds\right\|_X \leq \int_I \|f(s)\|_X\,ds$. 
 \end{corollary}
 
-We now define the \emph{Bochner spaces} we will be using for our analysis:
+We now define the \emph{Bochner spaces} used in our analysis (for $1\leq p < \infty$, with the usual essential-supremum modification for $p=\infty$):
 \begin{tightalign}
-    L^p(0,T; X)  &\coloneqq  \left\{v:(0,T)\to X: v \text{ is Bochner integrable}, \int_0^T \|v\|_X^p ds <\infty \right\}\\
-    H^1(0,T; X)  &\coloneqq  \left\{v:(0,T)\to X: v\in L^2(0,T;X), \partial_t v\in L^2(0,T;X) \right\}.
+    L^p(0,T; X)  &\coloneqq  \left\{v:(0,T)\to X \text{ Bochner measurable}: \|v\|_{L^p(0,T;X)} \coloneqq \left(\int_0^T \|v(s)\|_X^p\, ds\right)^{1/p} <\infty \right\},\\
+    H^1(0,T; X)  &\coloneqq  \left\{v\in L^2(0,T;X): \partial_t v\in L^2(0,T;X) \right\}.
 \end{tightalign}
-In general, $\partial_t v$ should be interpreted as an element of $V'$, since the weak form we will be using is, given $f:\Omega_T\to \R$,
+In parabolic weak formulations, given $V \hookrightarrow L^2(\Omega) \hookrightarrow V'$ (a \emph{Gelfand triple}, identifying $L^2(\Omega)$ with its dual), $\partial_t u$ naturally lives in $L^2(0,T; V')$ rather than $L^2(0,T; V)$, because the weak form
 \begin{equation}
-    (\dot{u},v) + a(u,v) = \langle f, v\rangle \quad \forall v\in V,
+    \langle \dot{u}(t), v\rangle_{V'\times V} + a(u(t),v) = \langle f(t), v\rangle_{V'\times V} \qquad \forall v\in V
 \end{equation}
-and thus $\dot{u}\in V'$ for the first term to exist. The natural definition that gives sense to this object is as follows: setting $X=L^2(\Omega)$ and $L^2(\Omega_T)  \coloneqq  L^2(0,T; L^2(\Omega))$, we denote
-\begin{equation}
-    H^1(0,T;L^2(\Omega))  \coloneqq  \left\{v:(0,T)\to X: v\in L^2(\Omega_T), \partial_t v\in L^2(\Omega_T) \right\}.
-\end{equation}
-This yields a norm equivalence:
+pairs $\dot{u}(t)$ with $v\in V$. Notice also that for $X = L^2(\Omega)$, Fubini's theorem identifies $L^2(0,T; L^2(\Omega)) \cong L^2(\Omega_T)$ isometrically:
 \begin{tightalign*}
-    \|v\|_{L^2(\Omega_T)} &= \int_0^T \|v(s)\|_{0,\Omega}^2 ds\\
-    &= \int_0^T \left(\left(\int_\Omega v(s,x)^2 dx\right)^{1/2}\right)^2ds\\
-    &= \int_0^T \int_\Omega v^2 dxds\\
-    &= \int_{\Omega_T} v^2\\
-    &= \|v\|^2_{L^2(\Omega_T)}.
+    \|v\|_{L^2(0,T; L^2(\Omega))}^2 &= \int_0^T \|v(s)\|_{0,\Omega}^2\, ds
+    = \int_0^T \left(\int_\Omega v(s,x)^2\, dx\right)ds
+    = \int_{\Omega_T} v^2\,dx\,ds
+    = \|v\|^2_{L^2(\Omega_T)}.
 \end{tightalign*}
-We now state an embedding theorem for Bochner spaces.
+We also record an interpolation-embedding theorem for Bochner-Sobolev spaces.
 \begin{theorem}\label{thm:embedding-bochner}
-    Let $\Omega\subseteq \R^n$ be a Lipschitz domain, $s\geq 0$ and $r>1/2$. For any $\theta\in[0,1]$, the following embedding is continuous:
+    Let $\Omega\subseteq \R^d$ be a Lipschitz domain, $s\geq 0$, and $r>1/2$. For any $\theta\in[0,1]$, the following embedding is continuous:
     \begin{equation}
-        L^2(0,T;H^s(\Omega))\cap H^r(0,T;L^2(\Omega)) \longrightarrow H^{\theta r}(0,T;H^{(1-\theta)s}(\Omega))\cap C^0(0,T;H^{\sigma_0}(\Omega)),
+        L^2(0,T;H^s(\Omega))\cap H^r(0,T;L^2(\Omega)) \hookrightarrow H^{\theta r}(0,T;H^{(1-\theta)s}(\Omega))\cap C^0([0,T];H^{\sigma_0}(\Omega)),
     \end{equation}
     with $\sigma_0 = \frac{(2r-1)s}{2r}$. Furthermore, if $s>0$ and $|\Omega|<\infty$, then the following embedding is compact:
     \begin{equation}
-        L^2(0,T;H^s(\Omega))\cap H^r(0,T;L^2(\Omega)) \longrightarrow H^{r_1}(0,T;H^{s_1}(\Omega))\cap C^0(0,T;H^{\sigma_1}(\Omega)),
+        L^2(0,T;H^s(\Omega))\cap H^r(0,T;L^2(\Omega)) \hookrightarrow H^{r_1}(0,T;H^{s_1}(\Omega))\cap C^0([0,T];H^{\sigma_1}(\Omega)),
     \end{equation}
-    for any $s_1\geq 0$, $0\leq r_1 < r(1-s_1/s)$ and $0\leq \sigma_1 < \sigma$.
+    for any $0\leq s_1 < s$, $0\leq r_1 < r(1-s_1/s)$, and $0\leq \sigma_1 < \sigma_0$.
 \end{theorem}
+In addition, by a standard result of Lions and Magenes, any function $u\in L^2(0,T; V)$ whose weak time derivative satisfies $\partial_t u \in L^2(0,T; V')$ belongs (after modification on a null set) to $C^0([0,T]; L^2(\Omega))$, making the initial condition $u(0) = u_0 \in L^2(\Omega)$ meaningful!
 
 \section{Faedo-Galerkin and the method of lines}\label{sec:faedo-galerkin}
-In this section we seek to generalize the error analysis we performed for stationary PDEs via Galerkin schemes. We will limit ourselves to analyzing the parabolic initial boundary value problem~\eqref{eq:parabolic-IBVP} with an elliptic operator, and in a finite interval in time, assuming that the Dirichlet condition is $g=0$ for simplicity.
+In this section we extend our stationary Galerkin analysis to the parabolic problem~\eqref{eq:parabolic-IBVP} with homogeneous Dirichlet boundary conditions ($V = H_0^1(\Omega)$, or any separable Hilbert space $V$ densely and continuously embedded in $L^2(\Omega)$) and a bounded elliptic bilinear form $a:V\times V\to\R$ ($a(v,v)\geq \alpha\|v\|_V^2$, $|a(w,v)|\leq C_a\|w\|_V\|v\|_V$).
 
-In a continuous setting, for $f\in L^2(\Omega_T)$ and $u_0\in L^2(\Omega)$, we seek a solution $u\in L^2(0,T;V)\cap C([0,T];V)$ such that 
+At the continuous level, given $f\in L^2(0,T; V')$ and $u_0\in L^2(\Omega)$, we seek $u\in L^2(0,T;V)$ with $\partial_t u \in L^2(0,T; V')$ (hence $u\in C^0([0,T]; L^2(\Omega))$) such that
 \begin{equation}\label{eq:weak-form-continuous-parabolic-IBVP}
     \begin{aligned}
-        (\partial_t u(t), v) + a(u(v), v) &= \langle f(t), v\rangle\quad \forall v\in V,\\
+        \langle \partial_t u(t), v\rangle_{V'\times V} + a(u(t), v) &= \langle f(t), v\rangle_{V'\times V} \qquad \forall v\in V,\; \text{for a.e. } t\in (0,T),\\
         u(0) &= u_0.
     \end{aligned}
 \end{equation}
-Note that we simplify the notation for the duality pairing $\langle f, v\rangle = \langle f, v\rangle_{V'\times V}$, since~\ref{eq:parabolic-IBVP} is understood distributionally. 
-\paragraph{The semi-discrete problem}
-As with stationary problems, we can prove a continuous a priori estimate. To derive it, we will work on a finite-dimensional approximation and take weak limits at the end, which will require solving a finite-dimensional initial value problem (i.e. a system of ODEs), where the existence and uniqueness of solutions is justified by \emph{Carathéodory's existence theorem}\footnote{This theorem essentially relaxes the conditions that other stronger existence and/or uniqueness theorems require for the right hand side $\vec g$, as we now need continuity in $t$ and measurability in $\vec y$. In this sense, Carathéodory's existence theorem is a relaxation of the Peano existence theorem, which requires continuity in $t$ and $\vec y$, and this is itself a relaxation of the well-known Picard-Lindelöf existence and uniqueness theorem, which requires continuity in $t$ and Lipschitz continuity in $\vec y$.}. 
-\begin{theorem}[Carathéodory's existence theorem]\label{thm:caratheodory-existence}
-    Let $R = \{(t,y)\in \R\times \R^n: |t-t_0|\leq a, \|y-y_0\|\leq b\}$ be a rectangular domain. Consider the initial value problem
+
+\paragraph{The semi-discrete problem and well-posedness}
+To prove existence, uniqueness, and a continuous a priori estimate for~\eqref{eq:weak-form-continuous-parabolic-IBVP}, we construct finite-dimensional Galerkin approximations in space (yielding systems of ODEs in time) and pass to the weak limit. Because $f(t)$ is only $L^2$ in time rather than continuous in $t$, existence and uniqueness of the ODE systems rely on \emph{Carathéodory's theorem}\footnote{Carathéodory's theorem relaxes the classical Peano and Picard-Lindelöf ODE theorems by requiring only measurability in $t$ (rather than continuity in $t$), together with local $L^1(t)$ domination and Lipschitz continuity in $\vec y$.}. 
+\begin{theorem}[Carathéodory's existence and uniqueness theorem]\label{thm:caratheodory-existence}
+    Let $R = \{(t,\vec y)\in \R\times \R^N: |t-t_0|\leq a,\; |\vec y-\vec y_0|\leq b\}$ be a cylinder around $(t_0, \vec y_0)$. Consider the initial value problem
     \begin{equation}\label{eq:caratheodory-problem}
         \begin{aligned}
-            \dot{\vec y} &= \vec g(t, \vec y) &&\tin R\\
-            \vec y(0) &= \vec y_0.
+            \dot{\vec y}(t) &= \vec g(t, \vec y(t)),\\
+            \vec y(t_0) &= \vec y_0.
         \end{aligned}
     \end{equation}
-    If the function $\vec g$ is such that 
+    Suppose $\vec g: R \to \R^N$ satisfies:
     \begin{enumerate}
-        \item the map $\vec y \mapsto \vec g(t, \vec y)$ is continuous for each fixed $t$, 
-        \item the map $t\mapsto \vec g(t, \vec y)$ is measurable for each fixed $\vec y$, and 
-        \item $\vec g$ is dominated in $\vec L^1(0,T;\R^N)$, i.e. there exists a Lebesgue integrable function $m:[t_0-a,t_0+a]\to\R^+$ such that $\|f(t, \vec y)\|\leq m(t)$ for all $y\in\R^n$ with $\|y-y_0\|\leq b$,
+        \item $\vec y \mapsto \vec g(t, \vec y)$ is continuous for a.e.\ fixed $t$, 
+        \item $t\mapsto \vec g(t, \vec y)$ is measurable for each fixed $\vec y$, and 
+        \item there exists $m\in L^1(t_0-a, t_0+a)$ such that $|\vec g(t, \vec y)|\leq m(t)$ for a.e.\ $t$ and all $|\vec y - \vec y_0|\leq b$.
     \end{enumerate}
-    then a solution to~\ref{eq:caratheodory-problem} exists. Moreover, if there exists a function $k:[t_0-a,t_0+a]\to \R^+$ such that for all $(t,\vec y_1),(t,\vec y_2)\in\R$, it holds that 
+    Then an absolutely continuous local solution to~\eqref{eq:caratheodory-problem} exists near $t_0$. Moreover, if there exists $k\in L^1(t_0-a, t_0+a)$ such that for all $(t,\vec y_1),(t,\vec y_2)\in R$,
     \begin{equation*}
-        \|\vec g(t, \vec y_1) - \vec g(t,\vec y_2)\| \leq k(t)\|\vec y_1-\vec y_2\|,
+        |\vec g(t, \vec y_1) - \vec g(t,\vec y_2)| \leq k(t)|\vec y_1-\vec y_2|
     \end{equation*}
-    then the solution is unique.
+    (and if $\vec g$ is linear in $\vec y$ on $[0,T]\times\R^N$ with $L^1(0,T)$ coefficients and forcing), then a unique global solution exists on $[0,T]$.
 \end{theorem}
-With this theorem at hand, we are ready to prove the a priori estimate.
-\begin{theorem}[A priori estimate, time-dependent parabolic problem]\label{thm:a-priori-continuous-time-dependent}
-    If $a$ is an elliptic form, then there exists a unique $u\in L^2(0,T;V)\cap C([0,T];V)$, such that $\partial_t u\in L^2(0,T;V)$ and 
+
+With Carathéodory's theorem at hand, we establish well-posedness via the Faedo-Galerkin method.
+\begin{theorem}[Well-posedness and a priori estimate for parabolic problems]\label{thm:a-priori-continuous-time-dependent}
+    Suppose $a:V\times V\to\R$ is bounded and elliptic with constant $\alpha > 0$, $f\in L^2(0,T; V')$, and $u_0\in L^2(\Omega)$. Then there exists a unique solution $u\in L^2(0,T;V)\cap C^0([0,T]; L^2(\Omega))$ with $\partial_t u\in L^2(0,T;V')$ to~\eqref{eq:weak-form-continuous-parabolic-IBVP}, and for every $t\in [0,T]$ it satisfies
     \begin{equation}
-        \|u(t)\|_0^2 + \alpha \int_0^T \|u(s)\|_V^2 ds \leq \|u_0\|_0^2 + \frac{1}{\alpha} \int_0^T \|f(s)\|^2 ds.
+        \|u(t)\|_{0,\Omega}^2 + \alpha \int_0^t \|u(s)\|_V^2\, ds \leq \|u_0\|_{0,\Omega}^2 + \frac{1}{\alpha} \int_0^t \|f(s)\|_{V'}^2\, ds.
     \end{equation}
     \begin{proof}
-        Let $V^N\subset V$ be a finite-dimensional subspace of $V$ with $\dim V^N = N$ and let $\{\phi_j\}_{j=1}^N$ be a fixed basis. We approximate the solution $u$ as 
+        Since $V$ is separable, choose a nested sequence of finite-dimensional subspaces $V^1 \subset V^2 \subset \cdots \subset V$ with $\dim V^N = N$ whose union $\bigcup_{N\geq 1} V^N$ is dense in $V$ (and hence in $L^2(\Omega)$), spanned by a basis $\{\phi_j\}_{j=1}^\infty$. In $V^N = \spanned\{\phi_1,\dots,\phi_N\}$, seek an approximate solution $u^N(t) = \sum_{j=1}^N u_j(t)\phi_j$ solving the semi-discrete system
+        \begin{equation}\label{eq:semi-discrete}
+            (\partial_t u^N(t), \phi_i)_{0,\Omega} + a(u^N(t), \phi_i) = \langle f(t), \phi_i\rangle_{V'\times V} \qquad \forall i=1,\dots, N,
+        \end{equation}
+        with initial condition $u^N(0) = u_0^N \coloneqq P_{L^2}^N u_0$, the $L^2(\Omega)$-orthogonal projection of $u_0$ onto $V^N$ (so $\|u_0^N\|_{0,\Omega} \leq \|u_0\|_{0,\Omega}$ and $u_0^N \to u_0$ strongly in $L^2(\Omega)$). Defining the mass matrix $\mat M\in\R^{N\times N}$, stiffness matrix $\mat A\in\R^{N\times N}$, and load vector $\vec F(t)\in\R^N$ by
         \begin{equation*}
-            u\approx u^N \coloneqq \sum_{j=1}^N u_j(t)\phi_j.
+            M_{ij} \coloneqq (\phi_j, \phi_i)_{0,\Omega},\qquad A_{ij} \coloneqq a(\phi_j, \phi_i),\qquad F_i(t) \coloneqq \langle f(t), \phi_i\rangle_{V'\times V},
         \end{equation*}
-        Then, the weak formulation~\eqref{eq:weak-form-continuous-parabolic-IBVP} results in the system of $N$ equations
-        \begin{equation*}\label{eq:semi-discrete}
-            (\partial_t u^N, \phi_i) + a(u^N, \phi_i) = \langle f(t), \phi_i\rangle \quad \forall i=1,\dots, N.
-        \end{equation*}
-        Similar to the stiffness matrix and force vector defined in~\eqref{eq:stiffness-force-fem}, we define
-        \begin{equation*}
-            M_{ij} \coloneqq (\phi_j, \phi_i),\quad A_{ij} \coloneqq a(\phi_j, \phi_i),\quad F_i \coloneqq \langle f(t), \phi_i\rangle,
-        \end{equation*}
-        where we now denote $\vec u = (u_1(t),\dots,u_N(t))$ the discrete coordinate vector of $u^N$. With this notation, we can rewrite~\eqref{eq:weak-form-continuous-parabolic-IBVP} as the discrete, linear system of ODEs on $\vec u$:
+        and setting $\vec u(t) = (u_1(t),\dots,u_N(t))^\top$, equation~\eqref{eq:semi-discrete} is the linear ODE system
         \begin{equation}\label{eq:weak-parabolic-IBVP-discrete}
             \begin{aligned}
-                \ten M \dot{\vec u} + \ten A \vec u &= \vec F\\
-                \vec u(0) &= \Pi_{V^N}(\vec u_0),
+                \mat M \dot{\vec u}(t) + \mat A \vec u(t) &= \vec F(t),\\
+                \vec u(0) &= \vec u_0^N,
             \end{aligned}
         \end{equation}
-        where $\Pi_{V^N}$ is the projection operator $\Pi_{V^N}:V\to V^N$. We can prove that all conditions in Carathéodory's existence theorem~\ref{thm:caratheodory-existence} are met, with $\vec y = \vec u$, $t_0=0$ and $\vec y_0=\Pi_{V^N}\vec u_0$, by taking
-        \begin{equation*}
-            \vec g(t, \vec u) \coloneqq \ten M^{-1}(\vec F(t)-\ten A\vec u),
-        \end{equation*}
-        which is well-defined since $\ten M$ is invertible due to the linear independence of the basis. Thus, there exists a unique solution $\dot{\vec u}$ to equation~\eqref{eq:weak-parabolic-IBVP-discrete}. 
+        where $\vec u_0^N$ is the coordinate vector of $u_0^N$. Because $\{\phi_1,\dots,\phi_N\}$ is linearly independent, $\mat M$ is symmetric positive definite, hence invertible, and $\vec F \in L^2(0,T;\R^N) \subset L^1(0,T;\R^N)$. Applying Theorem~\ref{thm:caratheodory-existence} to $\vec g(t,\vec u) = \mat M^{-1}(\vec F(t) - \mat A\vec u)$ gives a unique global solution $\vec u \in H^1(0,T;\R^N)$, i.e.\ $u^N \in H^1(0,T; V^N)$.
 
-        Now, since the discrete right hand side is $\vec F\in L^2(0,T;\R^N)$, then $\dot{\vec u} = \ten M^{-1}(\vec F(t)-\ten A\vec u)$ is in $L^2$, and thus $u^N\in \vec H^1(0,T;\R^N)$ and $u\in \vec H^1(0,T;V)$. By taking $\phi_i = u^N$ in~\eqref{eq:semi-discrete}, we obtain 
+        Multiplying~\eqref{eq:semi-discrete} by $u_i(t)$ and summing over $i=1,\dots,N$ corresponds to testing with $u^N(t)\in V^N$:
         \begin{equation*}
-            (\dot{u}^N, u^N) + a(u^N,u^N) = \langle f, u^N\rangle,
+            (\dot{u}^N(t), u^N(t))_{0,\Omega} + a(u^N(t),u^N(t)) = \langle f(t), u^N(t)\rangle_{V'\times V}.
         \end{equation*}
-        and using the identity $u\dot{u} = \frac{1}{2}\partial_t(u^2)$, and integrating in time between $0$ and $T$ we get 
+        Using $(\dot{u}^N, u^N)_{0,\Omega} = \frac{1}{2}\frac{d}{dt}\|u^N\|_{0,\Omega}^2$ and integrating over $[0,t]$ for any $t\in (0,T]$ yields
         \begin{equation*}
-            \frac{1}{2}\left(\|u^N\|^2 - \|u_0^N\|^2\right) + \int_0^T a(u^N,u^N) ds = \int_0^T  \langle f, u^N\rangle ds.
+            \frac{1}{2}\left(\|u^N(t)\|_{0,\Omega}^2 - \|u_0^N\|_{0,\Omega}^2\right) + \int_0^t a(u^N(s),u^N(s))\, ds = \int_0^t \langle f(s), u^N(s)\rangle_{V'\times V}\, ds.
         \end{equation*}
-        The ellipticity property allows us to bound $\int_0^T a(u^N,u^N)ds \geq \alpha\int_0^T \|u^N\|^2 ds$, and bounding the product $\langle f, u^N\rangle\leq \|f\|_{V'}\|u^N\|_{V^N}$, we get 
+        By ellipticity of $a$ and Young's inequality (Theorem~\ref{thm:young-inequality}) with $\varepsilon = \alpha$,
         \begin{equation*}
-            \frac{1}{2}\|u^N\|^2_{V^N}  + \alpha \int_0^T \|u^N\|_V^2 ds \leq \frac{1}{2}\|u_0^N\|^2_{V^N} + \int_0^T \|f\|_{V'}\|u^N\|_{V^N} ds.
+            \langle f(s), u^N(s)\rangle_{V'\times V} \leq \|f(s)\|_{V'}\|u^N(s)\|_V \leq \frac{\|f(s)\|_{V'}^2}{2\alpha} + \frac{\alpha \|u^N(s)\|_V^2}{2}.
         \end{equation*}
-        To bound the last term, we invoke Young's inequality~\eqref{thm:young-inequality} with $a=\|f\|_{V'}$, $b=\|u^N\|_{V^N}$ and $\varepsilon=\alpha$ (i.e. the ellipticity constant), where we get 
+        Substituting this bound, absorbing $\frac{\alpha}{2}\int_0^t \|u^N(s)\|_V^2\,ds$ into the left-hand side, multiplying by $2$, and using $\|u_0^N\|_{0,\Omega} \leq \|u_0\|_{0,\Omega}$, we obtain the uniform discrete energy estimate
         \begin{equation*}
-            \|f\|_{V'}\|u^N\|_{V^N} \leq \frac{\|f\|_{V'}^2}{2\alpha} + \frac{\alpha \|u^N\|_{V^N}}{2},
-        \end{equation*}
-        and substituting, factoring and multiplying by $2$, we get 
-        \begin{equation*}
-            \|u^N\|^2_{V^N} + \alpha \int_0^T \|u^N\|_V^2 ds \leq \|u_0^N\|^2_{V^N} + \frac{1}{\alpha}\int_0^T \|f(s)\|_{V'} ds.
+            \|u^N(t)\|^2_{0,\Omega} + \alpha \int_0^t \|u^N(s)\|_V^2\, ds \leq \|u_0\|^2_{0,\Omega} + \frac{1}{\alpha}\int_0^t \|f(s)\|_{V'}^2\, ds \qquad \forall t\in [0,T].
         \end{equation*}
 
-        Note that $u^N$ is bounded in $L^\infty(0,T;L^2)$ and in $L^2(0,T;V)$, and by the weak$-^*$ convergence we can conclude that there exists a weak limit $u\in L^\infty(0,T;L^2)\cap L^2(0,T;V)$ for $u^N$ and its gradient $\nabla u^N$, such that 
-        \begin{tightalign*}
-            \int_0^T (u^N(t),\varphi(t)) ds &\to \int_0^T (u(t), \varphi(t)) ds \qquad \forall  \varphi\in L^1(0,T; L^2)\\
-            \int_0^T (\nabla u^N(t), \Phi(t))ds &\to \int_0^T (\nabla u(t), \Phi(t))ds \qquad \forall  \Phi\in  L^2(0,T; L^2).
-        \end{tightalign*}
-
-        We can take $\Psi\in C^1([0,T])$ such that $\Psi(T)= 0$, such that for all test functions $ v^N\in V^N$, the weak form
+        Consequently, $\{u^N\}_N$ is uniformly bounded in $L^\infty(0,T; L^2(\Omega))$ and in the Hilbert space $L^2(0,T; V)$. Extracting a subsequence (still denoted $u^N$), there exists $u \in L^\infty(0,T; L^2(\Omega)) \cap L^2(0,T; V)$ such that $u^N \rightharpoonup^* u$ weakly-$*$ in $L^\infty(0,T; L^2(\Omega))$ and $u^N \rightharpoonup u$ weakly in $L^2(0,T; V)$. Fix any index $M\geq 1$, any spatial test function $w \in V^M$, and any smooth temporal function $\Psi \in C^1([0,T])$ with $\Psi(T) = 0$. For all $N \geq M$, $w \in V^M \subset V^N$, so multiplying~\eqref{eq:semi-discrete} (tested against $w$) by $\Psi(t)$ and integrating by parts over $[0,T]$ gives
         \begin{equation*}
-            (\dot{u}^N), v^N) + a(u^N, v^N) = \langle f, v^N\rangle
+            -(u_0^N, \Psi(0) w)_{0,\Omega} - \int_0^T (u^N(s), w)_{0,\Omega}\Psi'(s)\,ds + \int_0^T a(u^N(s), \Psi(s)w)\,ds = \int_0^T \langle f(s), \Psi(s)w\rangle_{V'\times V}\,ds.
         \end{equation*}
-        can be equivalently written without compromising the time dependence as 
+        Passing to the limit $N\to\infty$ (using $u_0^N \to u_0$ strongly in $L^2(\Omega)$ and $u^N \rightharpoonup u$ weakly in $L^2(0,T; V)$) gives
         \begin{equation*}
-            (\dot{ u}^N), \Psi v^N) + a(u^N, \Psi v^N) = \langle f, \Psi v^N\rangle.
+            -(u_0, \Psi(0) w)_{0,\Omega} - \int_0^T (u(s), w)_{0,\Omega}\Psi'(s)\,ds + \int_0^T a(u(s), w)\Psi(s)\,ds = \int_0^T \langle f(s), w\rangle_{V'\times V}\Psi(s)\,ds,
         \end{equation*}
-        Integrating between $0$ and $T$, and integrating by parts, we get that for all $ v^N\in V^N$, 
-        \begin{tightalign*}
-            \cancel{(u^N(T),\Psi(T) v^N)} - (u^N(0),\Psi(0) v^N) + \int_0^T a(u^N,\Psi v^N) ds &- \int_0^T (u^N,  v^N)\Psi'(t)ds\\
-            &\quad = \int_0^T \langle f, \Psi v^N\rangle ds.
-        \end{tightalign*}
-        Here, note that $\Psi(t) v^N\in  L^2(0,T;V)\cap L^1(0,T; L^2)$ because $\Psi(t) v^N\in C^1([0,T];V)$, and by the weak$-^*$ convergence, we have 
-        \begin{tightalign*}
-            \int_0^T \langle f, \Psi v^N\rangle ds = -\int_0^T (u^N(0), \Psi(0)v^N)&ds - \int_0^T (u^N,  v^N)\Psi'(t) ds + \int_0^T a(u^N, \Psi v^N) ds\\
-            &\big\downarrow \text{ weakly}\\
-            -\int_0^T ( u(0),\Psi(0) v^N)ds &-\int_0^T (u, v^N)\Psi'(t)ds + \int_0^T a( u, \Psi v^N)ds.
-        \end{tightalign*}
-        By density of $V^N$ in $V$, we have 
+        first for all $w\in \bigcup_{M\geq 1} V^M$, and then for all $w\in V$ by density! Taking first $\Psi \in C_0^\infty(0,T)$ (so $\Psi(0) = \Psi(T) = 0$) shows by definition of the distributional time derivative and Lemma~\ref{lemma:lema-calvar} that $\partial_t u$ satisfies
         \begin{equation*}
-            |a(u, v) - a(u, v^N)|\to 0,
+            \langle \partial_t u(s), w\rangle_{V'\times V} = \langle f(s), w\rangle_{V'\times V} - a(u(s), w) \qquad \forall w\in V,\; \text{for a.e. } s\in (0,T).
         \end{equation*}
-        which implies that for all $v \in V$, we get 
-        \begin{equation*}
-            -( u(0),\Psi(0) v) - \int_0^T (u,  v)\Psi' ds + \int_0^T a(u, \Psi v)ds = \int_0^T \langle f, \Psi v^N\rangle ds \qquad \forall v\in V,\forall \Psi.
-        \end{equation*}
-        Integrating by parts, we get
-        \begin{equation*}
-            \int_0^T (\dot{ u}, \Psi v) ds + \int_0^T a( u, \Psi v)ds = \int_0^T \langle f, \Psi \rangle ds \qquad \forall v\in V,\forall \Psi,
-        \end{equation*}
-        and thus since this result holds for all $\Psi\in C^1([0,T])$, it holds for distributions $\D((0,T])$. Carrying all terms to the left hand side, we get 
-        \begin{equation*}
-            \int_0^T (\dot{u}, \Psi v) ds + \int_0^T a( u, \Psi v)ds -\int_0^T \langle f, \Psi v\rangle ds = 0,.
-        \end{equation*}
-        By the bilinearity of $a$ we note that $a(u, \Psi v) = \Psi(t)a(u, v)$, and by linearity of the inner product we can take $\Psi$ outside the inner products, to get 
-        \begin{equation*}
-            \int_0^T \Psi\left[(\dot{u},  v) + a(u, v) - \langle f, v\rangle \right] ds = 0.
-        \end{equation*}
-        Borrowing the localization theorem~\ref{thm:localization} from the next chapter, since $\Psi$ is arbitrary, the above equality implies
-        \begin{equation*}
-            (\dot{u}, v) + a(u, v) - \langle f, v\rangle = 0 \qquad \forall v\in V.
-        \end{equation*}
-
-        To have $u(0) = u_0$, we can just take $\Psi(0)=1$, such that 
-        \begin{equation*}
-            (u(0)-u_0^N, \Psi(0) v) = (u(0)-u_0^N, v) \to 0,
-        \end{equation*}
-        and the regularity of $\partial_t u\in L^2(V')$ can be derived from the continuity of $a$: note that 
-        \begin{tightalign*}
-            (\partial_t u, v) &= \langle f, v\rangle -a(u,v)\\
-            &\leq \|f\|_{V'}\|v\|_V + C_{\text{cont}}^\alpha \|u\|_V\|v\|_V \tag{Cauchy-Schwarz, continuity of $a$} \\
-            &\leq C(u)\|v\|_V \tag{continuity of $F$},
-        \end{tightalign*}
-        and taking supremum over $v$ we get $\|\partial_t u\|_{V'}\leq C(u)$, thus $\partial_t u$ is bounded and, in particular, in $L^2(V')$. 
+        Moreover, $|\langle \partial_t u(s), w\rangle| \leq (\|f(s)\|_{V'} + C_a\|u(s)\|_V)\|w\|_V$ implies $\|\partial_t u\|_{L^2(0,T;V')} \leq \|f\|_{L^2(0,T;V')} + C_a\|u\|_{L^2(0,T;V)} < \infty$, so $\partial_t u \in L^2(0,T; V')$ and thus $u \in C^0([0,T]; L^2(\Omega))$. Integrating $\int_0^T \langle \partial_t u(s), w\rangle\Psi(s)\,ds$ by parts for $\Psi\in C^1([0,T])$ with $\Psi(T)=0$ and $\Psi(0)=1$ and comparing with the limit identity above yields $(u(0) - u_0, w)_{0,\Omega} = 0$ for all $w\in V$, whence $u(0) = u_0$ by density of $V$ in $L^2(\Omega)$. Weak lower semicontinuity of the norms transfers the discrete energy bound to $u$. Finally, if $u_1, u_2$ are two solutions, their difference $e = u_1 - u_2$ solves~\eqref{eq:weak-form-continuous-parabolic-IBVP} with $f=0$ and $e(0)=0$, so the energy estimate gives $\|e(t)\|_{0,\Omega}^2 = 0$ for all $t\in [0,T]$, proving uniqueness.
     \end{proof}
 \end{theorem}
 
-Now that we have an a priori estimate, we can analyze the convergence of a discrete method that involves a finite-dimensional discrete space $V_h$. In what follows, for any given bilinear form $a:V\times V\to \R$ we denote the \emph{Ritz projector}\footnote{Another common choice for the projector is the \emph{Scott-Zhang projector}.} as the operator $R_h:V\to V_h$ such that 
+Now that continuous well-posedness is established, we analyze the spatial semi-discretization (method of lines) on a conforming finite element space $V_h \subset V$. We introduce the \emph{Ritz projector}\footnote{Other useful projectors for low-regularity functions are the Clément and Scott-Zhang quasi-interpolants.} $R_h:V\to V_h$, defined as the elliptic Galerkin projection
 \begin{equation}
     a(R_h z, v_h) = a(z, v_h) \qquad \forall v_h \in V_h.
 \end{equation}
-In particular, the a priori bound yields
-\begin{equation}
-    \|R_h z \| \leq \| z \|.
-\end{equation}
+By Lax-Milgram, $\|R_h z \|_V \leq \frac{C_a}{\alpha} \| z \|_V$, and when $V_h$ consists of degree-$k$ Lagrange finite elements on a domain with $H^2$-regularity, Céa's lemma and the Aubin-Nitsche argument (Lemma~\ref{lemma:aubin-nitsche}) yield $\|z - R_h z\|_{0,\Omega} \leq C h^{r}\|z\|_{r,\Omega}$ for $1\leq r \leq k+1$.
 
-We first prove the following convergence result for the semi-discrete problem, similar to Céa's estimate~\ref{eq:cea-estimate-fem}:
+We first prove an $L^2(\Omega)$ error bound for the semi-discrete solution $u_h:[0,T]\to V_h$ solving $(\dot u_h(t), v_h)_{0,\Omega} + a(u_h(t), v_h) = \langle f(t), v_h\rangle$ for all $v_h\in V_h$ with initial value $u_h(0) = u_{0,h} \in V_h$:
 \begin{theorem}\label{thm:convergence-semidiscrete-time}
-    In problem~\eqref{eq:semi-discrete}, if both $u(t)$ and $\dot u(t)$ belong to $H^1(\Omega)$ for all fixed $t$ in $(0,T)$, then for $u_h\in V_h$, we have
+    Suppose the exact solution of~\eqref{eq:weak-form-continuous-parabolic-IBVP} satisfies $u\in C^0([0,T]; H^r(\Omega))$ and $\dot u \in L^1(0,T; H^r(\Omega))$ (with $1\leq r \leq k+1$ such that $\|z - R_h z\|_{0,\Omega} \leq C_R h^r \|z\|_{r,\Omega}$). Then for every $t\in [0,T]$,
     \begin{equation}
-        \| u(t) - u_h(t) \|_V \leq \|u_0 - \Pi_h(u_0)\|_v + Ch^r\left(\|u_0\|_r+\int_0^T\|\dot u(s)\|_r\,ds\right).
+        \| u(t) - u_h(t) \|_{0,\Omega} \leq \|u_0 - u_{0,h}\|_{0,\Omega} + C h^r\left(\|u_0\|_{r,\Omega}+\int_0^t\|\dot u(s)\|_{r,\Omega}\,ds\right).
     \end{equation}
     \begin{proof}
-        The methodology consists in separating the error into \emph{projection} and \emph{consistency} errors\footnote{A common way for deriving this type of estimate is using the \emph{Gronwall inequality}.}: 
+        Following Thomée~\cite{thomee2007galerkin}, we split the error into a \emph{Ritz-projection error} $\xi_h$ and a \emph{discrete evolutionary error} $\eta_h$\footnote{An alternative route that avoids dividing by $\|\eta_h\|_{0,\Omega}$ uses Grönwall's lemma on $\|\eta_h(t)\|_{0,\Omega}^2$.}:
         \begin{equation*}
-            e_h \coloneqq u - u_h = \underbrace{u - \Pi_h u}_{\xi_h} + \underbrace{\Pi_h u - u_h}_{\eta_h} = \xi_h + \eta_h,
+            e_h(t) \coloneqq u(t) - u_h(t) = \underbrace{u(t) - R_h u(t)}_{\xi_h(t)} + \underbrace{R_h u(t) - u_h(t)}_{\eta_h(t)} = \xi_h(t) + \eta_h(t).
         \end{equation*}
-        where $\xi_h$ is the projection error and $\eta_h$ is the consistency error. We now consider the error equation
+        Subtracting the discrete equation from the continuous one gives $(\dot e_h, v_h)_{0,\Omega} + a(e_h, v_h) = 0$ for all $v_h\in V_h$. Since $a(\xi_h, v_h) = a(u - R_h u, v_h) = 0$ by definition of $R_h$, this simplifies to
         \begin{equation*}
-            (\dot e_h, v_h) + a(e_h, v_h) = 0 \qquad \forall v_h\in V_h,
+            (\dot \eta_h, v_h)_{0,\Omega} + a(\eta_h, v_h) = -(\dot \xi_h, v_h)_{0,\Omega} \qquad \forall v_h\in V_h.
         \end{equation*}
-        and we consider as the projector the Ritz projector, i.e. $\Pi_h=R_h$, which gives
+        Setting $v_h = \eta_h(t)\in V_h$, using $a(\eta_h, \eta_h) \geq 0$ and $\frac{1}{2}\frac{d}{dt}\|\eta_h\|_{0,\Omega}^2 = \|\eta_h\|_{0,\Omega}\frac{d}{dt}\|\eta_h\|_{0,\Omega}$, and applying Cauchy-Schwarz on the right-hand side yields
         \begin{equation*}
-            (\dot \xi_h + \dot \eta_h, v_h) + a(\eta_h, v_h) = 0 \qquad \forall v_h\in V_h.
+            \|\eta_h\|_{0,\Omega}\frac{d}{dt}\|\eta_h\|_{0,\Omega} \leq \frac{1}{2}\frac{d}{dt}\|\eta_h\|_{0,\Omega}^2 + a(\eta_h, \eta_h) = -(\dot\xi_h, \eta_h)_{0,\Omega} \leq \|\dot \xi_h\|_{0,\Omega} \|\eta_h\|_{0,\Omega}.
         \end{equation*}
-        Setting $v_h = \eta_h$, we obtain 
+        Dividing by $\|\eta_h\|_{0,\Omega}$ (rigorously, replacing $\|\eta_h\|_{0,\Omega}$ by $(\|\eta_h\|_{0,\Omega}^2 + \delta^2)^{1/2}$ and letting $\delta\to 0^+$) and integrating over $[0,t]$ gives
         \begin{equation*}
-            \frac 1 2 \partial_t(\|\eta_h\|^2_0)+a(\eta_h,\eta_h) = -(\dot \xi_h, v_h).
+            \| \eta_h(t)\|_{0,\Omega} \leq \|\eta_h(0)\|_{0,\Omega} + \int_0^t \| \dot \xi_h(s) \|_{0,\Omega}\,ds.
         \end{equation*}
-        Note that 
-        \begin{equation*}
-            \frac 1 2 \partial_t(\|\eta_h\|_0^2) = \|\eta_h\|_0 \partial_t(\|\eta_h\|_0),
-        \end{equation*}
-        and thus using the ellipticity of $a$ we obtain the following: 
-        \begin{equation*}
-            \|\eta_h\|\partial_t(\|\eta_h\|_0) \leq \partial_t(\|\eta\|_0^2) + a(\eta_h, \eta_h) \leq \|\dot \eta_h\|_0 \|v_h\|_0,
-        \end{equation*}
-        which after dividing by $\|v_h\|_0$ and integrating between $0$ and $T$ yields
-        \begin{equation*}
-            \| \eta_h(t)\|_0 \leq \|\eta_h(0)\|_0 + \int_0^T \| \dot \eta_h(s) \|_0\,ds.
-        \end{equation*}
-        Bounding each of the terms appearing gives the remaining estimates: 
-        \begin{tightalign*}
-            \| \eta_h(0) \|_0 &= \|\Pi_h u_0 - R_h u_0 \|_0 \leq \|u_0 - \Pi_h\|_0 + \| u_0 - R_h u_0\|\\ 
-            \| \dot \xi_h \|_0 &= \| \dot u - R_h \dot u \|.
-        \end{tightalign*}
-        The resulting estimate comes from the convergence rate obtained from the Ritz projector.
+        Since $\dot\xi_h = \dot u - R_h\dot u$ (as $R_h$ is time-independent) and $\|\eta_h(0)\|_{0,\Omega} = \|R_h u_0 - u_{0,h}\|_{0,\Omega} \leq \|u_0 - u_{0,h}\|_{0,\Omega} + \|u_0 - R_h u_0\|_{0,\Omega}$, the triangle inequality $\|e_h(t)\|_{0,\Omega} \leq \|\xi_h(t)\|_{0,\Omega} + \|\eta_h(t)\|_{0,\Omega}$ together with $\|u(t)\|_{r,\Omega} \leq \|u_0\|_{r,\Omega} + \int_0^t \|\dot u(s)\|_{r,\Omega}\,ds$ and the Ritz $L^2$-approximation bound yields the result.
     \end{proof}
 \end{theorem}
-\paragraph{The fully-discrete problem}
-We finally derive a convergence estimate for the fully-discrete problem. As for finite differences, we could choose a forward, backward or centered difference scheme, and we will choose an implicit scheme. Let $M\in \N$ be the number of time steps with $\Delta t = T/M$, and $t_n = n\Delta t$ with $1\leq n\leq M$, such that $u(t_n)\approx u^n$. Recall the backward difference scheme
+
+\paragraph{The fully discrete problem}
+We finally derive an $L^2(\Omega)$ convergence estimate for the fully discrete backward Euler (implicit) scheme. Partition $[0,T]$ into $M\in \N$ uniform steps of size $\Delta t = T/M$, with $t_n = n\Delta t$ ($0\leq n\leq M$), and define the backward difference quotient at $t_n$ ($n\geq 1$) by
 \begin{equation}\label{eq:discrete-un}
-    D^-_{\Delta t}u^n = \frac{u^{n+1}-u^n}{\Delta t},
+    D_{\Delta t} u^n \equiv D^-_{\Delta t}u^n \coloneqq \frac{u^n - u^{n-1}}{\Delta t}.
 \end{equation}
-which we will simply call $D_{\Delta t} u^n$. Substituting this difference in our continuous weak formulation~\ref{eq:weak-form-continuous-parabolic-IBVP} results in 
+Given $u_h^0 = u_{0,h} \in V_h$, the backward Euler Galerkin scheme seeks $u_h^n \in V_h$ for $n=1,\dots,M$ satisfying
 \begin{equation}
-    (D_{\Delta t}u_h^n, v_h) + a(u_h^n, v_h) = \langle f^n, v_h\rangle \qquad \forall v_h\in V_h, \forall n\in\{1,\dots,M\}.
+    (D_{\Delta t}u_h^n, v_h)_{0,\Omega} + a(u_h^n, v_h) = \langle f(t_n), v_h\rangle \qquad \forall v_h\in V_h.
 \end{equation}
-It is easy to prove the existence and uniqueness to this equation using the Lax-Milgram lemma. To derive a bound for the error, we bound the error of each time step. At time $t_n$, we have the error equation 
+At each step $n$, rewriting this as $(u_h^n, v_h)_{0,\Omega} + \Delta t\,a(u_h^n, v_h) = (u_h^{n-1}, v_h)_{0,\Omega} + \Delta t\,\langle f(t_n), v_h\rangle$ shows immediately by the Lax-Milgram lemma that a unique $u_h^n\in V_h$ exists. To estimate the error at $t_n$, split
 \begin{equation}\label{eq:error-eq-fully-discrete}
-    e_h^n \coloneqq u(t_n) - u_h^n = \underbrace{u(t_n) - \Pi_h u(t_n)}_{\xi_h^n} + \underbrace{\Pi_h u(t_n) - u_h^n}_{\eta_h^n} = \xi_h^n + \eta_h^n,
+    e_h^n \coloneqq u(t_n) - u_h^n = \underbrace{u(t_n) - R_h u(t_n)}_{\xi_h^n} + \underbrace{R_h u(t_n) - u_h^n}_{\eta_h^n} = \xi_h^n + \eta_h^n.
 \end{equation}
-where $\xi_h^n$ is the projection error and $\eta_h^n$ is the consistency error. Note that
+Observing that
 \begin{tightalign*}
-    \dot u(t_n) - D_{\Delta t}u_h^n &= \dot u(t_n) - \Pi_h D_{\Delta t} u(t_n) + \Pi_h D_{\Delta t} u(t_n) - D_{\Delta t} u_h^n \tag{adding zero}\\
-    &= \dot u(t_n) - D_{\Delta t} u(t_n) + D_{\Delta t}(\xi_h^n + \eta_h^n) \tag{linearity of $D_{\Delta t}$},
+    \dot u(t_n) - D_{\Delta t}u_h^n &= \left(\dot u(t_n) - D_{\Delta t} u(t_n)\right) + D_{\Delta t}\left(u(t_n) - R_h u(t_n)\right) + D_{\Delta t}\left(R_h u(t_n) - u_h^n\right) \\
+    &= \left(\dot u(t_n) - D_{\Delta t} u(t_n)\right) + D_{\Delta t}\xi_h^n + D_{\Delta t}\eta_h^n,
 \end{tightalign*}
-and replacing back in the error equation~\ref{eq:error-eq-fully-discrete} we get 
-\begin{equation}
-    (\dot u(t_n) - D_{\Delta t}u(t_n) + D_{\Delta t}\xi_h^n + D_{\Delta t}\eta_h^n, v_h) + a(\xi_h^n + \eta_h^n, v_h) = 0\qquad \forall v_h\in V_h.
-\end{equation}
-Choosing $\Pi_h$ as the Ritz projector, then we have $a(\xi_h^n, v_h) = 0$. Reordering, we can now bound as 
+subtracting the fully discrete equation from the continuous equation at $t = t_n$, and using $a(\xi_h^n, v_h) = 0$ for all $v_h\in V_h$ yields
 \begin{equation}\label{eq:semi-discrete-eta}
-    (D_{\Delta t} \eta_h^n, v_h) + a(\eta_h^n, v_h) = \underbrace{-(\dot{u}(t_n) - D_{\Delta t}u(t_n), v_h)}_{(w_1^n, v_h)} \underbrace{-(D_{\Delta t}\xi_h^n, v_h)}_{(w_2^n, v_h)}.
+    (D_{\Delta t} \eta_h^n, v_h)_{0,\Omega} + a(\eta_h^n, v_h) = \underbrace{-(\dot{u}(t_n) - D_{\Delta t}u(t_n), v_h)_{0,\Omega}}_{(w_1^n, v_h)_{0,\Omega}} \underbrace{-(D_{\Delta t}\xi_h^n, v_h)_{0,\Omega}}_{(w_2^n, v_h)_{0,\Omega}} \qquad \forall v_h\in V_h.
 \end{equation}
-We bound the two terms separately. For $w_2$, we note that 
-\begin{tightalign*}
-    w_1^n &= \dot{u}(t_n) - D_{\Delta t}u(t_n) \tag{definition of $\xi_h^n$}\\
-    &= \int_{t_{n-1}}^{t^n} \frac{\dot{u}(t_n) - \dot{u}(s)}{\Delta t} ds \tag{$\dot{u}(t)$ is constant in $[t_{n-1}, t_n]$}\\
-    &= \int_{t_{n-1}}^{t^n} \frac{1}{\Delta t} \int_s^{t_n} \ddot{u}(w)dwds\\
-    &\leq \int_{t_{n-1}}^{t^n} \frac{1}{\Delta t} \left[\underbrace{(t-s)}_{\leq \Delta t}\sup_{w\in[t_{n-1},t_n]}|\ddot{u}(w)|\right] ds\\
-    &\leq \Delta t \|\ddot u\|_\infty,
-\end{tightalign*}
-and
-\begin{tightalign*}
-    w_2^n = D_{\Delta t}\xi_h^n &= D_{\Delta t}(u(t_n) - \Pi_h u(t_n)) \tag{definition of $\xi_h^n$}\\
-    &= (I-\Pi_h) D_{\Delta t}u_h^n\\
-    &= (I-\Pi_h)\frac{u^n_h - u_h^{n-1}}{\Delta t}\\
-    &= \frac{1}{\Delta t}(I-\Pi_h) \int_{t_{n-1}}^{t^n}\dot{u}_h(s)ds\\
-    &\leq \frac{Ch}{\Delta t}\|\dot{u}\|_X,
-\end{tightalign*}
-Now, since $v_h\in V_h$ is arbitrary, we substitute $v_h = \eta_h^n$ in~\eqref{eq:semi-discrete-eta} and obtain 
+Let us bound $w_1^n$ and $w_2^n$ in $L^2(\Omega)$:
+\begin{itemize}
+    \item For the time-truncation term $w_1^n = -(\dot u(t_n) - D_{\Delta t} u(t_n))$, since $D_{\Delta t} u(t_n) = \frac{1}{\Delta t}\int_{t_{n-1}}^{t_n} \dot u(s)\,ds$ and $\dot u(t_n)$ is independent of $s$,
+    \begin{equation*}
+        -w_1^n = \frac{1}{\Delta t}\int_{t_{n-1}}^{t_n} \left(\dot{u}(t_n) - \dot{u}(s)\right) ds = \frac{1}{\Delta t}\int_{t_{n-1}}^{t_n} \int_s^{t_n} \ddot{u}(w)\,dw\,ds,
+    \end{equation*}
+    so taking $L^2(\Omega)$ norms (by Bochner's triangle inequality) gives
+    \begin{equation*}
+        \|w_1^n\|_{0,\Omega} \leq \frac{1}{\Delta t}\int_{t_{n-1}}^{t_n} \int_{t_{n-1}}^{t_n} \|\ddot{u}(w)\|_{0,\Omega}\,dw\,ds = \int_{t_{n-1}}^{t_n} \|\ddot{u}(w)\|_{0,\Omega}\,dw.
+    \end{equation*}
+    \item For the spatial-projection difference $w_2^n = -D_{\Delta t}\xi_h^n$, linearity and time-independence of $I - R_h$ give
+    \begin{equation*}
+        -w_2^n = (I - R_h)\frac{u(t_n) - u(t_{n-1})}{\Delta t} = \frac{1}{\Delta t}\int_{t_{n-1}}^{t_n} (I - R_h)\dot{u}(s)\,ds,
+    \end{equation*}
+    and therefore, assuming the $L^2$ Ritz-approximation rate $\|(I - R_h)z\|_{0,\Omega} \leq C_R h^r \|z\|_{r,\Omega}$,
+    \begin{equation*}
+        \|w_2^n\|_{0,\Omega} \leq \frac{C_R h^r}{\Delta t}\int_{t_{n-1}}^{t_n} \|\dot{u}(s)\|_{r,\Omega}\,ds.
+    \end{equation*}
+\end{itemize}
+Now choose $v_h = \eta_h^n \in V_h$ in~\eqref{eq:semi-discrete-eta}:
 \begin{equation}\label{eq:fully-discrete-eta-bnd}
-    (D_{\Delta t} \eta_h^n, \eta_h^n) + a(\eta_h^n, \eta_h^n) = (w_1^n, \eta_h^n) + (w_2^n, \eta_h^n).
+    (D_{\Delta t} \eta_h^n, \eta_h^n)_{0,\Omega} + a(\eta_h^n, \eta_h^n) = (w_1^n + w_2^n, \eta_h^n)_{0,\Omega}.
 \end{equation}
-The first term can be bounded via Young's inequality:
-\begin{tightalign*}
-    (D_{\Delta t} \eta_h^n, \eta_h^n) = \left(\frac{\eta_h^{n-1}-\eta_h^n}{\Delta t}, \eta_h^n\right) &= \frac{(\eta_h^n, \eta_h^n}{\Delta t} - \frac{(\eta_h^{n}, \eta_h^{n-1})}{\Delta t}\\
-    &\geq \frac{\|\dot\eta_h^n\|^2}{\Delta t} - \frac{1}{2\Delta t}\left(\|\dot\eta_h^n\|^2 + \|\eta_h^{n-1}\|^2\right) \tag{Young} \\ %! what choice was done here?
-    &= \frac{1}{2}\left(\frac{\|\dot\eta_h^n\|^2 - \|\dot\eta_h^{n-1}\|^2}{\Delta t}\right),
-\end{tightalign*}
-and substituting in~\eqref{eq:fully-discrete-eta-bnd} we get 
+Applying Cauchy-Schwarz to $(\eta_h^{n-1}, \eta_h^n)_{0,\Omega} \leq \|\eta_h^{n-1}\|_{0,\Omega}\|\eta_h^n\|_{0,\Omega}$ on the left and dropping the non-negative term $a(\eta_h^n, \eta_h^n) \geq \alpha\|\eta_h^n\|_V^2 \geq 0$ gives
+\begin{equation*}
+    \frac{1}{\Delta t}\left(\|\eta_h^n\|_{0,\Omega}^2 - \|\eta_h^{n-1}\|_{0,\Omega}\|\eta_h^n\|_{0,\Omega}\right) \leq (D_{\Delta t}\eta_h^n, \eta_h^n)_{0,\Omega} + a(\eta_h^n, \eta_h^n) \leq \|w_1^n+w_2^n\|_{0,\Omega}\|\eta_h^n\|_{0,\Omega}.
+\end{equation*}
+Dividing by $\|\eta_h^n\|_{0,\Omega}/\Delta t$ (valid trivially if $\|\eta_h^n\|_{0,\Omega}=0$) yields the one-step recursion
 \begin{equation}
-    \frac{1}{\Delta t}\left(\|\eta_h^n\|^2 + (\eta_h^n, \eta_h^{n-1})\right) + \underbrace{\alpha\|\eta_h^n\|^2}_{\geq 0} \leq (w_1^n + w_2^n, \eta_h^n).
-\end{equation}
-Dropping the coercive term, and using $ab\geq \|a\|\|b\|$ and the Cauchy-Schwarz inequality on the right hand side, we obtain
-\begin{equation}
-    \frac{1}{\Delta t}\left(\|\eta_h^n\|^2 - \|\eta_h^n\|\|\eta_h^{n-1}\|\right) \leq \|w_1^n+w_2^n\|\|\eta_h^n\|,
-\end{equation}
-and dividing by $\|\eta_h^n\|/\Delta t$ and adding $\|\eta_h^{n-1}\|$ on both sides, we get the bound
-\begin{equation}
-    \|\eta_h^n\|\leq \|\eta_h^{n-1}\| + \Delta t\|w_1^n+w_2^n\|.
+    \|\eta_h^n\|_{0,\Omega} \leq \|\eta_h^{n-1}\|_{0,\Omega} + \Delta t\,\|w_1^n+w_2^n\|_{0,\Omega}.
 \end{equation} 
-Summing over $n\in\{1,\dots,M\}$, and telescoping on the left hand side, we get 
+Summing from $n=1$ to $m$ ($1\leq m\leq M$) telescopes the left-hand side and cancels the $\frac{1}{\Delta t}$ factor in $\|w_2^n\|_{0,\Omega}$:
 \begin{tightalign*}
-    \|\eta_h^M\| &\leq \|\eta_h^0\| + \Delta t \sum_{n=1}^M \left(\|w_1^n+ w_2^n\|_0\right)\\
-    &\leq \|\eta_h^0\| + \Delta t \sum_{n=1}^M \left(\|w_1^n\|_0 + \|w_2^n\|_0\right)\tag{triangle inequality}\\
-    &= \|\eta_h^0\| + \Delta t \sum_{n=1}^M \|w_1^n\|_0 + \Delta t \sum_{n=1}^M \|w_2^n\|_0\\
-    &\leq  \|\eta_h^0\| + \Delta t \sum_{n=1}^M \frac{1}{\Delta t} \int_{t_{n-1}}^{t_n} \|w_1^n\|_0 ds + \Delta t \sum_{n=1}^M \frac{1}{\Delta t} \int_{t_{n-1}}^{t_n} \|w_2^n\|_0 ds\\
-    &=  \|\eta_h^0\| + \int_{0}^{T} \|w_1^n\|_0 ds + \int_{0}^{T} \|w_2^n\|_0 ds\\
-    &\leq \|\eta_h^0\| + (I-\Pi_h)\|\dot u\|_{L^1} + \Delta t \int_0^T \|\ddot{u}\| ds\\
-    &\leq \|\eta_h^0\| + Ch\|\dot u\|_{L^1} + \Delta t \int_0^T \|\ddot{u}\| ds. %! \Delta t missing in first term?!
+    \|\eta_h^m\|_{0,\Omega} &\leq \|\eta_h^0\|_{0,\Omega} + \Delta t \sum_{n=1}^m \|w_1^n\|_{0,\Omega} + \Delta t \sum_{n=1}^m \|w_2^n\|_{0,\Omega}\\
+    &\leq \|\eta_h^0\|_{0,\Omega} + \Delta t \sum_{n=1}^m \int_{t_{n-1}}^{t_n} \|\ddot{u}(w)\|_{0,\Omega}\,dw + \Delta t \sum_{n=1}^m \frac{C_R h^r}{\Delta t}\int_{t_{n-1}}^{t_n} \|\dot{u}(s)\|_{r,\Omega}\,ds\\
+    &= \|\eta_h^0\|_{0,\Omega} + \Delta t \int_0^{t_m} \|\ddot{u}(s)\|_{0,\Omega}\,ds + C_R h^r \int_0^{t_m} \|\dot{u}(s)\|_{r,\Omega}\,ds,
 \end{tightalign*}
-Thus, we got the final bound for the fully-discrete problem 
+giving at $m=M$ ($t_M = T$)
 \begin{equation}\label{eq:spacetime-estimate}
-    \|\eta_h^M\| \leq \|\eta_h^0\| + C\Delta t \|\ddot u\|_{L^1(L^2)} + Ch \|\dot u\|_{L^1(L^2)}.
+    \|\eta_h^M\|_{0,\Omega} \leq \|\eta_h^0\|_{0,\Omega} + \Delta t\, \|\ddot u\|_{L^1(0,T; L^2(\Omega))} + C_R h^r \|\dot u\|_{L^1(0,T; H^r(\Omega))}.
 \end{equation}
-Here, we can often take $\Delta t = h$, which allows us to control both terms linearly in $h$ and ensure the consistency of the method. Finally, due to the convergence rate of the Ritz projector we can immediately bound the norm of $\xi_h^n$, and thus we can conclude the convergence $\|e_h\|$ by summing the errors over $n$.
+Combining~\eqref{eq:spacetime-estimate} with $\|e_h^m\|_{0,\Omega} \leq \|\xi_h^m\|_{0,\Omega} + \|\eta_h^m\|_{0,\Omega}$ and $\|\xi_h^m\|_{0,\Omega} \leq C_R h^r \|u(t_m)\|_{r,\Omega}$ establishes full space-time convergence of order $\mathcal{O}(h^r + \Delta t)$ in $L^2(\Omega)$.
 
 \example{
-    One common example is the heat equation, stated as follows: Find $u$ in $L^2(0,T; H_0^1(\Omega))$ such that 
-        $$\langle \dot u, v\rangle + a(u,v) = 0 \qquad\forall v \in H_0^1(\Omega),$$
-where $a(u,v)\coloneqq (\grad u, \grad v)$. The previous developments show that we can approximate this problem using the k--th order FE space
-    $$ V_h = \{ u_h \in C(\Omega): u_h|_T \in \mathbb{P}_k\}, $$
-    using a backward Euler discretization in time, which yields the discrete system of finding $u^n_h$ in $V_h$
-    $$ \frac{1}{\Delta t}(u_h^n, v_h) + a(u^n_h, v_h) = F(v_h)+ \frac{1}{\Delta t}(u_h^{n-1}, v_h) \qquad \forall v_h\in V_h,$$
-    for given $u_h^0$. In fact, we obtain from~\eqref{eq:spacetime-estimate} the following convergence estimate: 
-    $$ \|u_h^n - u(t^n) \|_0 \leq C(h^k + \Delta t) . $$
-A common choice that stems from this estimate is to use $\Delta t = O(h^k)$.
+    Consider the heat equation with source $f$: find $u\in L^2(0,T; H_0^1(\Omega))$ with $\dot u\in L^2(0,T; H^{-1}(\Omega))$ such that $u(0)=u_0$ and
+    $$\langle \dot u(t), v\rangle + a(u(t),v) = \langle f(t), v\rangle \qquad\forall v \in H_0^1(\Omega),$$
+    where $a(u,v)\coloneqq (\grad u, \grad v)_{0,\Omega}$. Discretizing in space with conforming degree-$k$ Lagrange finite elements,
+    $$ V_h = \{ v_h \in C(\bar\Omega)\cap H_0^1(\Omega): v_h|_K \in \mathbb{P}_k \;\forall K\in\T_h\}, $$
+    and in time with backward Euler yields: given $u_h^0 = \pi_h u_0 \in V_h$, find $u_h^n\in V_h$ ($n=1,\dots,M$) such that
+    $$ \frac{1}{\Delta t}(u_h^n, v_h)_{0,\Omega} + a(u^n_h, v_h) = \langle f(t_n), v_h\rangle + \frac{1}{\Delta t}(u_h^{n-1}, v_h)_{0,\Omega} \qquad \forall v_h\in V_h.$$
+    When $\Omega$ has $H^2$-regularity and $u$ is smooth ($r = k+1$), estimate~\eqref{eq:spacetime-estimate} together with Lemma~\ref{lemma:aubin-nitsche} yields
+    $$ \max_{1\leq n\leq M} \|u(t_n) - u_h^n \|_{0,\Omega} \leq C(h^{k+1} + \Delta t) $$
+    (and $\mathcal{O}(h^k + \Delta t)$ in the $H^1$ norm; balancing temporal and spatial $L^2$ accuracy suggests $\Delta t = \mathcal{O}(h^{k+1})$, or switching to second-order Crank-Nicolson in time so $\Delta t = \mathcal{O}(h^{(k+1)/2})$).
 }

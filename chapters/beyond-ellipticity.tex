@@ -1,4 +1,4 @@
-The Lax-Milgram lemma~\ref{lemma:lax-milgram}, which we studied in Chapter~\ref{chapter:weak-forms-galerkin}, provides a powerful and straightforward tool for proving the well-posedness of elliptic boundary-value problems. While this condition holds for many important physical models, it is also remarkably fragile. For example, the operator $-\Delta: H_0^1(\Omega)\to H^{-1}(\Omega)$ is elliptic, but if we remove the minus sign, it loses that property. As this case is linear, it is possible to remap the unknown with $u\mapsto -u$, but it still feels unsatisfactory that the property is so fragile. Also, the introduction of lower-order terms as in the Helmholtz equation $(-\Delta u - k^2 u = f)$, can break the ellipticity condition.
+The Lax-Milgram lemma (Lemma~\ref{lemma:lax-milgram}), which we studied in Chapter~\ref{chapter:weak-forms-galerkin}, provides a powerful and straightforward tool for proving the well-posedness of elliptic boundary-value problems. While this condition holds for many important physical models, it is also remarkably fragile. For example, the operator $-\Delta: H_0^1(\Omega)\to H^{-1}(\Omega)$ is elliptic, but if we remove the minus sign, it loses that property. As this case is linear, it is possible to remap the unknown with $u\mapsto -u$, but it still feels unsatisfactory that the property is so fragile. Also, the introduction of lower-order terms as in the Helmholtz equation $(-\Delta u - k^2 u = f)$ can break the ellipticity condition.
 
 This raises a crucial question: how can we analyze the well-posedness of the vast class of problems that are not elliptic? The central result that tackles this problem is the \emph{generalized Lax-Milgram lemma}, also known as the \emph{Banach-Ne\v{c}as-Babu\v{s}ka (BNB) theorem}, which yields a sharp characterization of the well-posedness of problems via the surjectivity and injectivity of the associated operator.
 
@@ -32,20 +32,20 @@ First, we need to characterize the surjectivity and injectivity of bilinear oper
 
 To characterize the surjectivity of the operator, we use its topological dual.
 \begin{lemma}
-    Let $U$ and $V$ be Banach spaces and let $T$ be a linear continuous operator. $T$ is surjective if and only if $T'$ is injective with closed range, where $T'$ is the dual (or transpose) operator of $T$.
+    Let $U$ and $V$ be Banach spaces and let $T\in\mathcal{L}(U,V)$ be a linear continuous operator. Then $T$ is surjective if and only if $T'$ is injective with closed range, where $T'\in\mathcal{L}(V',U')$ is the Banach transpose of $T$.
     \begin{proof}
-        First, if $T$ is surjective, then $\im (T) = V$ is closed. By the closed range theorem~\ref{thm:closed-range-theorem}, $\ker(T')$ is also closed and 
+        First, if $T$ is surjective, then $\im (T) = V$ is closed in $V$. By the closed range theorem (Theorem~\ref{thm:closed-range-theorem}), $\im(T')$ is closed in $U'$ and
         \begin{equation}
-            \im (T) = \ker (T')^\bot = 
-            \{v\in V: \langle v', v\rangle = 0,\quad \forall v' \in \ker(T')\},
+            \im (T) = \phantom{.}^\circ(\ker T') = 
+            \{v\in V: \langle v', v\rangle_{V'\times V} = 0\quad \forall v' \in \ker(T')\}.
         \end{equation}
-        where $\ker(T')$ is the kernel of $T'$. Now, since $V = \im(T) = \ker(T')^\bot$, then, for each $v' \in \ker(T')$, it holds that $ \langle v', v\rangle = 0$ $\forall v \in V$, which means that $v' = 0$. Thus, $\ker(T') = \{0\}$, so $T'$ is injective.
+        Since $V = \im(T) = \phantom{.}^\circ(\ker T')$, every $v' \in \ker(T')$ satisfies $\langle v', v\rangle_{V'\times V} = 0$ for all $v \in V$, which implies $v' = 0$. Thus $\ker(T') = \{0\}$, so $T'$ is injective with closed range.
 
-        For the proof in the other direction, we get from the closed range theorem~\ref{thm:closed-range-theorem} that also $\im(T)$ is closed. By contradiction, consider $v$ in $V$ such that $v\not\in \im(T)$. By the Hahn-Banach extension corollary~\ref{cor:hahn-banach-extension} we get that there exists $f$ in $V'$ such that $f(\im(T)) = 0$ and $f(v)=1$\footnote{This is an improvement over Urysohn's lemma, which yields only a possibly nonlinear function}. This implies that $\langle f, Tu\rangle_{V'\times V} = 0$ for all $u\in U$, and by taking transposes, we get 
+        Conversely, assume $T'$ is injective with closed range. By the closed range theorem (Theorem~\ref{thm:closed-range-theorem}), $\im(T)$ is closed in $V$. Suppose by contradiction that there exists $v\in V\setminus \im(T)$. By Corollary~\ref{cor:hahn-banach-extension} of the Hahn-Banach theorem, there exists $f\in V'$ such that $f(\im(T)) = 0$ and $f(v)=1$. Then $\langle f, Tu\rangle_{V'\times V} = 0$ for all $u\in U$, and by definition of the transpose,
         \begin{equation*}
-            0 = \langle f, Tu\rangle_{V'\times V} = \langle T'f, u\rangle_{V'\times V} \qquad \forall u\in U.
+            0 = \langle f, Tu\rangle_{V'\times V} = \langle T'f, u\rangle_{U'\times U} \qquad \forall u\in U.
         \end{equation*}
-        This implies that $T'f=0$, and since we assumed that $T'$ is injective, we have $f=0$, which contradicts $f(v)=1$. 
+        This implies $T'f=0$, and injectivity of $T'$ forces $f=0$, contradicting $f(v)=1$. 
     \end{proof}
 \end{lemma}
 Combining both lemmas, we can write
@@ -84,41 +84,41 @@ where $R_U: U\to U'$ and $R_V: V\to V'$ are Riesz maps. Then, using the Riesz re
     \ge c \| v \|_{V} \quad \forall v\in V
     \\&\Longleftrightarrow 
     c \| v \|_{V}  
-    \le \sup_{u\in U}\frac{(Tu, v)}{\| u \|_{U}} \quad \forall v\in V
+    \le \sup_{u\in U\setminus\{0\}}\frac{(Tu, v)_V}{\| u \|_{U}} \quad \forall v\in V
     \\&\Longleftrightarrow 
-    0 < c \le \inf_{v\in V}\sup_{u\in U}
-    \frac{(Tu, v)}{\| u \|_{U}\| v \|_{V}}.
+    0 < c \le \inf_{v\in V\setminus\{0\}}\sup_{u\in U\setminus\{0\}}
+    \frac{(Tu, v)_V}{\| u \|_{U}\| v \|_{V}}.
 \end{tightalign*}
 
 Now, we can characterize the injectivity of the operator.
 \begin{lemma}
     Let $U$ and $V$ be Banach spaces and let $T:U\to V$ be a linear continuous operator. Then, $T$ is injective if and only if 
     \begin{equation}
-        \sup_{v'\in V'} \langle Tu, v'\rangle_{V\times V'} > 0 
-        \quad \forall u\in U\text{, }u \neq 0
+        \sup_{v'\in V'} \langle v', Tu\rangle_{V'\times V} > 0 
+        \quad \forall u\in U\setminus\{0\}.
     \end{equation}
     \begin{proof}
-        Suppose that $T$ is injective. If $u\neq 0$, then $Tu \neq 0$, and so, for some $v'\in V'$, we have that $\langle Tu, v'\rangle_{V\times V'} \neq 0$. Which implies the right side of the equivalence. Now, assume the right side of the equivalence. By contradiction, if $T$ is non injective, there exists $u\in U $ with $u\neq 0$ such that $Tu = 0$, which contradicts the hypothesis.
+        Suppose that $T$ is injective. If $u\neq 0$, then $Tu \neq 0$, so by Corollary~\ref{cor:hahn-banach-extension} there exists $v'\in V'$ such that $\langle v', Tu\rangle_{V'\times V} \neq 0$ (replacing $v'$ by $-v'$ if needed gives $>0$). Conversely, if the supremum is strictly positive for every $u\neq 0$, then $Tu=0$ forces $u=0$, so $T$ is injective.
     \end{proof}
 \end{lemma}
 
-Now that we have characterized injectivity and surjectivity of operators, we can now postulate a generalized version of the Lax-Milgram lemma. Our continuous problem is the same as in Section~\ref{sec:galerkin}, where we seek to find $u\in U$ such that $a(u,v)=f(v)$ for all $v\in V$. In a general setting, it is enough to consider $U$ a Banach space and $V$ a reflexive Banach space, but we state the theorem in the particular case where $U$ and $V$ are Hilbert spaces. 
+Having characterized injectivity and surjectivity of operators, we can now state the generalized Lax-Milgram theorem for our continuous problem of finding $u\in U$ such that $a(u,v)=f(v)$ for all $v\in V$, where $U$ is a Banach space and $V$ is a reflexive Banach space (so $V''\cong V$ when applying the preceding lemmas to $A: U \to V'$).
 
-\begin{theorem}(Generalized Lax-Milgram; Banach-Ne\v{c}as-Babu\v{s}ka)
+\begin{theorem}[Generalized Lax-Milgram; Banach-Ne\v{c}as-Babu\v{s}ka]
 \label{theorem:generalized-lax-milgram}
-    Consider $U$, $V$ Banach spaces with $V$ reflexive and a bounded bilinear form $a:U\times V \to \mathbb{R}$. Then, there exists a unique $u\in U$ for each $F\in V'$ such that 
+    Consider $U$, $V$ Banach spaces with $V$ reflexive and a bounded bilinear form $a:U\times V \to \mathbb{R}$. Then, there exists a unique $u\in U$ for each $f\in V'$ such that 
     \begin{equation}
-        a(u,v) = f(v),\quad \forall v \in V
+        a(u,v) = f(v)\qquad \forall v \in V
     \end{equation} 
-    if and only if the two following conditions hold:
+    if and only if the following two conditions hold:
     \begin{enumerate}
-        \item the \emph{inf-sup condition}, i.e. there exists $\alpha > 0$ such that 
+        \item the \emph{inf-sup condition}: there exists $\alpha > 0$ such that 
         \begin{equation}\label{eq:inf-sup-condition}
-            \sup_{u\in U,u\neq 0} \frac{a(u,v)}{\| u \|_{U}} \ge \alpha \| v \|_{V} \quad \forall v\in V\quad \text{ (surjective) }
+            \sup_{u\in U\setminus\{0\}} \frac{a(u,v)}{\| u \|_{U}} \ge \alpha \| v \|_{V} \qquad \forall v\in V \quad \text{(or symmetrically } \sup_{v\in V\setminus\{0\}}\frac{a(u,v)}{\|v\|_V} \ge \alpha\|u\|_U\;\forall u\in U\text{)},
         \end{equation}
-        \item 
+        \item the \emph{non-degeneracy} condition:
         \begin{equation}\label{eq:inf-sup-injectivity}
-            \sup_{v\in V} a(u,v) > 0 \quad \forall u\in U,\,\, u\neq 0 \quad \text{ (injective) }.
+            \sup_{v\in V} a(u,v) > 0 \quad \forall u\in U\setminus\{0\} \qquad \Big(\text{or } (\forall u\in U,\; a(u,v)=0) \implies v=0 \text{ for the second form}\Big).
         \end{equation}
     \end{enumerate}
     Moreover, the following a priori estimate holds: 
@@ -127,104 +127,95 @@ Now that we have characterized injectivity and surjectivity of operators, we can
     \end{equation}
 \end{theorem}
 
-In practice, the Lax-Milgram lemma and the generalized Lax-Milgram lemma provide different guarantees for the discrete system: the Lax-Milgram lemma is equivalent to stating that the matrix $\ten\mathcal{A}$ associated with the method is positive definite, whereas the generalized Lax-Milgram lemma are equivalent to its invertibility. For details, see~\cite[Sect. 2.1.3]{ern2004theory}.
+In practice, the Lax-Milgram lemma and the generalized Lax-Milgram theorem provide different algebraic guarantees for a discrete system: Lax-Milgram corresponds to the matrix $\mat A$ being positive definite, whereas generalized Lax-Milgram corresponds to $\mat A$ being invertible; see~\cite[Section 2.1.3]{ern2004theory}.
 
-The condition~\ref{eq:inf-sup-condition} is called \emph{inf-sup} because it is often stated and used in the alternative, equivalent way: there exists $\alpha>0$ such that 
+Condition~\eqref{eq:inf-sup-condition} is called \emph{inf-sup} because it is equivalently written as: there exists $\alpha>0$ such that 
 \begin{equation}
-    \inf_{v\in V}\sup_{u\in U,u\neq 0} \frac{a(u,v)}{\| u \|_{U}\|v\|_{V}} \ge \alpha.
+    \inf_{v\in V\setminus\{0\}}\sup_{u\in U\setminus\{0\}} \frac{a(u,v)}{\| u \|_{U}\|v\|_{V}} = \inf_{u\in U\setminus\{0\}}\sup_{v\in V\setminus\{0\}} \frac{a(u,v)}{\| u \|_{U}\|v\|_{V}} \ge \alpha.
 \end{equation}
 
-We note that injectivity can be equivalently stated as an inf-sup condition simply by inverting the arguments in the surjectivity part of the proof. In fact, consider $U_N\subset U$ and $v'_N\in V'_N\subset V$ discrete spaces, and define as $A:U \to V'$ the linear operator induced by the bilinear form $a$:
-    $$ \langle Au, v\rangle_{V'\times V} \coloneqq a(u,v) \qquad \forall u\in U, v\in V. $$
-Then, we readily obtain that 
+Notice why the continuous inf-sup condition does \emph{not} pass automatically to conforming discrete subspaces $U_N\subset U$ and $V_N\subset V$: restricting the supremum to a smaller set $V_N \subset V$ lowers its value,
 \begin{equation*}
-    \|A'v_N'\|_{U'} = \sup_{u\in U}\frac{\langle u, A'v_N'\rangle}{\|u\|_U} \geq \sup_{u_N\in U_N}\frac{\langle u_N, A'v_N'\rangle}{\|u_N\|_U},
+    \sup_{v\in V\setminus\{0\}}\frac{a(u_N, v)}{\|v\|_V} \geq \sup_{v_N\in V_N\setminus\{0\}}\frac{a(u_N, v_N)}{\|v_N\|_V},
 \end{equation*}
-which establishes our claim. Despite this, one can still recover convergence as before. To see this, consider $u$ and $u_N$ the continuous and discrete solutions given by the following problems with $a:U\times V \to \R$:
+so the lower bound $\alpha\|u_N\|_U$ on the left does not bound the discrete supremum on the right from below! Nevertheless, \emph{when} the discrete spaces $(U_N, V_N)$ satisfy a discrete inf-sup condition with constant $\alpha_N > 0$ (and $\dim U_N = \dim V_N$), one recovers quasi-optimality (Babuška's lemma). Indeed, let $u\in U$ and $u_N\in U_N$ solve
 \begin{equation*}
-    \begin{aligned}
-        a(u,v) &= f(v) &&\forall v\in V,\\
-        a(u_N, v_N) &= f(v_N) &&\forall v_N\in V_N.
-    \end{aligned}
+    a(u,v) = f(v) \quad \forall v\in V, \qquad a(u_N, v_N) = f(v_N) \quad \forall v_N\in V_N,
 \end{equation*}
-These bilinear forms make sense when looking at the operator equation from $A$. Both problems are well-posed are both operators are surjective, which implies that 
+so Galerkin orthogonality gives $a(u - u_N, v_N) = 0$ for all $v_N\in V_N$. Then for any $\xi_N\in U_N$, since $u_N - \xi_N \in U_N$, the discrete inf-sup condition and Galerkin orthogonality yield
 \begin{equation*}
-    a(u-u_N, v) = 0  \qquad \forall v_N \in V_N.
+    \alpha_N \| u_N - \xi_N \|_U \leq \sup_{v_N\in V_N\setminus\{0\}} \frac{a(u_N - \xi_N, v_N)}{\|v_N\|_V} = \sup_{v_N\in V_N\setminus\{0\}} \frac{a(u - \xi_N, v_N)}{\|v_N\|_V} \leq \| a \| \|u - \xi_N \|_U.
 \end{equation*}
-From the injectivity seen as an inf-sup condition we get that
+By the triangle inequality, $\|u - u_N\|_U \leq \|u - \xi_N\|_U + \|u_N - \xi_N\|_U \leq \left(1 + \frac{\|a\|}{\alpha_N}\right)\|u - \xi_N\|_U$, and taking the infimum over $\xi_N\in U_N$ with $C = \|a\|$ gives
 \begin{equation*}
-    \alpha \| u - u_N \|_U \leq \sup_{v_N\in V_N} \frac{a(u-u_N, v_N)}{\|v_N\|} \leq \| a \| \|u - \xi_N \|,
-\end{equation*}
-for some $\xi_N$ in $U_N$, as in the Lax-Milgram proof. Taking the infimum in $\xi_N$ and setting $C=\|a\|$ yields that
-\begin{equation*}
-    \| u - u_N \| \leq \frac{C}{\alpha}\text{dist}(u, U_N).
+    \| u - u_N \|_U \leq \left(1 + \frac{C}{\alpha_N}\right)\dist(u, U_N).
 \end{equation*}
 
 \section{The discrete inf-sup condition}\label{sec:inf-sup-discrete}
-The main difficulty in using the continuous inf-sup theory is that well-posedness of a discrete problem is not necessarily inherited from the continuous one. This is indeed the case when (i) the approximation (Galerkin) scheme is conformal and consistent, and (ii) the problem is elliptic, where can just use the Lax-Milgram lemma. 
+The main difficulty in using the continuous inf-sup theory is that well-posedness of a discrete problem is not necessarily inherited from the continuous one—unlike the conforming, consistent elliptic case, where we can simply invoke the Lax-Milgram lemma. 
 
-\paragraph{The elliptic case} We have seen that elliptic problems have the following a priori stability estimate
+\paragraph{The elliptic case} We have seen that elliptic problems satisfy the continuous stability estimate
 \begin{equation}
-    \alpha \|u\|_H \leq \|f\|_{H^*}\quad\text{ for }\quad a(u,v) = \langle f, v\rangle, \quad \forall v\in H,
+    \alpha \|u\|_H \leq \|f\|_{H'}\quad\text{ for }\quad a(u,v) = \langle f, v\rangle \quad \forall v\in H,
 \end{equation}
-which carries naturally to the discrete problem:
+which carries over directly to a conforming subspace $H_h\subset H$:
 \begin{equation}
-    \alpha \|u_h\|_H \leq \|f\|_{H^*}\quad\text{ for }\quad a(u_h,v_h) = \langle f, v\rangle, \quad \forall v_h\in H_h.
+    \alpha \|u_h\|_H \leq \|f\|_{H'}\quad\text{ for }\quad a(u_h,v_h) = \langle f, v_h\rangle \quad \forall v_h\in H_h.
 \end{equation}
-This can be rewritten as follows: denote the orthogonal projection $\Pi_h: H\to H_h $, and $R_H:H\to H^*$ the Riesz map. Then,
+This can be rewritten in operator form: denote by $\Pi_h: H\to H_h$ the $H$-orthogonal projection, and by $R_H:H\to H'$ the Riesz map. Then
 \begin{tightalign*}
-    &a(u,v) = \langle f, v\rangle_{H^*\times H}\quad \forall v\in H,\\
-    \iff &\langle Au, v\rangle_{H'\times H} = \langle f, v\rangle_{H'\times H}\quad \forall v\in H,\\
-    \iff &Au = f \quad\text{ in $H'$ and }(R^{-1}\circ A)u = R^{-1}f\quad\text{in }H.
+    &a(u,v) = \langle f, v\rangle_{H'\times H}\quad \forall v\in H\\
+    \iff &\langle Au, v\rangle_{H'\times H} = \langle f, v\rangle_{H'\times H}\quad \forall v\in H\\
+    \iff &Au = f \quad\text{in $H'$, i.e. }(R_H^{-1}\circ A)u = R_H^{-1}f\quad\text{in }H.
 \end{tightalign*}
-Also, we have
+Similarly, on $H_h$ we have
 \begin{tightalign*}
-    &a(u_h,v_h) = \langle f, v_h\rangle\quad\forall v_h\in H_h,\\
-    \iff &(R^{-1}\circ A u_h,v_h)_H = (R^{-1}f,v_h)_H\quad\forall v_h\in H_h,\\
+    &a(u_h,v_h) = \langle f, v_h\rangle_{H'\times H}\quad\forall v_h\in H_h\\
+    \iff &(R_H^{-1}\circ A u_h,v_h)_H = (R_H^{-1}f,v_h)_H\quad\forall v_h\in H_h\\
     \iff &\Pi_h\mathbb{A}u_h = \Pi_h\mathbb{F},
 \end{tightalign*}
-where $\mathbb{A} = R^{-1}\circ A$ and $\mathbb{F} = R^{-1}f$. The stability estimate gives, 
+where $\mathbb{A} = R_H^{-1}\circ A$ and $\mathbb{F} = R_H^{-1}f$. Applying discrete stability with right-hand side functional $(\Pi_h\mathbb{F}, \cdot)_H$ gives
 \begin{equation}
-    \|u_h\| \leq\frac{1}{\alpha}\|\Pi_h\mathbb{F}\| = \frac{1}{\alpha}\|\Pi_h\mathbb{A} u_h\|
+    \|u_h\|_H \leq\frac{1}{\alpha}\|\Pi_h\mathbb{F}\|_H = \frac{1}{\alpha}\|\Pi_h\mathbb{A} u_h\|_H.
 \end{equation}
-Finally, by duality, we get
+Finally, by duality on $H_h$,
 \begin{tightalign*}
-    \|u_h\| &\leq \frac{1}{\alpha}\|\Pi_h\mathbb{A}u_h\| = \frac{1}{\alpha}\sup_{v_h}\frac{(\Pi_h\mathbb{A}u_h,v_h)}{\|v_h\|}
-    =\frac{1}{\alpha}\sup_{v_h}\frac{\langle Au_h,v_h\rangle_{H'\times H}}{\|v_h\|} = \frac{1}{\alpha}\sup_{v_h}\frac{a(u_h,v_h)}{\|v_h\|}.
+    \|u_h\|_H &\leq \frac{1}{\alpha}\|\Pi_h\mathbb{A}u_h\|_H = \frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{(\Pi_h\mathbb{A}u_h,v_h)_H}{\|v_h\|_H}
+    =\frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{\langle Au_h,v_h\rangle_{H'\times H}}{\|v_h\|_H} = \frac{1}{\alpha}\sup_{v_h\in H_h\setminus\{0\}}\frac{a(u_h,v_h)}{\|v_h\|_H}.
 \end{tightalign*}
-We call this result,
+We call this inequality,
 \begin{equation}
-    \|u_h\| \leq C\sup_{v_h\in V_h}\frac{a(u_h,v_h)}{\|v_h\|},\qquad \forall u_h\in H_h
+    \|u_h\|_H \leq C\sup_{v_h\in H_h\setminus\{0\}}\frac{a(u_h,v_h)}{\|v_h\|_H}\qquad \forall u_h\in H_h,
 \end{equation}
-an \emph{discrete inf-sup condition}. One may readily see that this condition implies (discrete) injectivity as $Au_h=0$ implies $u_h = 0$.
+a \emph{discrete inf-sup condition}. One readily sees that it implies discrete injectivity, since $\Pi_h\mathbb{A}u_h=0$ forces $u_h = 0$.
 
-\paragraph{The general case} Consider now the approximate problem of finding $u_h\in W_h$ such that it satisfies the Galerkin scheme $a_h(u_h,v_h)=f_h(v_h)$ for all $v_h\in V_h$, where $a_h\approx a$ is not necessarily elliptic. From the generalized Lax-Milgram lemma~\ref{theorem:generalized-lax-milgram}, the well-posedness of this problem is equivalent to the following two discrete conditions: 
+\paragraph{The general case} Consider now the approximate problem of finding $u_h\in W_h$ satisfying the Petrov-Galerkin scheme $a_h(u_h,v_h)=f_h(v_h)$ for all $v_h\in V_h$, where $a_h\approx a$ is not necessarily elliptic. By Theorem~\ref{theorem:generalized-lax-milgram}, the well-posedness of this discrete problem is equivalent to the following two discrete conditions: 
 \begin{enumerate}
-    \item the \emph{discrete inf-sup condition}, i.e. there exists $\alpha_h > 0$ such that 
+    \item the \emph{discrete inf-sup condition}: there exists $\alpha_h > 0$ such that 
     \begin{equation}\label{eq:discrete-inf-sup-condition}
-        \inf_{w_h\in W_h}\sup_{v_h\in V_h} \frac{a_h(w_h, v_h)}{\|w_h\|_{W_h}\|v_h\|_{V_h}}\geq \alpha_h,
+        \inf_{w_h\in W_h\setminus\{0\}}\sup_{v_h\in V_h\setminus\{0\}} \frac{a_h(w_h, v_h)}{\|w_h\|_{W_h}\|v_h\|_{V_h}}\geq \alpha_h,
     \end{equation}
-    \item the injectivity condition
+    \item the discrete non-degeneracy condition:
     \begin{equation}\label{eq:discrete-injectivity-condition}
-        \forall v_h\in V_h, \quad (\forall w_h\in W_h, a_h(w_h,v_h)= 0)\implies (v_h=0).
+        \forall v_h\in V_h, \quad (\forall w_h\in W_h,\; a_h(w_h,v_h)= 0)\implies (v_h=0).
     \end{equation}
 \end{enumerate}
 
-These discrete conditions allow us to explicitly characterize the stiffness matrix $\ten\mathcal{A}$ that results from the Galerkin approximation.
+These discrete conditions characterize the stiffness matrix $\mat A \in \R^{\dim V_h \times \dim W_h}$ ($A_{ij} = a_h(\psi_j, \varphi_i)$) resulting from the Galerkin approximation.
 
-\begin{lemma}[Characterization of $\ten\mathcal{A}$ via discrete inf-sup]
+\begin{lemma}[Characterization of $\mat A$ via discrete inf-sup]
     The following statements hold:
     \begin{enumerate}
-        \item The discrete inf-sup condition~\eqref{eq:discrete-inf-sup-condition} holds if and only if $\ker \ten\mathcal{A} = \{\vec 0\}$.
-        \item The discrete injectivity condition~\eqref{eq:discrete-injectivity-condition} holds if and only if $\rank \ten\mathcal{A} = \dim V_h$, where $\rank\ten\mathcal{A} = \dim\im \ten\mathcal{A}$.
-        \item If $\dim W_h = \dim V_h$, then~\eqref{eq:discrete-injectivity-condition} and~\eqref{eq:discrete-injectivity-condition} are equivalent. 
+        \item The discrete inf-sup condition~\eqref{eq:discrete-inf-sup-condition} holds (for some $\alpha_h > 0$) if and only if $\ker \mat A = \{\vec 0\}$.
+        \item Condition~\eqref{eq:discrete-injectivity-condition} holds if and only if $\rank \mat A = \dim V_h$, where $\rank\mat A = \dim\im \mat A$.
+        \item If $\dim W_h = \dim V_h$, then~\eqref{eq:discrete-inf-sup-condition} and~\eqref{eq:discrete-injectivity-condition} are equivalent. 
     \end{enumerate}
     \begin{proof}
-        The proof follows from direct restatements of both conditions and the rank theorem (i.e. $\rank \ten\mathcal{A} + \dim\ker\ten\mathcal{A} = \dim V_h$), see~\cite[Proposition 2.21]{ern2004theory}
+        The proof follows from direct restatements of both conditions and the rank-nullity theorem ($\rank \mat A + \dim\ker\mat A = \dim W_h$); see~\cite[Proposition 2.21]{ern2004theory}.
     \end{proof}
 \end{lemma}
 
-Note that, even if the approximation is consistent and conformal, the continuous inf-sup and injectivity conditions \emph{do not translate} to their discrete counterparts. Despite this, the interpretation of the discrete conditions in matrix terms is almost identical to the interpretation of the continuous conditions in operator terms, and the only difference is that infinite dimension, the range of $\ten\mathcal{A}$ is automatically closed. Further, one can characterize $\alpha_h$ as the smallest singular value of $\ten\mathcal{A}$. 
+Note that, even if the approximation is consistent and conforming, the continuous inf-sup and non-degeneracy conditions \emph{do not translate} automatically to their discrete counterparts (and crucially, for uniform stability as $h\to 0$, one needs $\alpha_h \geq \alpha_0 > 0$ bounded away from zero independently of $h$). In finite dimensions, the range of $\mat A$ is automatically closed, and when orthonormal bases of $W_h$ and $V_h$ are chosen, $\alpha_h$ coincides with the smallest singular value of $\mat A$. 
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -232,7 +223,7 @@ Note that, even if the approximation is consistent and conformal, the continuous
 Despite the power of the inf-sup theory for studying the well-posedness of problems, verifying the inf-sup condition and the injectivity condition may take too much work, and there are certain classes of operators where this characterization can be simpler. One such class consists of \emph{Fredholm operators}, which consists of compact perturbations of operators. 
 
 The presentation of this section comes from the notes of Andrea Moiola on time-harmonic acoustic waves~\cite{moiola2021scattering}. Our reference problem will be the Helmholtz equation, given by the following strong form:
-\begin{equation}
+\begin{equation}\label{eq:helmholtz-bvp}
     \begin{aligned}
         -\Delta u -k^2 u = f, &&\tin \Omega,\\
         u=0, &&\ton \partial\Omega,
@@ -242,119 +233,109 @@ for some $f\in H^{-1}(\Omega)$ and some boundary conditions. This equation can b
 \begin{equation*}
     \ddot u - \Delta u = 0,
 \end{equation*}
-and consider a separation of variables procedure with $u(t,x) = V(t)U(x)$, as we did for Sturm-Liouville problems in Section~\ref{sec:sturm-liouville}. This results in 
+and consider a time-harmonic ansatz $u(t,x) = V(t)U(x)$ with $V(t) = e^{-ikt}$, analogous to separation of variables in Section~\ref{sec:separation-of-variables}. This results in 
 \begin{equation*}
-    \frac{\Delta U}{U} = k^2.
+    \frac{\Delta U}{U} = \frac{\ddot V}{V} = -k^2,
 \end{equation*}
-multiplying by $U$ gives the desired result. Regarding well-posedness, let's first explore what we can conclude with the Lax-Milgram lemma~\ref{lemma:lax-milgram}. We will assume $u$ in $H_0^1(\Omega)$ for simplicity, which yields the following weak form: Find $u$ in $H_0^1(\Omega)$ such that
+and multiplying by $-U$ gives $-\Delta U - k^2 U = 0$. Regarding well-posedness, let us first explore what we can conclude from the Lax-Milgram lemma (Lemma~\ref{lemma:lax-milgram}). Assuming homogeneous Dirichlet conditions ($u\in H_0^1(\Omega)$) for simplicity yields the weak form: find $u\in H_0^1(\Omega)$ such that
 \begin{equation}
-    a(u,v) = (\nabla u, \nabla v) - k^2(u,v) = \langle f, v\rangle, \quad \forall v\in H_0^1.
+    a(u,v) = (\nabla u, \nabla v)_{0,\Omega} - k^2(u,v)_{0,\Omega} = \langle f, v\rangle \qquad \forall v\in H_0^1(\Omega).
 \end{equation}
-Using $H_0^1(\Omega)$ with the norm induced by the seminorm $|v|_1 = \|\nabla v\|_0$, the Poincaré inequality~\eqref{eq:poincare-inequality} gives us $\|u\|_0\leq C_{\Omega}\|\nabla u\|_0$, and so the Lax-Milgram lemma hypotheses look as follows: 
+Equipping $H_0^1(\Omega)$ with the norm $|v|_{1,\Omega} = \|\nabla v\|_{0,\Omega}$, the Poincaré inequality~\eqref{eq:poincare-inequality} gives $\|v\|_{0,\Omega}\leq C_{\Omega}\|\nabla v\|_{0,\Omega}$, so the Lax-Milgram hypotheses read:
 \begin{itemize}
     \item Boundedness: 
     \begin{tightalign*}
-        a(u,v) &\leq \|\nabla u\|_0\|\nabla v\|_0 + k^2\|u\|_0\|v\|_0,\\ 
-        &\leq (1+k^2C_\Omega^2)|u|_1|v|_1.
+        |a(u,v)| &\leq \|\nabla u\|_{0,\Omega}\|\nabla v\|_{0,\Omega} + k^2\|u\|_{0,\Omega}\|v\|_{0,\Omega}\\ 
+        &\leq (1+k^2C_\Omega^2)|u|_{1,\Omega}|v|_{1,\Omega}.
     \end{tightalign*}
     \item Coercivity: 
     \begin{equation*}
         a(v,v) = \|\nabla v\|^2_{0,\Omega} - k^2\|v\|^2_{0,\Omega}.
     \end{equation*}
-    We note that, by the Poincaré inequality,
+    By the Poincaré inequality,
     \begin{equation}
-        k^2\|v\|^2_0 \leq k^2 C^2_{\Omega}\|\nabla v\|^2_0
+        k^2\|v\|^2_{0,\Omega} \leq k^2 C^2_{\Omega}\|\nabla v\|^2_{0,\Omega},
     \end{equation}
     and thus
     \begin{tightalign*}
-        a(v,v) &\geq \|\nabla v\|^2_0 - k^2C_\Omega^2\|\nabla v\|^2_0 \\
+        a(v,v) &\geq \|\nabla v\|^2_{0,\Omega} - k^2C_\Omega^2\|\nabla v\|^2_{0,\Omega} \\
         &= (1- k^2 C_\Omega^2)\|\nabla v\|^2_{0,\Omega}.
     \end{tightalign*}
-    In other words, the problem is well-possed if 
+    In other words, coercivity only guarantees well-posedness in the low-frequency regime
     \begin{equation*}
-        1-k^2C_\Omega^2 > 0 \iff k^2 < \frac{1}{C_\Omega^2}
+        1-k^2C_\Omega^2 > 0 \iff k^2 < \frac{1}{C_\Omega^2}.
     \end{equation*}
 \end{itemize}
 
-This is a very limited answer, so we will now study what happens for arbitrary $k\in\R$. To this end, we need to define \emph{compact} and \emph{Fredholm} operators, and the \emph{Fredholm alternative}.
-\begin{definition}[Compact operator]\label{def:compact-operator}
-    A linear operator $K:V \to V$ is \emph{compact} if the image of a bounded sequence admits a converging subsequence.
-\end{definition}
-\begin{definition}[Fredholm operator]\label{def:fredholm-operator}
-    A bounded linear operator is a \emph{Fredholm operator} if it is the sum of an invertible and a compact operator. 
+This is a very restrictive answer, so we now study what happens for arbitrary $k\in\R$. Recalling the definition of a compact operator (Definition~\ref{def:compact-operator}), we introduce \emph{Fredholm operators} (of index zero) and the \emph{Fredholm alternative}.
+\begin{definition}[Fredholm operator of index zero]\label{def:fredholm-operator}
+    A bounded linear operator $T\in\mathcal{L}(X,Y)$ between Banach spaces is a \emph{Fredholm operator (of index zero)} if it can be written as the sum of an invertible bounded linear operator and a compact linear operator. 
 \end{definition}
 
-The main result on Fredholm operators is the \emph{Fredholm alternative}.
+The main result on such operators is the \emph{Fredholm alternative}.
 \begin{theorem}[Fredholm alternative]\label{thm:fredholm-alternative}
-    A Fredholm operator $T$ is injective if and only if it is surjective. In such case, it has a bounded inverse $T^{-1}$.
+    A Fredholm operator (of index zero) $T\in\mathcal{L}(X,Y)$ is injective if and only if it is surjective. In that case, its inverse $T^{-1}\in\mathcal{L}(Y,X)$ exists and is bounded.
 \end{theorem}
 
-Note that in a finite-dimensional setting, all operators are compact since all bounded sequences in $\R^n$ or $\C^n$ contain converging subsequences. Thus, if the finite-dimensional spaces have the same dimension (i.e. the operator is associated to a square matrix), then it is Fredholm, and the Fredholm alternative automatically holds because injectivity and surjectivity are equivalent from the rank theorem.
+Note that in a finite-dimensional setting, all linear operators are compact since bounded sequences in $\R^n$ or $\C^n$ always contain convergent subsequences. Thus any square matrix defines a Fredholm operator of index zero, and the Fredholm alternative reduces to the rank-nullity equivalence between injectivity and surjectivity.
 
-Back in an infinite-dimensional setting, there is a simpler way of showing that an operator is Fredholm, i.e. through the \emph{Gårding inequality}.
+In infinite dimensions, a convenient way to prove that a variational operator is Fredholm is via a \emph{Gårding inequality}.
 \begin{definition}[Gårding inequality]\label{def:garding-inequality}
-    Consider $H\subset V$ Hilbert spaces with a continuous embedding $H\hookrightarrow V$. A bilinear form $a:H\times H\to \R$ satisfies a \emph{Gårding inequality} if there exist two positive constants $\alpha$, $C_V$ subject to, 
+    Consider Hilbert spaces $H\subset V$ with a continuous embedding $H\hookrightarrow V$. A bounded bilinear form $a:H\times H\to \R$ satisfies a \emph{Gårding inequality} if there exist constants $\alpha > 0$ and $C_V \geq 0$ such that
     \begin{equation}
-        a(v,v) \geq \alpha \|v\|^2_H - C_V\|v\|^2_V,\quad \forall v\in H
+        a(v,v) \geq \alpha \|v\|^2_H - C_V\|v\|^2_V \qquad \forall v\in H.
     \end{equation}
 \end{definition}
 \begin{corollary}
-    Asume that the embedding $H\hookrightarrow V$ is compact, and the operator $A: H\to H^*$ associated to $a:H\times H\to \R$ (i.e. $\langle Ax,y\rangle = a(x,y)$) satisfies the Gårding inequality. Then, $A$ is Fredholm. 
+    Assume that the embedding $i: H\hookrightarrow V$ is compact, and that the bounded bilinear form $a:H\times H\to \R$ satisfies a Gårding inequality. Then the induced operator $A: H\to H'$ ($\langle Ax,y\rangle_{H'\times H} = a(x,y)$) is Fredholm of index zero. 
     \begin{proof}
-        We note that, by the Gårding inequality, $a(u,v) + C_V(u,v)_V$ is invertible because of the Lax-Milgram lemma. We now try to write the equation in operator form. The form $(u,v)_V$ is handled as follows: set $T:V\to H^*$ as
+        By the Gårding inequality, the shifted bilinear form $a(u,v) + C_V(iu,iv)_V$ is elliptic on $H$, so its induced operator $B: H\to H'$ is invertible by the Lax-Milgram lemma. Define $T:V\to H'$ by
         \begin{equation}
-            \langle Tv, w\rangle_{H^*\times H} = "(v,w)_V"\equiv (v,iw)_V
+            \langle Tv, w\rangle_{H'\times H} \coloneqq (v, iw)_V \qquad \forall v\in V,\; \forall w\in H.
         \end{equation}
-        where $i: H\to V$ is the compact embedding. $T$ is clearly bounded:
+        Then $T$ is bounded:
         \begin{tightalign*}
-            \|Tv\|_{H^*} &= \sup_{w\in H}\frac{(v,iw)_V}{\|w\|_H},\\
-            &\leq \sup_{w\in H}\frac{\|v\|_V\|iw\|_V}{\|w\|_H},\\
-            &\leq \sup_{w\in H}\frac{\|v\|_V\|i\|\|w\|_H}{\|w\|_H},\\
-            &\leq \|i\|\|v\|.
+            \|Tv\|_{H'} &= \sup_{w\in H\setminus\{0\}}\frac{|(v,iw)_V|}{\|w\|_H}
+            \leq \sup_{w\in H\setminus\{0\}}\frac{\|v\|_V\|iw\|_V}{\|w\|_H}
+            \leq \|i\|_{\mathcal{L}(H,V)}\|v\|_V.
         \end{tightalign*}
-        Then, the operator associated to the problem is $B  \coloneqq A + C_V T\circ i$, where:
-        \begin{itemize}
-            \item $B$ is invertible,
-            \item $T$ is continuous,
-            \item $i$ is compact. 
-        \end{itemize}
-        The last two properties imply that $T\circ i$ is compact, as the composition of continuous and compact operators is compact. It follows that $A = B - C_V T\circ i$ is Fredholm.
+        Notice that $B = A + C_V (T\circ i)$, where $B\in\mathcal{L}(H,H')$ is invertible, $T\in\mathcal{L}(V,H')$ is continuous, and $i:H\to V$ is compact. Because the composition $T\circ i$ of a continuous and a compact operator is compact, $A = B - C_V (T\circ i)$ is the sum of an invertible and a compact operator, hence Fredholm.
     \end{proof}
 \end{corollary}
+(For the Helmholtz problem~\eqref{eq:helmholtz-bvp}, taking $H = H_0^1(\Omega)$ and $V = L^2(\Omega)$ immediately shows $A$ is Fredholm; by the Fredholm alternative, the Helmholtz problem is well-posed whenever $k^2$ is \emph{not} a Dirichlet eigenvalue of $-\Delta$!)
 
-We will require the following lemma regarding discrete stability of Fredholm operators. Details are provided in~\cite{sayas2019variational}.
+We will require the following lemma regarding discrete stability of Fredholm operators on a family of conforming subspaces $\{H_h\}_h \subset H$ satisfying $\lim_{h\to 0}\inf_{v_h\in H_h}\|v - v_h\|_H = 0$ for all $v\in H$; details are provided in~\cite{sayas2019variational}.
 \begin{lemma}\label{lemma:stability-fredholm}
-    Consider a bilinear form $a:H\times H\to \R$ associated to an injective Fredholm operator $A+K$. Then, there exists $C, h_0>0$ such that
+    Consider a bounded bilinear form $a:H\times H\to \R$ whose induced Fredholm operator $A+K:H\to H'$ is injective. Then there exist constants $C, h_0>0$ such that
     \begin{equation}
-        \|u_h\|_H\leq C\sup_{v_h}\frac{a(u_h,v_h)}{\|v_h\|},\quad \forall u_h\in H_h, \quad h\leq h_0
+        \|u_h\|_H\leq C\sup_{v_h\in H_h\setminus\{0\}}\frac{a(u_h,v_h)}{\|v_h\|_H} \qquad \forall u_h\in H_h, \quad \forall h\leq h_0.
     \end{equation}
-    In other words, discrete stability holds only for sufficiently fine meshes. 
+    In other words, discrete inf-sup stability holds for all sufficiently fine meshes. 
 \end{lemma}
 
-Now we can prove an a priori estimate 
-Consider the discrete problem
+From Lemma~\ref{lemma:stability-fredholm} we obtain an asymptotic Céa estimate. Consider the discrete problem of finding $u_h\in H_h$ such that
 \begin{equation}
-    a(u_h,v_h) + b(u_h,v_h) = \langle f, v_h\rangle
+    a(u_h,v_h) = \langle f, v_h\rangle \qquad \forall v_h\in H_h,
 \end{equation}
-where $a$ and $b$ are the bilinear forms associated to an elliptic and a compact operator respectively, and consider the Galerkin projection $G_h: H\to H_h$
+where $a$ induces the injective Fredholm operator $A+K$, and define for $h\leq h_0$ the Galerkin projector $G_h: H\to H_h$ by
 \begin{equation}
-    a(G_h u, v_h) + b(G_h u, v_h) = a(u, v_h) + b(u,v_h)
+    a(G_h u, v_h) = a(u, v_h) \qquad \forall v_h\in H_h
 \end{equation}
-Under the previous hypothesis, for $h\leq h_0$ we have, 
+(so $u_h = G_h u$). By Lemma~\ref{lemma:stability-fredholm}, for $h\leq h_0$ we have
 \begin{equation}
-    \|G_h u\|\leq C\sup_{v_h}\frac{a(G_h u, v_h) + b(G_h u, v_h)}{\|v_h\|}\leq C\|A+K\|\|u\|.
+    \|G_h u\|_H\leq C\sup_{v_h\in H_h\setminus\{0\}}\frac{a(G_h u, v_h)}{\|v_h\|_H} = C\sup_{v_h\in H_h\setminus\{0\}}\frac{a(u, v_h)}{\|v_h\|_H}\leq C\|A+K\|\|u\|_H,
 \end{equation}
-Then, $G_h$ is bounded. We observe that, as $G_h$ is a projection, it holds that $G_h\Pi_h = \Pi_h$, and thus
+so $G_h$ is uniformly bounded for $h\leq h_0$. Since $G_h v_h = v_h$ for every $v_h\in H_h$, we deduce for arbitrary $v_h\in H_h$:
 \begin{tightalign*}
-    \|u - G_h u\|&\leq \|u-\Pi_h u\| + \|\Pi_h u - G_h u\|,\\
-    &= \|u-\Pi_h u\| + \|G_h(\Pi_h u - u)\|,\\
-    &\leq (1+C\|A+K\|)\|u - \Pi_h u\|,
+    \|u - G_h u\|_H &\leq \|u - v_h\|_H + \|v_h - G_h u\|_H\\
+    &= \|u - v_h\|_H + \|G_h(v_h - u)\|_H\\
+    &\leq (1+C\|A+K\|)\|u - v_h\|_H.
 \end{tightalign*}
-which implies
+Taking the infimum over $v_h\in H_h$ yields
 \begin{equation}
-    \|u-u_h\|\leq (1+C\|A+K\|)\inf_{v_h\in H_h}\|u-v_h\|
+    \|u-u_h\|_H\leq (1+C\|A+K\|)\inf_{v_h\in H_h}\|u-v_h\|_H \qquad (h\leq h_0),
 \end{equation}
-which is a Céa estimate for sufficiently small $h$, similar to lemma~\ref{lemma:cea-estimate}.
+recovering a Céa-type quasi-optimality bound for sufficiently small $h$, analogous to Lemma~\ref{lemma:cea-estimate}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Saddle point problems}\label{sec:saddle-point}
 In this section we will study the well-posedness theory of saddle point problems. The presentation has been taken, mostly verbatim, from~\cite{gatica2014simple}, which is a great book mainly focused on mixed and saddle point problems. 
@@ -375,189 +356,163 @@ In this section we will study the well-posedness theory of saddle point problems
     \end{equation}
 \end{definition}
 
-To grasp the relevance of this formulations, let's first see some examples:
+To grasp the relevance of these formulations, let us first see some canonical examples:
 \begin{itemize}
-    \item \emph{Stokes}: the variational formulation of the Stokes equations reads:
+    \item \emph{Stokes}: the variational formulation of the incompressible Stokes equations (with $\vec u \in \vec H_0^1(\Omega)$ and $p\in L_0^2(\Omega)$) reads:
     \begin{equation}
         \begin{aligned}
-            (\nabla u, \nabla v) - (p, \dive v) &= \langle f, v \rangle &&\quad\forall v, \\
-            (\dive u, q) &= 0 &&\quad \forall q.
+            (\nabla \vec u, \nabla \vec v)_{0,\Omega} - (p, \dive \vec v)_{0,\Omega} &= \langle \vec f, \vec v \rangle &&\quad\forall \vec v \in \vec H_0^1(\Omega), \\
+            -(\dive \vec u, q)_{0,\Omega} &= 0 &&\quad \forall q \in L_0^2(\Omega).
         \end{aligned}
     \end{equation}
-    By inspection we see that $A=-\Delta$, $B=\dive$.
-    \item \emph{Darcy (or mixed Poisson)}: we are dealing with the problem
+    By inspection we see that $A=-\Delta$ and $B=-\dive$.
+    \item \emph{Darcy (or mixed Poisson)}: consider the homogeneous Dirichlet Poisson problem
     \begin{equation}
-        -\Delta u = f\quad \tin\Omega.
+        -\Delta u = f\quad \tin\Omega, \qquad u = 0 \quad \ton\partial\Omega.
     \end{equation}
-    Introducing the variable $\sigma = -\nabla u$, the problem now reads:
+    Introducing the flux variable $\vec\sigma = -\nabla u$, the first-order system reads:
     \begin{equation}
         \begin{aligned}
-            \dive \sigma &= f && \tin  \Omega\\ 
-            \sigma + \nabla u &= 0 && \ton \partial\Omega.
+            \dive \vec\sigma &= f && \tin \Omega,\\ 
+            \vec\sigma + \nabla u &= \vec 0 && \tin \Omega,\\
+            u &= 0 && \ton \partial\Omega.
         \end{aligned}
     \end{equation}
-    Testing the equation on $\tau$,
+    Testing the second equation against $\vec\tau \in H(\dive;\Omega)$ (integrating $(\nabla u, \vec\tau)_{0,\Omega} = -(u, \dive\vec\tau)_{0,\Omega}$ by parts using $\gamma_D u = 0$) and the first against $v\in L^2(\Omega)$ yields
     \begin{equation}
         \begin{aligned}
-            (\sigma, \tau) - (u, \dive \tau) &= 0
-            &&\quad\forall \tau, \\ 
-            (\dive \sigma, v) &= \langle f,v \rangle
-            &&\quad \forall v,
+            (\vec\sigma, \vec\tau)_{0,\Omega} - (u, \dive \vec\tau)_{0,\Omega} &= 0
+            &&\quad\forall \vec\tau \in H(\dive;\Omega), \\ 
+            -(\dive \vec\sigma, v)_{0,\Omega} &= -(f,v)_{0,\Omega}
+            &&\quad \forall v \in L^2(\Omega),
         \end{aligned}
     \end{equation}
-    where $A$ is the identity operator and $B=\dive$ as before.
-    \item \emph{Primal-mixed Poisson (Dirichlet with multipliers)}: consider the problem
+    where $A$ is the identity operator and $B=-\dive$.
+    \item \emph{Primal-mixed Poisson (Dirichlet conditions via Lagrange multipliers)}: consider
     \begin{equation}
         \begin{aligned}
-            -\Delta u &= f &&\tin \Omega \\ 
-            u &= g &&\ton \partial\Omega.
+            -\Delta u &= f &&\tin \Omega, \\ 
+            \gamma_D u &= g &&\ton \partial\Omega.
         \end{aligned}
     \end{equation}
-    Integration by parts yields:
+    Testing against $v\in H^1(\Omega)$ (without imposing boundary conditions on $H^1(\Omega)$!) and integrating by parts yields
     \begin{equation}
-        (\nabla u, \nabla v) - \langle \gamma_N u, \gamma_0 v \rangle = \langle f,v \rangle
+        (\nabla u, \nabla v)_{0,\Omega} - \langle \gamma_N(\grad u), \gamma_D v \rangle_{-1/2,1/2} = \langle f,v \rangle.
     \end{equation}
-    Define $\xi = -\gamma_N u$ and impose Dirichlet boundary conditions weakly, that is, $\forall \lambda \in H^{-1/2}(\partial\Omega)$,
+    Introducing the boundary multiplier $\xi \coloneqq -\gamma_N(\grad u) \in H^{-1/2}(\partial\Omega)$ and enforcing the Dirichlet boundary condition weakly against all $\lambda \in H^{-1/2}(\partial\Omega)$,
     \begin{equation}
-         \langle \lambda, \gamma_0 u \rangle = \langle \lambda, g \rangle.
+         \langle \lambda, \gamma_D u \rangle_{-1/2,1/2} = \langle \lambda, g \rangle_{-1/2,1/2},
     \end{equation}
-    Writing everything together shows a saddle point problem:
+    produces the saddle point problem for $(u,\xi)\in H^1(\Omega)\times H^{-1/2}(\partial\Omega)$:
     \begin{equation}
         \begin{aligned}
-            (\nabla u, \nabla v) + \langle \xi, \gamma_0 v \rangle &= \langle f,v \rangle &&\quad \forall v,\\ 
-            \langle \lambda, \gamma_0 u \rangle &= \langle \lambda, g \rangle &&\quad  \forall \lambda.
+            (\nabla u, \nabla v)_{0,\Omega} + \langle \xi, \gamma_D v \rangle_{-1/2,1/2} &= \langle f,v \rangle &&\quad \forall v\in H^1(\Omega),\\ 
+            \langle \lambda, \gamma_D u \rangle_{-1/2,1/2} &= \langle \lambda, g \rangle_{-1/2,1/2} &&\quad \forall \lambda\in H^{-1/2}(\partial\Omega).
         \end{aligned}
     \end{equation}
 \end{itemize}
 
-Now that we know some examples of saddle points problems, a natural question is to ask for conditions for the existence and uniqueness of solutions. Fortunately, this has already been done and it's known as the \emph{Ladyzhenskaya-Babu\v{s}ka-Brezzi Theory}, typically denoted as LBB theory.
-\begin{theorem}\label{thm:mixed}
-    Consider the problem
+Now that we know several examples of saddle point problems, a natural question is to find sharp conditions for existence, uniqueness, and stability. This is provided by the \emph{Ladyzhenskaya-Babu\v{s}ka-Brezzi (LBB)} (or \emph{Brezzi}) theory. Given Hilbert spaces $H$ and $Q$ and bounded bilinear forms $a:H\times H\to\R$ and $b:H\times Q\to\R$, we identify $A\in\mathcal{L}(H,H)$ and $B\in\mathcal{L}(H,Q)$ via Riesz representations ($(Au,v)_H = a(u,v)$ and $(Bv, q)_Q = b(v,q)$, with adjoint $B^*\in\mathcal{L}(Q,H)$, written $B^\top$ in block form).
+\begin{theorem}[Brezzi's splitting theorem]\label{thm:mixed}
+    Consider the variational saddle point problem: find $(u,p)\in H\times Q$ such that
     \begin{equation*}
-        \begin{bmatrix}
-            A & B^{T}\\ 
-            B & 0
-        \end{bmatrix}
-        \begin{bmatrix}
-            u \\ p
-        \end{bmatrix}
-        =
-        \begin{bmatrix}
-            f \\ g
-        \end{bmatrix}
+        \begin{aligned}
+            a(u,v) + b(v,p) &= \langle f, v\rangle_{H'\times H} &&\quad \forall v\in H, \\
+            b(u,q) &= \langle g, q\rangle_{Q'\times Q} &&\quad \forall q\in Q,
+        \end{aligned}
     \end{equation*}
-    Let $V = \ker B$ and $\Pi\colon H\to V$ the orthogonal projector. Suppose that
+    or equivalently $\begin{bmatrix} A & B^* \\ B & 0 \end{bmatrix}\begin{bmatrix} u \\ p \end{bmatrix} = \begin{bmatrix} R_H^{-1}f \\ R_Q^{-1}g \end{bmatrix}$. Let $V = \ker B = \{v\in H: b(v,q)=0\;\forall q\in Q\}$ and let $\Pi\colon H\to V$ be the $H$-orthogonal projector. Suppose that:
     \begin{itemize}
-        \item $\Pi A\colon V\to V$ is a bijection;
-        \item the bilinear form $b$ (associated to $B$) satisfies the inf-sup condition with constant $\beta$.
+        \item $\Pi A|_V\colon V\to V$ is a bijection (which holds in particular if $a$ is elliptic on $V\times V$);
+        \item the bilinear form $b$ satisfies the inf-sup condition with constant $\beta > 0$:
+        \begin{equation*}
+            \inf_{q\in Q\setminus\{0\}}\sup_{v\in H\setminus\{0\}} \frac{b(v,q)}{\|v\|_H \|q\|_Q} \geq \beta.
+        \end{equation*}
     \end{itemize}
-    Then, for each $(f,g)$ in $H'\times Q'$ there exists a unique pair $(u,p)\in H\times Q$ such that Theorem~\ref{thm:mixed} holds. Moreover, there is a positive constant $C=C(\|A\|, \| (\Pi A)^{-1}\|, \beta)$ such that
+    Then, for each $(f,g)\in H'\times Q'$ there exists a unique solution $(u,p)\in H\times Q$, and there exists a constant $C=C(\|a\|, \| (\Pi A|_V)^{-1}\|, \beta) > 0$ such that
     \begin{equation*}
-        \| (u,p) \| \le C \left( \|f\| + \|g\| \right) 
+        \| u \|_H + \| p \|_Q \le C \left( \|f\|_{H'} + \|g\|_{Q'} \right).
     \end{equation*}
     \begin{proof}
-        Exercise :)
+        Exercise (see~\cite[Theorem 2.1]{gatica2014simple}).
     \end{proof}
 \end{theorem}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\paragraph{Common example: Darcy} We will present a the worked example of Darcy's problem, to be analyzed using the LBB theory. Its weak form is given as follows: Consider $\vec H=H(\dive; \Omega)\cap \{\vec u\cdot \vec n=0\}$ and $Q=L^2(\Omega)$, then find $(u,p)$ in $H\times Q$ such that
+\paragraph{Worked example: Darcy's problem} Let us analyze Darcy's problem with homogeneous no-flux boundary conditions ($\gamma_N\vec u = 0$ on $\partial\Omega$) using Brezzi's theorem. Because $\int_\Omega \dive\vec v\,dx = \langle \gamma_N\vec v, 1\rangle_{\partial\Omega} = 0$ for all $\vec v\in H_0(\dive;\Omega)$, the pressure is determined up to an additive constant and the source $g$ must have zero mean; hence we set $\vec H = H_0(\dive;\Omega)$ and $Q = L_0^2(\Omega) \coloneqq \{q\in L^2(\Omega): \int_\Omega q\,dx = 0\}$, and seek $(\vec u, p)\in \vec H\times Q$ such that
 \begin{equation}
     \begin{aligned}
-        (\ten K^{-1}\vec u, \vec v) - (\dive \vec v, p) &= \langle f,\vec v\rangle && \forall \vec v\in \vec H, \\
-        (\dive \vec u, q)  &= \langle g, q\rangle && \forall q \in Q,
+        (\ten K^{-1}\vec u, \vec v)_{0,\Omega} - (\dive \vec v, p)_{0,\Omega} &= \langle \vec f,\vec v\rangle && \forall \vec v\in \vec H, \\
+        -(\dive \vec u, q)_{0,\Omega}  &= -\langle g, q\rangle && \forall q \in Q,
     \end{aligned}
 \end{equation}
-where $\ten K$ is symmetric and positive definite ($ k_1|\vec x|^2 \leq \vec x\cdot \ten K^{-1}\vec x \leq k_2 |\vec x|^2$), $f$ is in $\vec H'$ and $g$ is in $Q'$. We omit details regarding continuity as it is a simply application of the Cauchy-Schwarz inequality. The bilinear forms to be studied here are $a(\vec u, \vec v) = (\ten K^{-1}\vec u, \vec v)$ and $b(\vec v, q) = (\dive \vec v, q)$.
+where $\ten K$ is symmetric and uniformly positive definite ($k_1|\vec x|^2 \leq \vec x\cdot \ten K^{-1}\vec x \leq k_2 |\vec x|^2$), $\vec f\in \vec H'$, and $g\in Q'$. Continuity of $a(\vec u, \vec v) = (\ten K^{-1}\vec u, \vec v)_{0,\Omega}$ and $b(\vec v, q) = -(\dive \vec v, q)_{0,\Omega}$ follows immediately from Cauchy-Schwarz.
 \begin{itemize}
-    \item First, we need to show that $\Pi A|_V$ is invertible. To better understand this operator, we recall that $\Pi$ is the orthogonal projector of $\vec H$ into $\vec V = \ker B$, so let's look into all the pieces to make sense out of it. First, $B:H\to Q$ is the operator given by 
-    \begin{equation*}
-        (B\vec v, q) = (\dive \vec v, q),
-    \end{equation*}
-    and thus, as $L^2$ can be identified with its dual, we have that simply $B = \dive$ and thus $\vec V = \{\vec v \in \vec H: \dive \vec v = 0\}$, i.e. the space of solenoidal functions in $H(\dive;\Omega)$ with null normal component on the boundary. Second, the projection $\Pi$ is surjective, and thus 
+    \item \emph{Invertibility of $\Pi A|_V$ on $\vec V = \ker B$}: Since $(B\vec v, q)_{0,\Omega} = -(\dive \vec v, q)_{0,\Omega}$ for all $q\in L_0^2(\Omega)$ and $\int_\Omega \dive\vec v\,dx = 0$ for all $\vec v\in\vec H$, we have $\vec V = \ker B = \{\vec v \in \vec H: \dive \vec v = 0\}$ (solenoidal fields in $H_0(\dive;\Omega)$). For $\vec u, \vec v \in \vec V$, $(\Pi A\vec u, \vec v)_{\vec H} = (A\vec u, \Pi\vec v)_{\vec H} = (A\vec u, \vec v)_{\vec H} = a(\vec u, \vec v)$. On $\vec V$, $\dive\vec u = 0$, so $\|\vec u\|_{\dive}^2 = \|\vec u\|_{0,\Omega}^2 + \|\dive\vec u\|_{0,\Omega}^2 = \|\vec u\|_{0,\Omega}^2$, and therefore $a$ is elliptic on $\vec V\times\vec V$ with respect to the full $H(\dive;\Omega)$ norm:
     \begin{equation}
-        \langle \Pi A|_V \vec u, \vec v\rangle
+        a(\vec u, \vec u) = (\ten K^{-1}\vec u, \vec u)_{0,\Omega} \geq k_1 \| \vec u \|_{0,\Omega}^2 = k_1 \| \vec u\|_{\dive}^2 \qquad\forall \vec u \in \vec V.
     \end{equation}
-    which is defined for all $\vec u, \vec v$ in $\vec H$, can be written analogously as 
-    \begin{equation}
-        \langle \Pi A \vec u, \vec v\rangle
-    \end{equation}
-    for $\vec u$ in $\vec V$ and $\vec v$ in $\vec H$, where $A\vec u$ belongs to $\vec H$. Finally, $\Pi:\vec H\to\vec V$ is an orthogonal projector, meaning that if we denote $\vec H = \vec V \oplus \vec V^\perp$ and $\vec v = \vec v_0 + \vec v^\perp$, we obtain
-    \begin{equation}
-        \langle A \vec u, \vec v_0\rangle
-    \end{equation}
-    with $\vec u$ in $\vec V$ and $\vec v_0$ in $\vec V$. In other words, the operator $\Pi A|_V$ is simply the restricted bilinear form $a: \vec V\times \vec V \to \R$, given by
-    \begin{equation}
-        a(\vec u, \vec v) = (\ten K^{-1}\vec u, \vec v) \qquad\forall \vec u, \vec v \in \vec V
-    \end{equation}
-    In such a space, the form $a$ is elliptic: 
-    \begin{equation}
-        a(\vec u, \vec u) = (\ten K^{-1}\vec u, \vec u) \geq k_1 \| \vec u \|_0^2 = k_1 \| \vec u\|_{\dive}^2 \qquad\forall \vec u \in \vec V
-    \end{equation}
-    where the term $\|\dive \vec u\|$ can be trivially added as $\dive \vec u = 0$ for $\vec u$ in $\vec V$. This shows that $\Pi A|_V$ is invertible using the Lax-Milgram lemma.
-    \item We now show the inf-sup property. For this, we will use the auxiliary problem technique. Consider the following problem
+    By the Lax-Milgram lemma, $\Pi A|_V : \vec V \to \vec V$ is bijective.
+    \item \emph{Inf-sup condition for $b$}: Fix an arbitrary $q\in Q\setminus\{0\}$. Since $\int_\Omega q\,dx = 0$, $q$ satisfies the Neumann compatibility condition~\eqref{eq:neumann-compatibility}, so the auxiliary pure Neumann problem
     \begin{equation}
         \begin{aligned}
-            - \Delta z &= q && \tin \Omega \\
-            \grad z\cdot \vec n &= 0 &&\ton \partial\Omega,
+            - \Delta z &= q && \tin \Omega, \\
+            \gamma_N(\grad z) &= 0 &&\ton \partial\Omega,
         \end{aligned}
     \end{equation}
-    which we have already shown to be invertible in the subspace of $H^1$ that is orthogonal to the constants. Thus, it holds that the function $\tilde{\vec u} = -\grad z$ is such that it belongs to $\vec H$ and satisfies that $\|\tilde{\vec u}\|_0 \leq C \| q\|_0$, which comes from the \emph{a-priori} (or stability) estimate. Also, as $\dive \tilde{\vec u} = q$, we have $\|\tilde{\vec u}\|_{\dive} \leq (C+1)\|q\|$. Going back to the original problem, we want to show that there exists $\beta>0$ such that
+    admits a unique zero-mean weak solution $z\in H^1(\Omega)$ satisfying $\|\grad z\|_{0,\Omega} \leq C \|q\|_{0,\Omega}$. Setting $\tilde{\vec u} \coloneqq -\grad z \in [L^2(\Omega)]^d$, we have $\dive\tilde{\vec u} = -\Delta z = q \in L^2(\Omega)$ and $\gamma_N\tilde{\vec u} = 0$ (by comparing $(\tilde{\vec u}, \grad\psi)_{0,\Omega} + (\dive\tilde{\vec u}, \psi)_{0,\Omega} = -(\grad z, \grad\psi)_{0,\Omega} + (q, \psi)_{0,\Omega} = 0$ for all $\psi\in H^1(\Omega)$ with~\eqref{eq:ibp-normal-trace}), so $\tilde{\vec u}\in \vec H = H_0(\dive;\Omega)$ with $\|\tilde{\vec u}\|_{\dive} \leq (C+1)\|q\|_{0,\Omega}$. Substituting $\vec v = -\tilde{\vec u}$ into the supremum yields
     \begin{equation}
-        \sup_{\vec v\in \vec H}\frac{b(\vec v, q)}{\|\vec v\|} \geq \beta \|q\|_0 \qquad \forall q \in Q
+        \sup_{\vec v\in \vec H\setminus\{\vec 0\}}\frac{b(\vec v, q)}{\|\vec v\|_{\dive}} \geq \frac{(\dive \tilde{\vec u}, q)_{0,\Omega}}{\|\tilde{\vec u}\|_{\dive}}\geq \frac{\|q\|_{0,\Omega}^2}{(C+1)\|q\|_{0,\Omega}} = \beta \|q\|_{0,\Omega},
     \end{equation}
-    Using our previously constructed solution, we obtain
-    \begin{equation}
-        \sup_{\vec v\in \vec H}\frac{b(\vec v, q)}{\|\vec v\|} \geq \frac{(\dive \tilde{\vec u}, q)}{\|\tilde{\vec u}\|_{\dive}}\geq \frac{\|q\|_0^2}{(C+1)\|q\|} = \tilde\beta \|q\|
-    \end{equation}
-    where $\tilde \beta = 1/(C+1)$. This concludes the proof. We note that it was actually sufficient to show that for each $q$ there existed an element $\tilde{\vec u}$ in the desired space, as it proved the surjectivity of the operator $B$, but showing the complete inf-sup estimate was more instructive. 
+    with $\beta = 1/(C+1) > 0$.
 \end{itemize}
-Given that we have shown the required properties for $a$ and $b$, then there exists a unique and stable solution $(u,p)$ of Darcy's problem.
+By Theorem~\ref{thm:mixed}, Darcy's problem admits a unique and stable solution $(\vec u,p)\in \vec H\times Q$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Discretization of saddle point problems}\label{sec:discretization-saddle-point}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-We consider finite dimensional and conforming spaces $\{H_h\}_h \subset H$ and $\{Q_h\}_h \subset Q$. Then, given $\vec F$ in $H'$ and $G$ in $Q'$, the discrete problem reads: Find $(u_h, p_h)$ in $H_h \times Q_h$ such that 
+Consider conforming finite-dimensional spaces $\{H_h\}_h \subset H$ and $\{Q_h\}_h \subset Q$. Given $F\in H'$ and $G\in Q'$, the discrete saddle point problem reads: find $(u_h, p_h)\in H_h \times Q_h$ such that 
 \begin{equation}
     \begin{aligned}
-        a(u_h, v_h) + b(v_h, p_h) &= \langle F, v_h\rangle &&\forall v_h \in H_h \\
+        a(u_h, v_h) + b(v_h, p_h) &= \langle F, v_h\rangle &&\forall v_h \in H_h, \\
         b(u_h, q_h)  &= \langle G, q_h\rangle &&\forall q_h \in Q_h. 
     \end{aligned}
 \end{equation}
-The previous theory can be used in this context unchanged, with only some mild changes in the definition of the operators, which we do in the following before announcing the operators. Consider the induced operators $A_h:H_h\to H_h$ and $B_h: H_h\to Q_h$, defined using convenient Riesz operators as done previously, and define the kernel space 
+Defining the discrete induced operators $A_h:H_h\to H_h$ and $B_h: H_h\to Q_h$ and the discrete kernel
 \begin{equation}
-    V_h = \ker B_h = \{v_h \in H_h: b(v_h, q_h) = 0 \quad\forall q_h \in Q_h\}.
+    V_h = \ker B_h = \{v_h \in H_h: b(v_h, q_h) = 0 \quad\forall q_h \in Q_h\}
 \end{equation}
+(note that in general $V_h \not\subset V = \ker B$!), Brezzi's theorem applies on $H_h\times Q_h$:
 \begin{theorem}\label{thm:uniqueness-mixed} 
-    Consider the orthogonal projection $\Pi_h: H_h \to V_h$. Then, if 
+    Let $\Pi_h: H_h \to V_h$ be the $H$-orthogonal projection onto $V_h$. If:
     \begin{itemize}
-        \item The operator $\Pi_h A_h|_{V_h}: V_h\to V_h$ is injective (or surjective), and
-        \item the bilinear form $b:H_h\times Q_h\to \R$ satisfies and inf-sup condition, then
+        \item $\Pi_h A_h|_{V_h}: V_h\to V_h$ is injective (hence bijective, as $\dim V_h < \infty$), with $\|(\Pi_h A_h|_{V_h})^{-1}\| \leq \alpha_h^{-1}$, and
+        \item $b:H_h\times Q_h\to \R$ satisfies a discrete inf-sup condition with constant $\beta_h > 0$,
     \end{itemize}
-    for each pair of functions $(F, G)$ there is a unique solution $(u_h, p_h)$ in $H_h\times Q_h$ such that 
+    then for every $(F, G)\in H'\times Q'$ there exists a unique solution $(u_h, p_h)\in H_h\times Q_h$ satisfying
     \begin{equation}
-        \| (u_h, p_h) \|_{H\times Q} \leq C_h\left( \|F|_{H_h}\|_{H_h'} + \| G|_{Q_h} \|_{Q_h'} \right)
+        \| u_h \|_H + \| p_h \|_Q \leq C_h\left( \|F|_{H_h}\|_{H_h'} + \| G|_{Q_h} \|_{Q_h'} \right),
     \end{equation}
-    where $C_h = C_h(\| A_h\|, \| (\Pi_h A)^{-1} \|, \beta_h)$. 
-    \end{theorem}
-    From this result, it is easy to see that the Galerkin projection $G_h: H\times Q \to H_h\times Q_h$ is well-posed: 
+    where $C_h = C_h(\| a \|, \|b\|, \alpha_h^{-1}, \beta_h)$. 
+\end{theorem}
+When $\alpha_h \geq \alpha_0 > 0$ and $\beta_h \geq \beta_0 > 0$ hold uniformly in $h$, the mixed Galerkin projector $G_h: H\times Q \to H_h\times Q_h$ defined by
+\begin{equation}
+    \begin{aligned}
+        a(\Pi_H G_h(u,p), v_h) + b(v_h, \Pi_Q G_h(u,p)) &= a(u, v_h) + b(v_h, p) && \forall v_h \in H_h,\\
+        b(\Pi_H G_h(u,p), q_h) &= b(u, q_h) && \forall q_h \in Q_h
+    \end{aligned}
+\end{equation}
+(where $\Pi_H(u,p)=u$ and $\Pi_Q(u,p)=p$) is uniformly bounded, yielding Céa-type quasi-optimality estimates:
+\begin{equation}
+    \| u - u_h\|_H \leq C_1 \inf_{\zeta_h \in H_h}\| u -\zeta_h \|_H + C_2\inf_{w_h\in Q_h}\| p -w_h\|_Q,
+\end{equation}
+\begin{equation}
+    \|p - p_h\|_Q \leq C_3 \inf_{\zeta_h \in H_h}\| u -\zeta_h \|_H + C_4\inf_{w_h\in Q_h}\| p -w_h\|_Q.
+\end{equation}
+Note again that neither $V_h \subset V$ nor the discrete inf-sup condition follows automatically from the continuous problem! A classical tool to deduce the discrete inf-sup condition from the continuous one is \emph{Fortin's lemma}. 
+\begin{lemma}[Fortin's lemma]\label{lemma:fortin}
+    Suppose $b:H\times Q\to \R$ satisfies the continuous inf-sup condition with constant $\beta >0$. If there exists a family of linear operators $\Pi_h: H\to H_h$ and a constant $\tilde C > 0$ independent of $h$ such that 
     \begin{equation}
-        \begin{aligned}
-            a(\Pi_H \circ G_h(u,p), v_h) + b(v_h, \Pi_Q \circ G_h(u,p)) &= a(u, v_h) + b(p, v_h) && \forall v_h \in H_h\\
-            b(\Pi_H \circ G_h(u,p), q_h) &= b(u, q_h) && \forall q_h \in Q_h,
-        \end{aligned}
+        \|\Pi_h u\|_H \leq \tilde C \|u\|_H \quad \forall u\in H \qquad \text{and} \qquad b(\Pi_h u, q_h) = b(u, q_h) \quad\forall u\in H,\; \forall q_h \in Q_h,
     \end{equation}
-    where $\Pi_H$ and $\Pi_Q$ are simply component projections, i.e. $\Pi_H(u,p) = u$ and $\Pi_Q(u,p) = p$. One can further prove a Céa estimate: 
-    \begin{equation}
-        \| u - u_h\| \leq C_1 \|\inf_{\zeta_h \in H_h}\| u -\zeta_h \|_H + C_2\inf_{w_h\in Q_h}\| p -w_h\|
-    \end{equation}
-    \begin{equation}
-        \|p - p_h\| \leq C_3 \|\inf_{\zeta_h \in H_h}\| u -\zeta_h \|_H + C_4\inf_{w_h\in Q_h}\| p -w_h\|
-    \end{equation}
-Note that the discrete inf-sup condition \emph{does not} follow from the continuous one, as we studied in Section~\ref{sec:inf-sup}. Still, there is a classical lemma that allows to infer the discrete inf-sup in some conditions. 
-\begin{lemma}[Fortin's Lemma]\label{lemma:fortin}
-    Consider $b:H\times Q\to \R$ that satisfies an inf-sup condition with constant $\beta >0$. If there exists a famliy of discrete projectors $\Pi_h: H\to H_h$ such that 
-    \begin{equation}
-        \|\Pi_h \|\leq \tilde C \quad \forall h \qquad \text{ and } \qquad b(\Pi_h u, q_h) = b(u, q_h) \quad\forall u\in H, q_h \in Q_h
-    \end{equation}
-    then the discrete inf-sup of $b:H_h\to Q_h$ holds with $\tilde \beta = \beta / \tilde C$.
+    then $b:H_h\times Q_h\to\R$ satisfies the discrete inf-sup condition uniformly with constant $\beta_h = \beta / \tilde C > 0$.
 \end{lemma}

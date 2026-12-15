@@ -14,12 +14,13 @@ From the above definition, we see that the numerical analysis of any PDE defined
 \end{definition}
 Since material and spatial coordinates are related by a mapping without any constraints on its shape, we have to distinguish between differentiation in both frames. To this end, we use uppercase and lowercase notation for each case, and thus the gradient, divergence and curl operators in material coordinates are symbolized in nabla and text notation as 
 \begin{equation}
-    \vX \equiv \Grad \qquad \vX\cdot \neq \Dive \qquad \vX \times \equiv \Curl,
+    \vX \equiv \Grad, \qquad \vX\cdot \neq \Dive, \qquad \vX \times \equiv \Curl,
 \end{equation}
 and in spatial coordinates, we denote them as 
 \begin{equation}
-    \vx \equiv \grad \qquad \vx\cdot \neq \dive \qquad \vx \times \equiv \curl.
+    \vx \equiv \grad, \qquad \vx\cdot \neq \dive, \qquad \vx \times \equiv \curl,
 \end{equation}
+where we recall from Definition~\ref{def:div-tensor} that for vector fields $\vx\cdot\vec v = \dive\vec v$ (and $\vX\cdot\vec V = \Dive\vec V$), whereas for non-symmetric second-order tensors $\Dive\ten P$ (and $\dive\ten\sigma$) denotes the row-wise divergence $(\Dive\ten P)_i = \partial P_{ij}/\partial X_j$, which differs from the column-wise contraction $\vX\cdot\ten P$.
 With these definitions and notations, we are ready to define the vector field that correspond to the physical movement of the material points. 
 \begin{definition}[Deformation function]\label{def:deformation}
     The deformation function $\vvarphi:\Omega_0\times\R^+ \to \Omega_t$ is the differentiable, injective and orientation-preserving\footnote{We say that the mapping preserves orientations if $\det(\vX\vvarphi)>0$.} vector-valued mapping that describes the movement of point $\vec X$ in the material frame to point $\vec x$ in the spatial frame at time $t$, as 
@@ -42,22 +43,22 @@ With these definitions and notations, we are ready to define the vector field th
 We now characterize some types of generic deformation maps. 
 \begin{itemize}
     \item A deformation map $\vvarphi$ is an affine deformation if $\vvarphi(\vec X) = \vec a + \ten M \vec X$, where $\vec a$ represents the translation and $\ten M$ is a fixed tensor. 
-    \item A deformation map $\vvarphi$ corresponds to rigid motion if $\vvarphi(\vec X) = \vec a + \ten Q \vec X$, where $\ten Q$ is an orthogonal tensor with $\det\ten Q = \pm 1$ that represents rotation.
+    \item A deformation map $\vvarphi$ corresponds to a rigid motion if $\vvarphi(\vec X) = \vec a + \ten Q \vec X$, where $\ten Q$ is a proper orthogonal tensor ($\ten Q^\top \ten Q = \ten I$ with $\det\ten Q = +1$) representing rotation.
 \end{itemize}
 
 \paragraph{Deformation metrics} Given a deformation map $\vvarphi$ and a material point $\vec X$, we would like to precisely calculate the local deformation of line, surface and volume elements around $\vec X$. To this end, introduce the small perturbation $d\vec X$ with $\|d\vec X\|\ll1$. By Taylor's theorem we can expand $d\vec x$ as
 \begin{equation}
-    d\vec x = \vvarphi(\vec X + d\vec X) - \vvarphi(\vec X) \approx \vvarphi(\vec X) + \vX\vvarphi(\vec X)\cdot d\vec X - \vvarphi(\vec X) = \tenF d\vec X,
+    d\vec x = \vvarphi(\vec X + d\vec X) - \vvarphi(\vec X) \approx \vvarphi(\vec X) + \vX\vvarphi(\vec X)\, d\vec X - \vvarphi(\vec X) = \tenF d\vec X,
 \end{equation}
-and thus the gradient deformation tensor $\tenF$ contains information about line element deformation. Directly from this, we note that distances change as 
+and thus the deformation gradient tensor $\tenF$ contains information about line element deformation. Directly from this, we note that distances change as 
 \begin{equation}
     \|d\vec x\| = \sqrt{d\vec x^\top d\vec x} = \sqrt{d\vec X^\top \tenF^\top \tenF d\vec X} = \sqrt{d\vec X^\top \ten C d\vec X},
 \end{equation}
-where we have defined the \emph{Cauchy-Green right deformation tensor} $\ten C = \tenF^\top \tenF$. This tensor is clearly symmetric, and due to the orientation preservation of $\vvarphi$, is positive definite. The calculation above does not quite compare $\|d\vec x\|$ with $\|d\vec X\|$ because of the square root. Thus, we square the above expression and subtract:
+where we have defined the \emph{right Cauchy-Green deformation tensor} $\ten C = \tenF^\top \tenF$. This tensor is clearly symmetric, and due to the orientation preservation of $\vvarphi$ ($\det\tenF > 0$), is positive definite. The calculation above does not quite compare $\|d\vec x\|$ with $\|d\vec X\|$ because of the square root. Thus, we square the above expression and subtract:
 \begin{equation}
     \|d\vec x\|^2 - \|d\vec X\|^2 = d\vec X^\top \ten C d\vec X - d\vec X^\top d\vec X = d\vec X^\top \underbrace{(\ten C - \ten I)}_{2\ten E} d\vec X,
 \end{equation}
-where we now define the \emph{Euler-Lagrange deformation tensor} $\ten E = \frac{1}{2}(\ten C - \ten I)$. Since $\tenF = \ten I + \vX \vec u$, we get
+where we now define the \emph{Green-Lagrange} (also called \emph{Green-St.\ Venant} or \emph{Euler-Lagrange}) \emph{strain tensor} $\ten E = \frac{1}{2}(\ten C - \ten I)$. Since $\tenF = \ten I + \vX \vec u$, we get
 \begin{equation}
     \ten E = \frac{1}{2}(\vX \vec u + (\vX \vec u)^\top + (\vX \vec u)^\top (\vX\vec u)),
 \end{equation}
@@ -65,12 +66,12 @@ and expanding the square root from the definition of the norm of $d\vec x$ above
 \begin{tightalign*}
     \|d\vec x\| &= \sqrt{d\vec X^\top \ten C d\vec X}\\
     &= \sqrt{d\vec X^\top d\vec X + 2d\vec X^\top \ten E d\vec X} \tag{$\ten C = 2\ten E + \ten I$}\\
-    &\approx \sqrt{d\vec X^\top d\vec X} + \frac{1}{2}\frac{1}{\sqrt{d\vec X^\top d\vec X}}2d\vec X^\top \ten E d\vec X^\top \tag{Taylor expansion of $\sqrt{\cdot}$ around $d\vec X^\top d\vec X$}\\
+    &\approx \sqrt{d\vec X^\top d\vec X} + \frac{1}{2}\frac{1}{\sqrt{d\vec X^\top d\vec X}}2d\vec X^\top \ten E d\vec X \tag{Taylor expansion of $\sqrt{\cdot}$ around $d\vec X^\top d\vec X$}\\
     &= \|d\vec X\| + \frac{1}{\|d\vec X\|} d\vec X^\top \ten E d\vec X,
 \end{tightalign*}
 which implies 
 \begin{equation*}
-    \|d\vec x\| - \|d\vec X\| \approx \frac{d\vec X^\top \ten E d\vec X^\top}{\|d\vec X\|} \implies \frac{\|d\vec x\| - \|d\vec X\|}{\|d\vec X\|} \approx \frac{d\vec X^\top \ten E d\vec X}{d\vec X^\top d\vec X}.
+    \|d\vec x\| - \|d\vec X\| \approx \frac{d\vec X^\top \ten E d\vec X}{\|d\vec X\|} \implies \frac{\|d\vec x\| - \|d\vec X\|}{\|d\vec X\|} \approx \frac{d\vec X^\top \ten E d\vec X}{d\vec X^\top d\vec X}.
 \end{equation*}
 Indeed, when $\|\vX \vec u\|\ll1$, $\tenF = \ten I + \vX \vec u$ is a small perturbation from the identity tensor, implying $(\vX \vec u)^\top \vX \vec u \approx 0$, and thus
 \begin{tightalign*}
@@ -117,7 +118,7 @@ whose first-order optimality is
 \begin{equation*}
     0 = \frac{\partial L}{\partial\vec m} = 2\ten C\vec m - 2\lambda\vec m \implies \ten C\vec m = \lambda\vec m.
 \end{equation*}
-The pairs $(\lambda,\vec m)$ are called the \emph{principal stretch} and \emph{principal direction} of the deformation $\vvarphi$, and correspond to eigenvalues and eigenvectors of $\ten C$. Since $\ten C$ is symmetric and positive definite, the three principal stretches $\lambda_i$, $i=1,2,3$ are all positive, and their corresponding principal directions $\vec m_i$ form an orthogonal basis, i.e. $\vec m_i\cdot\vec m_j = \delta_{ij}$. This diagonalization procedure induces the spectral decomposition of $\ten C$ as 
+The pairs $(\lambda,\vec m)$ correspond to the eigenvalues (the squared \emph{principal stretches} $\mu_i^2 = \lambda_i$) and eigenvectors (\emph{principal directions}) of $\ten C$. Since $\ten C$ is symmetric and positive definite, the three eigenvalues $\lambda_i$, $i=1,2,3$ are all positive, and their corresponding principal directions $\vec m_i$ form an orthonormal basis, i.e. $\vec m_i\cdot\vec m_j = \delta_{ij}$. This diagonalization procedure induces the spectral decomposition of $\ten C$ as 
 \begin{equation}
     \ten C = \sum_{i=1}^3 \lambda_i \vec m_i\otimes\vec m_i,
 \end{equation}
@@ -132,7 +133,7 @@ For 2D deformation metrics, we consider $d\vec X$ and $d\vec Y$, which are mappe
     \vec N = \frac{d\vec X\times d\vec Y}{\|d\vec X\times d\vec Y\|} = \frac{d\vec X\times d\vec Y}{dA}, \qquad \vec n = \frac{d\vec x\times d\vec y}{\|d\vec x\times d\vec y\|} = \frac{d\vec x\times d\vec y}{da}.
 \end{equation}
 We can relate the area differentials $dA$ and $da$ via the \emph{Nanson-Piola formula}, which states that 
-\begin{equation}
+\begin{equation}\label{eq:nanson-piola}
     \vec n da = J\tenF^{-\top} \vec N dA.
 \end{equation}
 \begin{definition}[Invariants of a tensor]\label{def:invariants}
@@ -149,54 +150,54 @@ We can relate the area differentials $dA$ and $da$ via the \emph{Nanson-Piola fo
 
 \paragraph{Deformation rates} Let us recall that the movement described by $\vvarphi$ changes in space, which we have reviewed earlier by studying $\vvarphi(\vec X + d\vec X)$, but also changes in time, since $\vec x =\vvarphi(\vec X, t)$. We seek to understand how $\vec x$ changes with time. 
 \begin{definition}[Velocity and acceleration]\label{def:velocity-acceleration}
-    In the material frame, the material velocity $\vec V$ and the material acceleration $\vec A$ are defined as the time derivative of $\vvarphi$, that is, 
+    In the material frame, the material velocity $\vec V$ and the material acceleration $\vec A$ are defined as the time derivatives of $\vvarphi$, that is, 
     \begin{tightalign*}
-        \vec V(\vec X, t)  \coloneqq  \dot{\vvarphi}(\vec X, t) &= \frac{\partial \vvarphi(\vec X, t)}{\partial t}\\
-        \vec A(\vec X, t)  \coloneqq  \ddot{\vvarphi}(\vec X, t) &= \frac{\partial^2 \vvarphi(\vec X, t)}{\partial t^2} = \dot{\vec v}(\vec X, t).
+        \vec V(\vec X, t)  \coloneqq  \dot{\vvarphi}(\vec X, t) &= \frac{\partial \vvarphi(\vec X, t)}{\partial t},\\
+        \vec A(\vec X, t)  \coloneqq  \ddot{\vvarphi}(\vec X, t) &= \frac{\partial^2 \vvarphi(\vec X, t)}{\partial t^2} = \dot{\vec V}(\vec X, t).
     \end{tightalign*}
-    These vector fields are functions of $\vec X$, and thus they can be evaluated at material points. To evaluate in spatial points $\vec x$, we naturally define
+    These vector fields are functions of $\vec X$, and thus they are evaluated at material points. To evaluate at spatial points $\vec x$, we define
     \begin{tightalign*}
-        \vec v(\vec x, t)  \coloneqq  (\vec V \circ \varphi^{-1})(\vec x, t) &= V(\vvarphi^{-1}(\vec x, t), t)\\
-        \vec a(\vec x, t)  \coloneqq  (\vec A \circ \varphi^{-1})(\vec x, t) &= A(\vvarphi^{-1}(\vec x, t), t).
+        \vec v(\vec x, t)  \coloneqq  (\vec V \circ \vvarphi_t^{-1})(\vec x, t) &= \vec V(\vvarphi^{-1}(\vec x, t), t),\\
+        \vec a(\vec x, t)  \coloneqq  (\vec A \circ \vvarphi_t^{-1})(\vec x, t) &= \vec A(\vvarphi^{-1}(\vec x, t), t).
     \end{tightalign*}
 \end{definition}
-These definitions are correct in practice, but the second derivative requires more caution. To see this, let $\psi=\psi(\vec X,t)$ be a scalar field defined in the Lagrangian frame. Its total time derivative is, by the chain rule, given by
+These definitions are natural, and the second derivative in the spatial frame follows from the chain rule. Indeed, let $\psi=\psi(\vec X,t)$ be a scalar field defined in the Lagrangian frame. Its total time derivative is
 \begin{tightalign*}
-    \frac{\mathrm{d}\psi(\vec X, t)}{\mathrm{d}t} &= \frac{\partial\psi(\vec X, t)}{\partial t } + \vX \psi(\vec X, t)\cdot \underbrace{\frac{\partial\vec X}{\partial t}}_{=0} \tag{$\vec X$ does not depend on $t$}\\
+    \frac{\mathrm{d}\psi(\vec X, t)}{\mathrm{d}t} &= \frac{\partial\psi(\vec X, t)}{\partial t } + \vX \psi(\vec X, t)\cdot \underbrace{\frac{\partial\vec X}{\partial t}}_{=\vec 0} \tag{$\vec X$ does not depend on $t$}\\
     &= \frac{\partial\psi(\vec X, t)}{\partial t }.
 \end{tightalign*}
 Thus, the material acceleration is simply 
 \begin{equation}
-    \vec A(\vec X, t) = \frac{\mathrm{d}V(\vec X, t)}{\mathrm{d}t} = \frac{\partial V(\vec X, t)}{\partial t} = \frac{\partial^2 \vvarphi(\vec X, t)}{\partial t^2}.
+    \vec A(\vec X, t) = \frac{\mathrm{d}\vec V(\vec X, t)}{\mathrm{d}t} = \frac{\partial \vec V(\vec X, t)}{\partial t} = \frac{\partial^2 \vvarphi(\vec X, t)}{\partial t^2}.
 \end{equation}
-By contrast, if $\psi=\psi(\vec x, f)$ is a scalar field defined in the Eulerian frame, we now have to keep the $\frac{\partial\vec x}{\partial t}$ term due to the definition $\vec x = \vvarphi(\vec X, t)$, and thus
+By contrast, if $\psi=\psi(\vec x, t)$ is a scalar field defined in the Eulerian frame, tracking a material particle $\vec x = \vvarphi(\vec X, t)$ retains the time derivative of position:
 \begin{tightalign*}
-    \frac{\mathrm{d}\psi(\vec x, t)}{\mathrm{d}t} &= \frac{\partial\psi(\vec x, t)}{\partial t } + \vx \psi(\vec x, t)\cdot \frac{\partial\vec x(\vec x, t)}{\partial t}\\&
-    = \frac{\partial\psi(\vec x, t)}{\partial t } + \vx \psi(\vec x, t)\cdot \vec v(\vec x, t),
+    \frac{\mathrm{d}}{\mathrm{d}t}\psi(\vvarphi(\vec X, t), t) &= \frac{\partial\psi(\vec x, t)}{\partial t } + \vx \psi(\vec x, t)\cdot \frac{\partial\vvarphi(\vec X, t)}{\partial t}\\
+    &= \frac{\partial\psi(\vec x, t)}{\partial t } + \vx \psi(\vec x, t)\cdot \vec v(\vec x, t),
 \end{tightalign*}
-which is commonly written with the last term interchanged, that is, 
+which is commonly written as
 \begin{equation}
-    \frac{\mathrm{d}\psi(\vec x, t)}{\mathrm{d}t} = \frac{\partial\psi(\vec x, t)}{\partial t } + \vec v(\vec x, t) \cdot \vx \psi(\vec x, t).
+    \frac{D\psi(\vec x, t)}{Dt} = \frac{\partial\psi(\vec x, t)}{\partial t } + \vec v(\vec x, t) \cdot \vx \psi(\vec x, t).
 \end{equation}
-This total derivative is referred to as the \emph{material derivative}, which we define as the differential operator
+This total derivative following a material particle is called the \emph{material derivative}, defined as the differential operator
 \begin{equation}
     \frac{D}{Dt}  \coloneqq  \frac{\partial}{\partial t} + \vec v \cdot \vx.
 \end{equation}
-Consequently, the spatial acceleration has an additional term:
+Consequently, the spatial acceleration has an additional convective term:
 \begin{equation}
-    \vec a(\vec x, t) = \frac{Dv(\vec x, t)}{Dt} = \frac{\partial \vec v(\vec x, t)}{\partial t} + \vec v(\vec x, t) \cdot \vx \vec v(\vec x, t),  
+    \vec a(\vec x, t) = \frac{D\vec v(\vec x, t)}{Dt} = \frac{\partial \vec v(\vec x, t)}{\partial t} + \vec v(\vec x, t) \cdot \vx \vec v(\vec x, t),  
 \end{equation}
 or more compactly, 
 \begin{equation}
     \vec a = \partial_t \vec v + \vec v\cdot\vx\vec v.
 \end{equation}
-This last term corresponds to the product of a vector and a rank-2 tensor, which we have to analyze more carefully. Explicitly, we have
+This last term corresponds to the contraction of a vector and a rank-2 tensor: explicitly,
 \begin{equation}
     \vec v \cdot \vx \vec v = v_j \frac{\partial \vec v}{\partial x_j} = v_j \frac{\partial (v_i\vec e_i)}{\partial x_j} = v_j \frac{\partial v_i}{\partial x_j}\vec e_i,
 \end{equation}
 whose $i$-th component is 
 \begin{equation}
-    (\vec v \cdot \vx \vec v)_i = v_j \frac{\partial \vec v}{\partial x_j} = v_j \frac{\partial (v_i\vec e_i)}{\partial x_j} = \frac{\partial v_i}{\partial x_j} v_j.
+    (\vec v \cdot \vx \vec v)_i = v_j \frac{\partial v_i}{\partial x_j} = \frac{\partial v_i}{\partial x_j} v_j.
 \end{equation}
 Note that this last term resembles matrix-vector $\ten A\vec b$ multiplication, since $(\ten A\vec b)_i = A_{ij}b_j$. Indeed, by this observation it is correct to write the coefficient matrix of the rank-2 tensor $\vx \vec v$ as 
 \begin{equation}
@@ -225,24 +226,24 @@ and thus acceleration can be written even more compactly as $\vec a = \partial_t
 \end{tightalign*}
 Here, we recall that $\ten L=\ten L(\vec x,t)$ is a spatial tensor, and thus it may not have the same structure as its material tensor $\ten L_m = \ten L_m(\vec X,t) = \ten L(\vvarphi(\vec X, t))$. Further, from the above equality we explicitly obtain $\ten L_m = \dot{\ten F} \ten F^{-1}$. We now introduce a lemma to decompose $\ten L$ into a symmetric and a skew-symmetric part. 
 \begin{lemma}\label{lemma:symmetric-decomposition}
-    Let $\ten A$ be a second-order tensor. Then, $\ten A$ can be decomposed uniquely as a sum of a symmetric tensor $\ten S$ and a skew-symmetric tensor $\ten W$, i.e. $\ten A = \ten S + \ten W$. 
+    Let $\ten A$ be a second-order tensor. Then $\ten A$ can be decomposed uniquely as the sum of a symmetric tensor $\ten S = \frac{1}{2}(\ten A + \ten A^\top)$ and a skew-symmetric tensor $\ten W = \frac{1}{2}(\ten A - \ten A^\top)$, i.e. $\ten A = \ten S + \ten W$. 
     \begin{proof}
-        It is direct to check that $\ten S + \ten W = \ten A$. For the uniqueness, let $\ten S'$ and $\ten W'$ be a different pair of symmetric and skew-symmetric tensors, respectively. Then, we have $\ten S + \ten W = \ten S' + \ten W'$, which implies $\ten W - \ten W' = \ten S' - \ten S$. We see that $\ten W - \ten W'$ is skew-symmetric, and $\ten S' - \ten S$ is symmetric. The only tensor that is simultaneously symmetric and skew-symmetric is the zero tensor $\ten{0}$, we would have $C_{ij} = C_{ji} = -C_{ij}$ implies $2C_{ij} = 0$, and thus $C_{ij} = 0$. Then, $\ten S = \ten S'$ and $\ten W = \ten W'$, and the decomposition is unique. 
+        With $\ten S = \frac{1}{2}(\ten A + \ten A^\top)$ and $\ten W = \frac{1}{2}(\ten A - \ten A^\top)$, it is immediate that $\ten S^\top = \ten S$, $\ten W^\top = -\ten W$, and $\ten S + \ten W = \ten A$. For uniqueness, let $\ten S'$ and $\ten W'$ be another pair of symmetric and skew-symmetric tensors summing to $\ten A$. Then $\ten S + \ten W = \ten S' + \ten W'$, so $\ten C \coloneqq \ten W - \ten W' = \ten S' - \ten S$ is simultaneously skew-symmetric and symmetric, giving $C_{ij} = C_{ji} = -C_{ij} \implies 2C_{ij} = 0 \implies \ten C = \ten 0$. Thus $\ten S = \ten S'$ and $\ten W = \ten W'$. 
     \end{proof}
 \end{lemma}
 The velocity gradient $\ten L$ is often separated using this lemma, as 
 \begin{equation}
     \ten L = \ten D + \ten W,
 \end{equation}
-where $\ten D = \frac{1}{2}(\ten L + \ten L^\top )$ is called the \emph{deformation rate tensor}, and $\ten W = \frac{1}{2}(\ten L - \ten L^\top )$ is called the \emph{spin tensor}. The latter is associated to the rotation of the body, as we can show that if $\vec v$ is the velocity, then 
+where $\ten D = \frac{1}{2}(\ten L + \ten L^\top )$ is called the \emph{deformation rate tensor}, and $\ten W = \frac{1}{2}(\ten L - \ten L^\top )$ is called the \emph{spin tensor}. The latter describes local rigid rotation rate: for any vector $\vec h\in\R^3$ (and in particular $\vec h = \vec v$),
 \begin{equation}
-    \ten W \vec v = \frac{1}{2}\vec \omega \times \vec v =: (\vx\times \vec v)\times v,
+    \ten W \vec v = \frac{1}{2}\vec \omega \times \vec v = \frac{1}{2}(\vx\times \vec v)\times \vec v,
 \end{equation}
-where $\frac{1}{2}\vec\omega$ corresponds to the angular velocity and $\vec\omega$ is the \emph{vorticity} vector. 
+where $\frac{1}{2}\vec\omega$ is the local angular velocity and $\vec\omega \coloneqq \vx\times\vec v$ is the \emph{vorticity} vector. 
 
 Now we seek to calculate the derivative of the invariants in space and time. 
 \begin{lemma}\label{lemma:spatial-derivative-jacobian}
-    For any tensor $\ten A$, the tensor derivative of its determinant is 
+    For any invertible tensor $\ten A$ (and by continuity for all $\ten A$ in the cofactor form), the tensor derivative of its determinant is 
     \begin{equation*}
         \frac{\partial(\det\ten A)}{\partial \ten A} = \Cof(\ten A) = \det(\ten A) \ten A^{-\top}.
     \end{equation*}
@@ -251,64 +252,62 @@ Now we seek to calculate the derivative of the invariants in space and time.
     \end{proof}
 \end{lemma}
 \begin{lemma}\label{lemma:solenoidal-cofactor}
-    The cofactor matrix of the deformation gradient tensor is solenoidal, i.e. 
+    The cofactor matrix of the deformation gradient tensor is solenoidal (the \emph{Piola identity}), i.e. 
     \begin{equation}
         \Dive \Cof(\tenF) = \vec 0.
     \end{equation}
     \begin{proof}
-        By localization, consider an arbitrary subdomain $\omega_0$, then 
+        By localization, consider an arbitrary smooth subdomain $\omega_0\subset\Omega_0$ mapped to $\omega_t = \vvarphi(\omega_0)$. Since $\Cof(\tenF) = J\tenF^{-\top}$ (as $J = \det\tenF > 0$), applying the divergence theorem and Nanson's formula~\eqref{eq:nanson-piola} gives
         \begin{equation*}
-            \int_{\omega_0} \Dive J\ten F^{-T}\,dX = \int_{\partial\omega_0} J\ten F^{-T}\vec N\,dA = \int_{\partial\omega_t} \vec n\,da = \int_{\omega_t} \dive 1\,dx = 0,
+            \int_{\omega_0} \Dive (J\ten F^{-\top})\,dV = \int_{\partial\omega_0} J\ten F^{-\top}\vec N\,dA = \int_{\partial\omega_t} \ten I\vec n\,da = \int_{\omega_t} \dive \ten I\,dv = \vec 0,
         \end{equation*}
-        where the change of domain was done using Nanson's formula. This concludes the proof.
+        which concludes the proof since $\omega_0$ is arbitrary.
     \end{proof}
 \end{lemma}
 With these results, we now can compute the time derivative of $\det\tenF$.
 \begin{lemma}\label{lemma:time-derivative-jacobian}
     The time derivative of $\det \tenF$ is 
     \begin{equation*}
-        \dot{\overline{\det(\tenF)}} = \Cof(\tenF) : \dot{\tenF} = (\det\tenF)\dive \vec v.
+        \overline{\det(\tenF)}^{\,\boldsymbol{\cdot}} = \Cof(\tenF) : \dot{\tenF} = (\det\tenF)\dive \vec v.
     \end{equation*}
     \begin{proof}
-        By using chain rule and that $\dot{\ten F} = \parder{^2\vec x}{\vec X\partial t} = \parder{\vec v}{\vec X} = [\grad_x \vec v] \ten F$, we get that
+        Using the chain rule and $\dot{\ten F} = \parder{^2\vec x}{\vec X\partial t} = \vX \vec V = (\vx \vec v) \ten F$, we get for $J = \det\tenF$:
         \begin{equation*}
-\dot J = \parder{J}{\ten F}:\dot{\ten F} = J\ten F^{-T}:\left([\grad_x \vec v] \ten F\right),
-\end{equation*}
-        and then we switch to index notation:
+            \dot J = \parder{J}{\ten F}:\dot{\ten F} = J\ten F^{-\top}:\left((\vx \vec v) \ten F\right),
+        \end{equation*}
+        and switching to index notation (noting $(F^{-\top})_{ij} = (F^{-1})_{ji}$):
         \begin{equation*}
-\dot J = J F_{ij}^{-T}v_{i,k}F_{kj} = J F_{kj} F_{ji}^{-1}v_{i,k} = J \delta_{ki} v_{i,k} = J \dive \vec v.
-\end{equation*}
+            \dot J = J (F^{-1})_{ji} v_{i,k} F_{kj} = J F_{kj} (F^{-1})_{ji} v_{i,k} = J \delta_{ki} v_{i,k} = J v_{i,i} = J \dive \vec v.
+        \end{equation*}
     \end{proof}
 \end{lemma}
 \paragraph{Change of coordinates and the Reynolds transport theorem}
-Now we address the domain changes along the deformation, in order to be able to integrate quantities over arbitrary configurations. We note that $\vvarphi_t:\Omega_0 \to \Omega_t$, and thus by the change of variables theorem, the volume integral of a spatial scalar field $\vec f(\vec x)$ is 
+Now we address the domain changes along the deformation, in order to be able to integrate quantities over arbitrary configurations. Since $\vvarphi_t:\Omega_0 \to \Omega_t$ with $\det\tenF > 0$, by the change of variables theorem the volume integral of a spatial scalar field $f(\vec x)$ is 
 \begin{equation}
-    \int_{\Omega_t}f(\vec x)dv = \int_{\Omega_0} f(\vvarphi(\vec X)) |\det(\vX\vvarphi)| dV = \int_{\Omega_0}f(\vvarphi(\vec X)) JdV.
+    \int_{\Omega_t}f(\vec x)\,dv = \int_{\Omega_0} f(\vvarphi(\vec X)) |\det(\vX\vvarphi)|\, dV = \int_{\Omega_0}f(\vvarphi(\vec X)) J\,dV.
 \end{equation}
-The integral quantities may represent time-varying values, such as the mass of a body, which may be redistributed in time as mass varies its concentration (density) over the domain, which is also time-varying. To define the time derivatives of spatial integrals, recall the Leibniz rule for integration, which precisely gives an expression for this kind of expression in 1D:
+The integral quantities may represent time-varying values, such as the mass of a body, which may be redistributed in time as mass varies its concentration (density) over the time-varying domain. To compute time derivatives of spatial integrals, recall Leibniz's rule in 1D:
 \begin{equation}
-    \frac{\mathrm{d}}{\mathrm{d}t}\left(\int_{a(t)}^{b(t)}f(x,t) \mathrm{d}x\right) = f(b(t),t) \frac{\mathrm{d}b}{\mathrm{d}t} - f(a(t),t) \frac{\mathrm{d}a}{\mathrm{d}t} + \int_{a(t)}^{b(t)}\frac{\partial}{\partial t}f(x,t)\mathrm{d}x.
+    \frac{\mathrm{d}}{\mathrm{d}t}\left(\int_{a(t)}^{b(t)}f(x,t)\, \mathrm{d}x\right) = f(b(t),t) \frac{\mathrm{d}b}{\mathrm{d}t} - f(a(t),t) \frac{\mathrm{d}a}{\mathrm{d}t} + \int_{a(t)}^{b(t)}\frac{\partial}{\partial t}f(x,t)\,\mathrm{d}x.
 \end{equation}
-The extension of this rule to higher dimensions is known as the Reynolds transport theorem. 
+The extension of this rule to moving domains in $\R^3$ is the Reynolds transport theorem. 
 \begin{theorem}[Reynolds transport theorem]\label{thm:reynolds-transport-theorem}
-    Let $\Omega_0$ and $\Omega_t$ be the material and spatial configurations, and let $\psi(\vec x, t)$ be a tensor or vector field in the spatial frame. Then, 
+    Let $\Omega_0$ and $\Omega_t = \vvarphi_t(\Omega_0)$ be the material and spatial configurations, and let $\psi(\vec x, t)$ be a smooth scalar field in the spatial frame (extending component-wise to vector and tensor fields, with $\dive(\psi\otimes\vec v)$). Then
     \begin{tightalign*}
-        \frac{\mathrm{d}}{\mathrm{d}t}\int_{\Omega_t} &= \int_{\Omega_t}\frac{\partial\psi(\vec x, t)}{\partial t}dv + \int_{\Omega_t}\vx\cdot (\psi\vec v)dv\\
-        &= \int_{\Omega_t}\frac{\partial\psi(\vec x, t)}{\partial t}dv + \int_{\partial\Omega_t}\psi\vec v\cdot\vec n ds,
+        \frac{\mathrm{d}}{\mathrm{d}t}\int_{\Omega_t} \psi(\vec x, t)\,dv &= \int_{\Omega_t}\frac{\partial\psi(\vec x, t)}{\partial t}\,dv + \int_{\Omega_t}\dive (\psi\vec v)\,dv\\
+        &= \int_{\Omega_t}\frac{\partial\psi(\vec x, t)}{\partial t}\,dv + \int_{\partial\Omega_t}\psi(\vec v\cdot\vec n)\, ds,
     \end{tightalign*}
-    where $\vec n$ is the exterior unit normal vector to $\partial\Omega_t$. 
+    where $\vec n$ is the outward unit normal vector to $\partial\Omega_t$. 
     \begin{proof}
-        We prove directly from the left hand side: 
+        Pulling back to the fixed reference domain $\Omega_0$:
         \begin{tightalign*}
-            \frac{\mathrm{d}}{\mathrm{d}t}\int_{\Omega_t} \psi(\vec x, t)dv &= \frac{\mathrm{d}}{\mathrm{d}t} \int_{\Omega_0} \psi(\vvarphi(\vec X, t), t) \det\tenF(\vec X, t) dV \tag{change of variable theorem}\\
-            &= \int_{\Omega_0} \frac{\mathrm{d}}{\mathrm{d}t} (\psi(\vec x, t)\det\tenF) dV\tag{$\Omega_0$ fixed in time}\\
-            &= \int_{\Omega_0} \left(\frac{\mathrm{d}\psi}{\mathrm{d}t}\det\tenF + \psi \frac{\partial \det\tenF}{\partial t}\right)dV \tag{product rule, $\tenF = \tenF(\vec X, t)$}\\
-            &= \int_{\Omega_0} \left(\left(\frac{\partial \psi}{\partial t} + \vec v \cdot \vx \psi\right)\det\tenF + \psi \frac{\partial \det\tenF}{\partial t}\right)dV \tag{Reynolds transport theorem}\\
-            &= \int_{\Omega_0} \left(\left(\frac{\partial \psi}{\partial t} + \vec v \cdot \vx \psi\right)\det\tenF + \psi \frac{\partial \det\tenF}{\partial t}\right)dV \tag{$\dot{\overline{\det(\tenF)}} = (\det\tenF)\dive \vec v.$}\\
-            &= \int_{\Omega_0}\frac{\partial \psi}{\partial t} J dV + \int_{\Omega_0} \left(\vec v \cdot \vx \psi + \psi \dive \vec v\right)J dV\\
-            &= \int_{\Omega_t} \frac{\partial \psi}{\partial t} dv + \int_{\Omega_0} \dive(\psi \vec v) JdV \tag{product rule}\\
-            &= \int_{\Omega_t} \frac{\partial \psi}{\partial t} dv + \int_{\Omega_t} \dive(\psi \vec v) dv \\
-            &= \int_{\Omega_t} \frac{\partial \psi}{\partial t} dv + \int_{\partial\Omega_t} \psi \vec v \cdot \vec n ds. \tag{divergence theorem}
+            \frac{\mathrm{d}}{\mathrm{d}t}\int_{\Omega_t} \psi(\vec x, t)\,dv &= \frac{\mathrm{d}}{\mathrm{d}t} \int_{\Omega_0} \psi(\vvarphi(\vec X, t), t) J(\vec X, t)\, dV \tag{change of variables}\\
+            &= \int_{\Omega_0} \frac{\mathrm{d}}{\mathrm{d}t} \left(\psi(\vvarphi(\vec X, t), t)\,J(\vec X, t)\right) dV\tag{$\Omega_0$ fixed in time}\\
+            &= \int_{\Omega_0} \left(\frac{D\psi}{Dt}\,J + \psi\, \dot J\right)dV \tag{product rule}\\
+            &= \int_{\Omega_0} \left(\left(\frac{\partial \psi}{\partial t} + \vec v \cdot \vx \psi\right)J + \psi\, J\dive\vec v\right)dV \tag{material derivative \& Lemma~\ref{lemma:time-derivative-jacobian}}\\
+            &= \int_{\Omega_0}\frac{\partial \psi}{\partial t} J\, dV + \int_{\Omega_0} \left(\vec v \cdot \vx \psi + \psi \dive \vec v\right)J\, dV\\
+            &= \int_{\Omega_t} \frac{\partial \psi}{\partial t}\, dv + \int_{\Omega_t} \dive(\psi \vec v)\, dv \tag{product rule \& change of variables}\\
+            &= \int_{\Omega_t} \frac{\partial \psi}{\partial t}\, dv + \int_{\partial\Omega_t} \psi (\vec v \cdot \vec n)\, ds \tag{divergence theorem}.
         \end{tightalign*}
     \end{proof}
 \end{theorem}
@@ -316,57 +315,44 @@ The extension of this rule to higher dimensions is known as the Reynolds transpo
 \section{Mechanics and stress}\label{sec:mechanics-stress}
 So far, we have discussed how to describe finite strain via deformation metrics, which stem from the deformation map $\vvarphi$. Here, we introduced the deformation gradient tensor $\tenF$, from which we defined the Cauchy-Green right deformation tensor $\ten C$ and the Euler-Lagrange deformation tensor $\ten E$. We now have to connect these deformations to the actual forces and tensions that exist in a body. To this end, we need to define traction vector fields and the stress tensors.
 \begin{definition}[Traction vectors]\label{def:traction-vectors}
-    Let $d\vec f$ be the internal force acting on a 2D differential element $da$ in $\vec x$ at time $t$. We define the \emph{spatial traction field} $\vec t=\vec t(\vec n, \vec x, t)$ as 
+    Let $d\vec f$ be the internal force acting across an oriented surface element $da$ with unit normal $\vec n$ at $\vec x$ and time $t$. We define the \emph{spatial traction field} $\vec t=\vec t(\vec x, t, \vec n)$ as 
     \begin{equation}
-        d\vec f(\vec x, t) =: \vec t(\vec n, \vec x, t) da.
+        d\vec f(\vec x, t) =: \vec t(\vec x, t, \vec n)\, da.
     \end{equation}
-    Since the spatial configuration $\Omega_t$ is initially unknown, it is convenient to define the \emph{material traction field} $\vec T(\vec N, \vec X, t)$ analogously as 
+    Since the spatial configuration $\Omega_t$ is initially unknown, it is convenient to define the \emph{material traction field} $\vec T(\vec X, t, \vec N)$ analogously as 
     \begin{equation}
-        d\vec f\circ\vvarphi = \vec T(\vec N, \vec X, t) dA,
+        d\vec f\circ\vvarphi = \vec T(\vec X, t, \vec N)\, dA,
     \end{equation}
-    where we also recall the Nanson-Piola formula $\vec n da = J\tenF^{-\top} \vec N dA$. 
+    where we recall the Nanson-Piola formula $\vec n\, da = J\tenF^{-\top} \vec N\, dA$. 
 \end{definition}
 
 To relate traction vectors to deformation metrics, we need to define stress tensors. We do this by invoking a theorem that ensures the uniqueness of such a tensor in the spatial frame, which we can later pull back to the material frame. This theorem assumes the conservation of linear and angular momenta, which we will discuss later on in this chapter. For now, linear momentum conservation means that body forces, traction forces and inertia are in equilibrium.
 \begin{theorem}[Cauchy's stress theorem]\label{thm:cauchy-stress-theorem}
-    At any instant $t$, let $\vec f\in C(\Omega_t)^3$ be the body force and $\vec t(\vec x, \vec n)$ a traction field that is continuously differentiable with respect to $\vec n$ for any fixed $\vec x\in\Omega_t$, and also with respect to $\vec x$ for fixed $\vec n$. If linear and angular momenta are conserved, then there exists a unique second-order tensor $\ten \sigma(\vec x, t)$ such that
+    At any instant $t$, let $\vec f\in [C(\Omega_t)]^3$ be the body force and $\vec t(\vec x, t, \vec n)$ a traction field that is continuously differentiable with respect to $\vec x\in\Omega_t$ for fixed $\vec n$ and continuous in $\vec n$. If linear and angular momenta are conserved, then there exists a unique second-order tensor $\ten \sigma(\vec x, t)$ such that
     \begin{align}
-        \vec t(\vec x, t, \vec n) &= \ten\sigma(\vec x, t)\vec n,\qquad \forall\vec x\in\Omega_t, \forall\vec n\\
+        \vec t(\vec x, t, \vec n) &= \ten\sigma(\vec x, t)\vec n,\qquad \forall\vec x\in\Omega_t,\; \forall\vec n,\\
         \ten\sigma(\vec x, t) &= \ten\sigma(\vec x, t)^\top,\qquad \forall\vec x\in\Omega_t.
     \end{align}
     Here, $\ten \sigma$ is called the \emph{Cauchy stress tensor}.
     \begin{proof}
-        We define a tetrahedron $T$ with three orthogonal faces with normal vectors $\vec n_1 = -\vec e_1$, $\vec n_2 = -\vec e_2$ and $\vec n_3 = -\vec e_3$, and the fourth face $F$ with normal vector $\vec n$. Let $F_i$ be the face of $T$ with normal vector $-\vec e_i$. In this setting, it holds that $|F_i|=n_i|F|$. The conservation of linear momentum here reads
+        Applying linear momentum balance to a thin pillbox across any surface first yields Newton's action-reaction law $\vec t(\vec x, t, -\vec n) = -\vec t(\vec x, t, \vec n)$. Next, assuming $n_j > 0$ (adjusting coordinate signs $\pm\vec e_j$ in other octants), consider a small Cauchy tetrahedron $T$ with three orthogonal faces $F_j$ having outward normals $-\vec e_j$ ($j=1,2,3$) and slant face $F$ with outward normal $\vec n$, for which $|F_j|=n_j|F|$. Conservation of linear momentum on $T$ reads
         \begin{equation*}
-            \int_T \vec f(\vec x, t)dv + \int_{\partial T}\vec t(\vec x, t, \vec n)ds = \int_T \rho\frac{D\vec v}{Dt}dv,
+            \int_T \vec f(\vec x, t)\,dv + \int_{\partial T}\vec t(\vec x, t, \vec n)\,ds = \int_T \rho\frac{D\vec v}{Dt}\,dv,
         \end{equation*}
-        and for each component of the traction we get 
+        and for each component $i$ of the surface traction we obtain by the mean value theorem for integrals
         \begin{tightalign*}
-            \int_{\partial T} t_i(\vec x, t, \vec n) ds &= \sum_{j=1}^3 \int_{F_j} t_i(\vec x, t, -\vec e_j) ds + \int_F t_i(\vec x, t, \vec n) ds\\
-            &= \sum_{j=1}^3 t_i(\vec x^*_j,t,-\vec e_j)|F_j| + t_i(\vec x^*, t, \vec n)|F|\tag{mean value theorem}\\
+            \int_{\partial T} t_i(\vec x, t, \vec n_{\partial T})\, ds &= \sum_{j=1}^3 \int_{F_j} t_i(\vec x, t, -\vec e_j)\, ds + \int_F t_i(\vec x, t, \vec n)\, ds\\
             &= \left(\sum_{j=1}^{3}t_i(\vec x_j^*,t,-\vec e_j)n_j + t_i(\vec x^*,t,\vec n) \right)|F|.
         \end{tightalign*}
-        Thus, we have 
+        Since $\left|\int_{\partial T}t_i(\vec x, t, \vec n_{\partial T})\,ds\right| = \left|\int_T \left(\rho\frac{Dv_i}{Dt} - f_i\right)dv\right|$, we obtain
         \begin{equation*}
-            \left|\int_{\partial T}t_i(\vec x, t)ds\right| = \left|\int_T \left(\rho(\vec x)\frac{Dv_i(\vec x)}{Dt} - f_i(\vec x)\right)dv\right|,
+            \left|\sum_{j=1}^{3}t_i(\vec x_j^*,t,-\vec e_j)n_j + t_i(\vec x^*,t,\vec n)\right| |F| \leq \left\|\rho\frac{Dv_i}{Dt}-f_i\right\|_\infty |T|,
         \end{equation*}
-        and replacing with the previous equality we get 
+        where $|T| = C|F|^{3/2}$ is the volume of the tetrahedron. Dividing by $|F|$ and shrinking the tetrahedron to $\vec x$ ($|F|\to 0$, so $\vec x_j^*, \vec x^* \to \vec x$) yields
         \begin{equation*}
-            \left|\sum_{j=1}^{3}t_i(\vec x_j^*,t,-\vec e_j)n_j + t_i(\vec x^*,t,\vec n)\right| |F| \leq \left\|\rho\frac{Dv_i}{Dt}-f_i\right\|_\infty \int_T dv,
+            t_i(\vec x,t,\vec n) = -\sum_{j=1}^{3}t_i(\vec x,t,-\vec e_j)n_j = \sum_{j=1}^3 t_i(\vec x, t, \vec e_j) n_j.
         \end{equation*}
-        where $\int_T dv = C|F|^{3/2}$ is the volume of the tetrahedron for some constant $C$. Dividing by $|F|$ and taking the limit as $|F|\to 0$, we obtain
-        \begin{equation*}
-            \left|\sum_{j=1}^{3}t_i(\vec x_j^*,t,-\vec e_j)n_j + t_i(\vec x^*,t,\vec n)\right| = 0,
-        \end{equation*}
-        that is, 
-        \begin{equation*}
-            \sum_{j=1}^{3}t_i(\vec x_j^*,t,-\vec e_j)n_j = - t_i(\vec x^*,t,\vec n).
-        \end{equation*}
-        Defining tensor $\ten \sigma(\vec x, t)$ by components as 
-        \begin{equation*}
-            \sigma_{ij}(\vec x, t)  \coloneqq  -t_i(\vec x, t, -\vec e_j),
-        \end{equation*}
-        we obtain $t_i(\vec x, t, \vec n) = \sigma_{ij}(\vec x, t)n_j$, which in vector form is simply $\vec t(\vec x, t, \vec n) = \ten\sigma(\vec x, t)\vec n$. The symmetry of $\ten\sigma$ follows from the conservation of angular momentum and is left as an exercise.
+        Defining $\ten \sigma(\vec x, t)$ component-wise by $\sigma_{ij}(\vec x, t) \coloneqq t_i(\vec x, t, \vec e_j) = -t_i(\vec x, t, -\vec e_j)$ gives $t_i(\vec x, t, \vec n) = \sigma_{ij}(\vec x, t)n_j$, i.e. $\vec t(\vec x, t, \vec n) = \ten\sigma(\vec x, t)\vec n$. Symmetry of $\ten\sigma$ follows from conservation of angular momentum and is left as an exercise.
     \end{proof}
 \end{theorem}
 
@@ -374,7 +360,7 @@ The traction vector in the material frame can be subject to the same derivation,
 \begin{definition}[Piola-Kirchhoff stress tensors]\label{def:PK-tensors}
     There exists a unique second-order tensor $\ten P$, called the \emph{first Piola-Kirchhoff stress tensor}, such that
     \begin{equation}
-        \vec T(\vec X, \vec N, t) = \ten P(\vec X, t)\vec N.
+        \vec T(\vec X, t, \vec N) = \ten P(\vec X, t)\vec N.
     \end{equation}
     From the above relations, we can show that $\ten \sigma$ and $\ten P$ are related via 
     \begin{equation}
@@ -390,19 +376,19 @@ The traction vector in the material frame can be subject to the same derivation,
 \section{Conservation laws}\label{sec:conservation-laws}
 With the above definitions and the precise technique to differentiate quantities defined as spatial integrals via the Reynolds transport theorem, we can now write down \emph{conservation laws}, which are relationships between the rates of change of quantities of interest (e.g. mass, momentum) and the factors that physically induce those rates of change. Conservation laws define the partial differential equations that will be at the core of our numerical analysis later on. These laws have spatial and material formulations, both of which can be written in integral or differential form. To pass from the integral to the differential form, we use the following theorem: 
 \begin{theorem}[Localization theorem]\label{thm:localization}
-    Let $\Omega\subset\R^n$ be a bounded, open and connected set. Given a scalar field $f:\Omega\to \R$ with $f\in L^{1}(\Omega)$, if for every measurable subset $B\subset \Omega$ it holds that $\int_B fdV = 0$, then necessarily $f\equiv 0$ in $\Omega$. 
+    Let $\Omega\subset\R^d$ be a bounded, open set. Given a scalar field $f\in L^{1}(\Omega)$, if for every measurable subset $B\subset \Omega$ it holds that $\int_B f\,dV = 0$, then $f=0$ almost everywhere in $\Omega$ (and $f\equiv 0$ if $f$ is continuous). 
 \end{theorem}
     \begin{proof}
-       To show that $f=0$ a.e. in $\Omega$, as $f\in L^{1}(\Omega)$, it is enough to prove that
+       To show that $f=0$ a.e.\ in $\Omega$, since $f\in L^{1}(\Omega)$ it suffices to prove that
        \begin{equation*}
-           \int_{\Omega}|f|\mathrm{d}V = 0
+           \int_{\Omega}|f|\,\mathrm{d}V = 0.
        \end{equation*}
-       Define $B^{+}:=\{x\in\Omega|f(x)>0\}$ and $B^{-}:= \{x\in\Omega|f(x)<0\}$. So we split the integral as follows:
+       Define the measurable sets $B^{+}\coloneqq \{x\in\Omega : f(x)>0\}$ and $B^{-}\coloneqq \{x\in\Omega : f(x)<0\}$. Splitting the integral gives
        \begin{tightalign*}
-           \int_{\Omega}|f|\mathrm{d}V &= \int_{\Omega}f\chi_{B^{+}}\mathrm{d}V - \int_{\Omega}f\chi_{B^{-}}\mathrm{d}V \\
-           &= \int_{B^{+}}f\mathrm{d}V - \int_{B^{-}}f\mathrm{d}V
+           \int_{\Omega}|f|\,\mathrm{d}V &= \int_{\Omega}f\, 1_{B^{+}}\,\mathrm{d}V - \int_{\Omega}f\, 1_{B^{-}}\,\mathrm{d}V \\
+           &= \int_{B^{+}}f\,\mathrm{d}V - \int_{B^{-}}f\,\mathrm{d}V = 0
        \end{tightalign*}
-       By hypothesis, as the integral of any measurable subset is zero, the entire right hand-side is zero. As the integral of $|f|$ over $\Omega$ is zero, this implies that $|f|=0$ a.e in $\Omega$. So $f=0$ a.e. in $\Omega$.
+       by hypothesis. Since $|f|\geq 0$, $\int_\Omega |f|\,\mathrm{d}V = 0$ implies $f=0$ a.e.\ in $\Omega$.
     \end{proof}
 We now study the conservation laws for mass, linear momentum, angular momentum and energy. Let $\Omega_t\subset\R^3$ and let $B_t\subset\Omega_t$ be an arbitrary subset. 
 \paragraph{Conservation of mass} We can naturally write the mass $M(t)$ of $B_t$ at time $t$ as the integral of the density over the domain, that is, 
@@ -431,7 +417,7 @@ The localization theorem then implies
 \end{equation}
 and thus $\rho(\vvarphi(\vec X, t), t) \det\tenF(\vec X, t)$ is constant. In particular, it is equal to the value it has at $t=0$, which implies
 \begin{equation}
-    \rho(\vvarphi(\vec X, t), t) \det\tenF(\vec X, t) = \rho(\underbrace{\vvarphi(\vec X, 0)}_{\vec X}, 0)\underbrace{\det\tenF(\vec X, 0)}_{\ten I} = \rho(\vec X, 0) =: \rho_0(\vec X) \quad \forall t,
+    \rho(\vvarphi(\vec X, t), t) \det\tenF(\vec X, t) = \rho(\underbrace{\vvarphi(\vec X, 0)}_{\vec X}, 0)\underbrace{\det\tenF(\vec X, 0)}_{=1} = \rho(\vec X, 0) =: \rho_0(\vec X) \quad \forall t,
 \end{equation} 
 where we defined the initial density field $\rho_0$. This translates to
 \begin{equation}
@@ -439,9 +425,9 @@ where we defined the initial density field $\rho_0$. This translates to
 \end{equation}
 where the dependence in time is implicitly written in $\vec x$. This equation corresponds to conservation of mass in the material frame. 
 
-There exist some particular cases where the conservation of mass can be further simplified. We say that a deformation map $\vvarphi$ is associated with an \emph{isochoric} deformation if and only if the volume of the body $\mathcal{V}(t) = \int_{B_t}1dv$ does not change under deformation, that is, 
+There exist some particular cases where the conservation of mass can be further simplified. We say that a deformation map $\vvarphi$ is associated with an \emph{isochoric} deformation if and only if the volume of any material subbody $\mathcal{V}(t) = \int_{B_t}1\,dv$ does not change under deformation, that is, 
 \begin{equation*}
-    0 = \frac{D\mathcal{V}(t)}{Dt} = \frac{D}{Dt} \int_{B_t} 1dv = \int_{B_t} \left(\frac{\partial (1)}{\partial t} + \dive(1\vec v)\right)dv = \int_{B_t} (\dive\vec v)dv,
+    0 = \frac{\mathrm{d}\mathcal{V}(t)}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t} \int_{B_t} 1\,dv = \int_{B_t} \left(\frac{\partial (1)}{\partial t} + \dive(1\vec v)\right)dv = \int_{B_t} (\dive\vec v)\,dv,
 \end{equation*}
 and since $B_t$ is arbitrary, we have $\dive \vec v = 0$. This is known as the \emph{incompressibility condition}, which applied to the conservation of mass in the spatial frame, yields
 \begin{tightalign*}
@@ -462,29 +448,29 @@ and assuming mass is constant in time, we can write $ma = m\dot{v} = \dot{mv} = 
 \begin{equation}
     \vec I(t) = \int_{B_t} \rho(\vec x, t) \vec v(\vec x, t) dv.
 \end{equation}
-From the Reynolds transport theorem, we can check that if $\rho(\vec x, t)$ is the spatial density field and $w(\vec x, t)$ is any spatial field, then the time derivative of their product is 
+From the Reynolds transport theorem and conservation of mass, if $\rho(\vec x, t)$ is the spatial density field and $w(\vec x, t)$ is any smooth spatial field, the time derivative of the integral of $w\rho$ satisfies
 \begin{equation}
-    \frac{D}{Dt} \int_{B_t} w\rho dv = \int_{B_t} \rho \frac{Dw}{Dt} dv,
+    \frac{\mathrm{d}}{\mathrm{d}t} \int_{B_t} w\rho\, dv = \int_{B_t} \rho \frac{Dw}{Dt}\, dv,
 \end{equation}
-and thus by taking $w=v_i$, where $v_i$ are the components of the spatial velocity field $\vec v$, we obtain
+and thus taking $w=v_i$, where $v_i$ are the components of the spatial velocity field $\vec v$, we obtain
 \begin{equation}
-    \frac{D}{Dt} \int_{B_t} v_i\rho dv = \int_{B_t} \rho \frac{Dv_i}{Dt} dv,
+    \frac{\mathrm{d}}{\mathrm{d}t} \int_{B_t} v_i\rho\, dv = \int_{B_t} \rho \frac{Dv_i}{Dt}\, dv,
 \end{equation}
 and gathering components we deduce
 \begin{equation}
-    \frac{D\vec I(t)}{Dt} = \frac{D}{Dt} \int_{B_t} \vec v \rho dv = \int_{B_t} \rho \frac{D\vec v}{Dt} dv.
+    \frac{\mathrm{d}\vec I(t)}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t} \int_{B_t} \vec v \rho\, dv = \int_{B_t} \rho \frac{D\vec v}{Dt}\, dv.
 \end{equation}
 We assume that the forces applied to $B_t$ come from traction forces and body forces. The traction forces are defined as 
 \begin{equation}
-    \vec F_{e} (t)  \coloneqq  \int_{\partial B_t} \vec t(\vec x, t) ds,
+    \vec F_{e} (t)  \coloneqq  \int_{\partial B_t} \vec t(\vec x, t, \vec n)\, ds,
 \end{equation}
 and the body forces are defined as 
 \begin{equation}
-    \vec F_b(t)  \coloneqq  \int_{B_t} f(\vec x, t) dv = \int_{B_t} \rho(\vec x, t) \vec b(\vec x, t)dv,
+    \vec F_b(t)  \coloneqq  \int_{B_t} \vec f(\vec x, t)\, dv = \int_{B_t} \rho(\vec x, t) \vec b(\vec x, t)\,dv,
 \end{equation}
-where $\vec f$ corresponds to the body force vector per unit volume, and $\vec b$ corresponds to the body force vector per unit mass, which are related via $\vec f = \rho\vec b$. With this, we can now properly define the conservation of linear momentum, which states that the rate of change of linear momentum of $B_t$ is equal to the sum of all forces acting on $B_t$, that is,
+where $\vec f$ corresponds to the body force vector per unit volume, and $\vec b$ corresponds to the body force vector per unit mass, related via $\vec f = \rho\vec b$. Conservation of linear momentum states that the rate of change of linear momentum of $B_t$ equals the total force acting on $B_t$:
 \begin{equation}
-    \frac{D\vec I(t)}{Dt} = \vec F_e(t) + \vec F_b(t) = \int_{\partial B_t} \vec t(\vec x, t) ds + \int_{B_t} \vec f(\vec x, t)dv.
+    \frac{\mathrm{d}\vec I(t)}{\mathrm{d}t} = \vec F_e(t) + \vec F_b(t) = \int_{\partial B_t} \vec t(\vec x, t, \vec n)\, ds + \int_{B_t} \vec f(\vec x, t)\,dv.
 \end{equation}
 To drop the integral and get a differential form of this conservation law, we need to transform the integral over $\partial B_t$ to a volume integral over $B_t$. Fortunately, we have the Cauchy stress relation $\vec t = \ten \sigma \vec n$, which implies that we can write 
 \begin{equation}
@@ -522,19 +508,19 @@ and by using the same arguments as above, we can derive its differential form, w
 \begin{equation}
     \rho_0(\vec X)\ddot{\vvarphi}(\vec X, t) = \vec f_0(\vec X, t) + \Dive\ten P(\vec X, t).
 \end{equation}
-\paragraph{Conservation of angular momentum} In the same fashion as before, we define the angular momentum of $B(t)$ as the vector quantity $\vec H(t)$ given by
+\paragraph{Conservation of angular momentum} In the same fashion as before, we define the angular momentum of $B_t$ about the origin as the vector quantity $\vec H(t)$ given by
 \begin{equation}
-    \vec H(t)  \coloneqq  \int_{B_t} \vec x \times \rho(\vec x, t)\vec v(\vec x, t)dv.
+    \vec H(t)  \coloneqq  \int_{B_t} \vec x \times \rho(\vec x, t)\vec v(\vec x, t)\,dv.
 \end{equation}
-We can show that the material derivative of the cross product $\vec x\times\vec v$ is given by 
+Since $\frac{D\vec x}{Dt} = \vec v$ and $\vec v \times \vec v = \vec 0$, the material derivative of $\vec x\times\vec v$ satisfies
 \begin{equation}
-    \frac{D(\vec x\times \vec v)}{Dt} = \vec x \times \frac{D\vec v}{Dt}.
+    \frac{D(\vec x\times \vec v)}{Dt} = \vec x \times \frac{D\vec v}{Dt},
 \end{equation}
-and thus we can write the time derivative of the angular momentum as 
+and thus conservation of angular momentum (rate of change of angular momentum equals total torque of body and surface traction forces) reads
 \begin{equation}
-    \frac{D\vec H(t)}{Dt} = \frac{D}{Dt}\int_{B_t} \vec x \times \frac{D(\rho\vec v)}{Dt} dv = \int_{B_t} \vec x \times \rho\frac{D\vec v}{Dt}dv,
+    \frac{\mathrm{d}\vec H(t)}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}\int_{B_t} \vec x \times \rho\vec v\, dv = \int_{B_t} \vec x \times \rho\frac{D\vec v}{Dt}\,dv = \int_{B_t} \vec x\times\vec f\,dv + \int_{\partial B_t} \vec x\times\vec t(\vec x, t, \vec n)\,ds,
 \end{equation}
-which corresponds to the integral form of the conservation of angular momentum in the spatial frame. From this and invoking the Cauchy stress theorem, we can deduce that this law does not have a differential form, but rather is satisfied if and only if the Cauchy stress tensor is symmetric, that is, 
+which is the integral form of the conservation of angular momentum in the spatial frame. Substituting $\vec t = \ten\sigma\vec n$, applying the divergence theorem, and cancelling the linear momentum terms shows that angular momentum is conserved if and only if the Cauchy stress tensor is symmetric:
 \begin{equation}
     \ten\sigma(\vec x, t) = \ten\sigma^\top(\vec x, t).
 \end{equation}
@@ -542,19 +528,19 @@ In the Lagrangian frame, we can directly use the relationship between $\ten \sig
 \begin{equation}
     \ten \sigma = \ten \sigma^\top \iff \ten P \tenF^\top = \tenF \ten P^\top.
 \end{equation}
-It is important to remark that, in general, $\ten P$ is not symmetric. However, the second Piola-Kirchhoff tensor $\ten S = \tenF^{-1}\ten P$ could be: note that 
+It is important to remark that, in general, $\ten P$ is not symmetric. However, the second Piola-Kirchhoff tensor $\ten S = \tenF^{-1}\ten P$ is: note that 
 \begin{tightalign*}
-    \ten S &= \tenF^{-1}\ten P = J\tenF^{-1}\ten \sigma\tenF^{-\top}\\
+    \ten S &= \tenF^{-1}\ten P = J\tenF^{-1}\ten \sigma\tenF^{-\top},\\
     \ten S^\top &= J(\tenF^{-1}\ten \sigma\tenF^{-\top})^\top = J\tenF^{-1}\ten \sigma^\top \tenF^{-\top},
 \end{tightalign*}
-where we conclude that $\ten S$ is symmetric if and only if $\ten \sigma$ is symmetric, i.e. conservation of angular momentum holds in the spatial frame. Thus, the conservation of angular momentum in the Lagrangian frame can be equivalently written as 
+so $\ten S$ is symmetric if and only if $\ten \sigma$ is symmetric. Thus, conservation of angular momentum in the Lagrangian frame is equivalently written as 
 \begin{equation}
-    \ten S(\ten X, t) = \ten S^\top(\ten X, t).
+    \ten S(\vec X, t) = \ten S^\top(\vec X, t).
 \end{equation}
 \paragraph{Conservation of energy}
-We begin by defining mechanical power as the scalar field
+We begin by defining mechanical power on $B_t$ as the scalar quantity
 \begin{equation*}
-    \mathcal{P}(t) = \int_{B_t}\vec f\cdot\vec v dv + \int_{\partial B_t}\vec t(\vec n)\cdot\vec v ds,
+    \mathcal{P}(t) = \int_{B_t}\vec f\cdot\vec v\, dv + \int_{\partial B_t}\vec t(\vec x, t, \vec n)\cdot\vec v\, ds,
 \end{equation*}
 where the first term is associated to the body forces, and the second term to the surface traction. We start by noting that 
 \begin{tightalign*}
@@ -572,59 +558,59 @@ Now we split $\vx\vec v = \ten L = \ten D + \ten W$ in its symmetric and skew-sy
 \end{tightalign*}
 and using index notation we can prove that the first term is 
 \begin{equation}
-    \int_{B_t} \rho\frac{D\vec v}{Dt}\cdot \vec v dv = \frac{D}{Dt}\left(\frac{1}{2}\int_{B_t}\rho\vec v\cdot\vec v dv\right) = \frac{DK(t)}{Dt},
+    \int_{B_t} \rho\frac{D\vec v}{Dt}\cdot \vec v\, dv = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}\int_{B_t}\rho\vec v\cdot\vec v\, dv\right) = \frac{\mathrm{d}K(t)}{\mathrm{d}t},
 \end{equation}
-where we define $K(t) = \frac{1}{2}\int_{B_t}\rho \vec v\cdot\vec v dv = \frac{1}{2}\int_{B_t}\rho \|\vec v\|^2 dv$. With this, mechanical power in the Eulerian frame can be written as 
+where we define the kinetic energy $K(t) = \frac{1}{2}\int_{B_t}\rho \vec v\cdot\vec v\, dv = \frac{1}{2}\int_{B_t}\rho |\vec v|^2\, dv$. With this, mechanical power in the Eulerian frame can be written as 
 \begin{equation}
-     \mathcal{P}(t) = \frac{DK(t)}{Dt} + \int_{B_t}\ten\sigma:\ten D dv.
+     \mathcal{P}(t) = \frac{\mathrm{d}K(t)}{\mathrm{d}t} + \int_{B_t}\ten\sigma:\ten D\, dv.
 \end{equation}
-In the Lagrangian frame, we check that the second term, which corresponds to the power associated to mechanical stress, can be rewritten in terms of $\tenF$ and $\ten P$ as
+In the Lagrangian frame, we check that the second term, which corresponds to the stress power, can be rewritten in terms of $\tenF$ and $\ten P$ as
 \begin{tightalign*}
-    \int_{B_t}\ten\sigma:\ten D dv &= \int_{B_0}\ten\sigma :\vx \vec v JdV \tag{change of variables theorem}\\
-    &= \int_{B_0} J\tr(\ten\sigma(\dot{\tenF}\tenF^{-1})^\top) dV \tag{$\ten A:\ten B = \tr(\ten A^\top \ten B)$}\\
-    &= \int_{B_0} J\tr((\ten\sigma\tenF^{-\top})\dot{\tenF}^\top) dV\\
-    &= \int_{B_0} J (\ten\sigma\tenF^{-\top}):\dot{\tenF} dV\\
-    &= \int_{B_0}\ten P:\dot{\tenF} dV,
+    \int_{B_t}\ten\sigma:\ten D\, dv &= \int_{B_0}\ten\sigma :\vx \vec v\, J\,dV \tag{symmetry of $\ten\sigma$ \& change of variables}\\
+    &= \int_{B_0} J\tr(\ten\sigma(\dot{\tenF}\tenF^{-1})^\top)\, dV \tag{$\ten A:\ten B = \tr(\ten A^\top \ten B)$}\\
+    &= \int_{B_0} J\tr((\ten\sigma\tenF^{-\top})\dot{\tenF}^\top)\, dV\\
+    &= \int_{B_0} J (\ten\sigma\tenF^{-\top}):\dot{\tenF}\, dV\\
+    &= \int_{B_0}\ten P:\dot{\tenF}\, dV,
 \end{tightalign*}
 and thus mechanical power in the Lagrangian frame is
 \begin{equation}
-    \mathcal{P}(t) = \frac{D}{Dt}\left(\frac{1}{2}\int_{B_0}\rho_0 \dot{\vvarphi}\cdot\dot{\vvarphi} dV\right) + \int_{\partial B_0} \ten P : \dot{\tenF}dV.
+    \mathcal{P}(t) = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}\int_{B_0}\rho_0 \dot{\vvarphi}\cdot\dot{\vvarphi}\, dV\right) + \int_{B_0} \ten P : \dot{\tenF}\,dV.
 \end{equation}
-As with the conservation of angular momentum, we can write this definition in terms of the second Piola-Kirchhoff tensor $\ten S$ by noting that $\ten P:\dot{\tenF} = \ten S:\dot{\ten E}$. With this definition, we recall the first law of thermodynamics, which states that the rate of change of the total energy of a body is given by the heat influx and the mechanical power applied to the body. More precisely, if we denote heat by $Q$, we have
+As with conservation of angular momentum, we can write this identity in terms of the second Piola-Kirchhoff tensor $\ten S$ by noting that $\ten P:\dot{\tenF} = \ten S:\dot{\ten E}$. With this definition, we recall the first law of thermodynamics, which states that the rate of change of the total energy of a body equals the rate of heat supply plus the mechanical power applied to the body:
 \begin{equation}
-    \frac{D(K+U)}{Dt} = \dot{Q} + \mathcal{P},
+    \frac{\mathrm{d}(K+U)}{\mathrm{d}t} = \dot{Q} + \mathcal{P},
 \end{equation}
-where $U$ is the internal energy of the system. This internal energy can come from several sources within the body, such as its temperature, chemical reactions, atomic vibration and other physical phenomena. We define an \emph{intensive} energy function $e(\vec x, t)$ as the internal energy per unit mass, and thus 
+where $U$ is the internal energy of the system. This internal energy can come from several sources within the body, such as its temperature, chemical reactions, atomic vibration and other physical phenomena. We define an \emph{intensive} specific internal energy $e(\vec x, t)$ per unit mass, so that
 \begin{equation}
-    U(t) = \int_{B_t} \rho(\vec x, t) e(\vec x, t) dv = \int_{B_0}\rho_0(\vec X) e_m(\vec X, t)dV,
+    U(t) = \int_{B_t} \rho(\vec x, t) e(\vec x, t)\, dv = \int_{B_0}\rho_0(\vec X) e_m(\vec X, t)\,dV,
 \end{equation}
-where we have written $e_m = e\circ\vvarphi$. The heat exchange term is defined as 
+where $e_m = e\circ\vvarphi$. The rate of heat supply is defined as 
 \begin{equation*}
-    \dot{Q}(t) = \int_{B_t}r(\vec x, t)dv - \int_{\partial B_t}\vec q(\vec x, t)\cdot\vec n(\vec x)ds,
+    \dot{Q}(t) = \int_{B_t}r(\vec x, t)\,dv - \int_{\partial B_t}\vec q(\vec x, t)\cdot\vec n(\vec x)\,ds,
 \end{equation*}
-where $r(\vec x, t)$ is the internal heating per unit volume, and $\vec q(\vec x, t)$ is the heat flux vector. Here, $r$ has units W$/$m$^3$, and $\vec q$ has units W$/$m$^2$. We note that $\vec q$ points in the direction of heat flow from a higher to a lower temperature. Thus, the integral form of the conservation of energy in the spatial frame is 
+where $r(\vec x, t)$ is the internal heat source per unit volume (units W$/$m$^3$), and $\vec q(\vec x, t)$ is the outward heat flux vector (units W$/$m$^2$), pointing in the direction of heat flow from higher to lower temperature. Thus, the integral form of the conservation of energy in the spatial frame is 
 \begin{equation}
-    \frac{D}{Dt}\left(\frac{1}{2}\int_{B_t}\rho \vec v\cdot\vec v dv\right) + \frac{D}{Dt}\left(\int_{B_t}\rho e dv\right) = \frac{DK}{Dt} + \int_{B_t}\ten\sigma:\ten D dv + \int_{B_t}rdv - \int_{\partial B_t} \vec q \cdot \vec n ds.
+    \frac{\mathrm{d}K}{\mathrm{d}t} + \frac{\mathrm{d}}{\mathrm{d}t}\left(\int_{B_t}\rho e\, dv\right) = \frac{\mathrm{d}K}{\mathrm{d}t} + \int_{B_t}\ten\sigma:\ten D\, dv + \int_{B_t}r\,dv - \int_{\partial B_t} \vec q \cdot \vec n\, ds.
 \end{equation}
-By virtue of the localization theorem, we readily obtain the differential form
+Cancelling $\mathrm{d}K/\mathrm{d}t$, applying the divergence theorem, and invoking the localization theorem yields the differential form
 \begin{equation}
     \rho\left(\frac{\partial e}{\partial t} + \vec v\cdot\vx e\right) = \ten\sigma : \ten D + r - \dive \vec q.
 \end{equation}
-To pull back this equation to the reference frame, we note that a vector field $\vec q$ in the spatial frame is transformed to $\vec q_0$ in the reference frame as 
+To pull back this equation to the reference frame, we transform the spatial heat flux $\vec q$ via the Piola transformation
 \begin{equation}
-    \vec q_0 = J \tenF^{-1}\vec q.
+    \vec q_0 = J \tenF^{-1}\vec q
 \end{equation}
-We further define $r_0(\vec X,t) = Jr(\vvarphi(\vec X, t), t)$ from the change of variables theorem. Substituting and droppping the integrals by the localization theorem, we obtain the differential form of the conservation of energy in the Lagrangian frame, that is,
+(so $\int_{\partial B_t} \vec q\cdot\vec n\,ds = \int_{\partial B_0} \vec q_0\cdot\vec N\,dA$), and set $r_0(\vec X,t) = Jr(\vvarphi(\vec X, t), t)$. Substituting and dropping the integrals by the localization theorem yields the differential form of conservation of energy in the Lagrangian frame:
 \begin{equation}
-    \rho_0\dot{e}_m = \ten S:\dot{\ten E} + r_0 - \text{Div }\vec q_0.
+    \rho_0\dot{e}_m = \ten S:\dot{\ten E} + r_0 - \Dive \vec q_0.
 \end{equation}
-\paragraph{Second law of thermodynamics} Although not a conservation law, it is necessary to also introduce the inequality that arises from the second law of thermodynamics, which can be recast in our continuum mechanics framework. We denote the absolute temperature as $\Theta$ as in the zeroth law of thermodynamics, and denote the entropy as $S$. Both are physical properties of a thermodynamical system, and for a deformable body that constitutes a closed thermodynamical system (i.e. which conserves mass, but allows heat exchange with its surroundings), the rate of change of entropy must exceed the rate of heat influx divided by the absolute temperature. More precisely, we have the inequality 
+\paragraph{Second law of thermodynamics} Although not a conservation law, it is essential to introduce the inequality arising from the second law of thermodynamics. Under spatially uniform absolute temperature $\Theta > 0$, for a closed thermodynamical system (conserving mass while exchanging heat with its surroundings) with total entropy $S(t)$, the rate of entropy production satisfies
 \begin{equation}
-    \frac{DS}{Dt}\geq \frac{\dot{Q}}{\Theta}.
+    \frac{\mathrm{d}S}{\mathrm{d}t}\geq \frac{\dot{Q}}{\Theta},
 \end{equation}
-Note that this inequality is written in terms of extensive (integrated) quantities $S$, $Q$ and $\Theta$, and if the system is isolated, $\dot{Q}=0$, and thus $\frac{DS}{Dt}\geq 0$. We can write this law only in terms of intensive quantities, which are the entropy per unit mass $\eta(\vec x, t)$ and the temperature $\theta(\vec x, t)$. By replacing we obtain
+so in an thermally isolated system ($\dot{Q}=0$), $\frac{\mathrm{d}S}{\mathrm{d}t}\geq 0$. For general spatially varying absolute temperature $\theta(\vec x, t) > 0$ and specific entropy per unit mass $\eta(\vec x, t)$, the local-integral form of the second law reads
 \begin{equation}
-    \frac{D}{Dt}\int_{B_t}\rho\eta dv \geq \int_{B_t}\frac{r}{\theta}dv - \int_{\partial B_t}\frac{1}{\theta}\vec q\cdot\vec n ds,
+    \frac{\mathrm{d}}{\mathrm{d}t}\int_{B_t}\rho\eta\, dv \geq \int_{B_t}\frac{r}{\theta}\,dv - \int_{\partial B_t}\frac{1}{\theta}\vec q\cdot\vec n\, ds,
 \end{equation}
 which can be reorganized and simplified to obtain the \emph{Clausius-Duhem inequality}
 \begin{equation}
@@ -649,11 +635,11 @@ We will further use this form to deduce \emph{physically consistent} constitutiv
 This inequality states that $\vec q$ is a vector whose direction indicates heat flux, and $\vx\theta$ indicates the direction of fastest temperature growth. Thus, since the inner product must be positive, and due to the minus sign, the vector $\vec q$ points from high temperature regions to low temperature regions.
 
 \section{Constitutive models}\label{sec:constitutive-models} 
-Let us go back to the linear momentum conservation, which is the time-dependent, vector-valued, possibly nonlinear partial differential equation 
+Let us go back to linear momentum conservation in the reference configuration, which is the time-dependent, vector-valued, possibly nonlinear PDE
 \begin{equation}
-    \rho_0 \ddot{\vec u} = \vec f_0 + \vX \cdot(\tenF\ten S).
+    \rho_0 \ddot{\vec u} = \vec f_0 + \Dive(\tenF\ten S).
 \end{equation}
-At $t=0$, it is reasonable to assume that one knows the initial density function $\rho_0(\vec X) = \rho(\vec x, 0)$, the initial stress $\ten S(\vec X, 0)$ and $\vec f(\vec x, t)$ for all $t>0$. Thus, we would have to solve for $\vec u$, i.e. 3 components, which will allow us to compute $\vvarphi(\vec X, t)$, and thus $\tenF = \vX\vec u$, $\vec f_0 = J\vec f$, but also we would have to solve for $\ten S$, which due to the symmetry $\ten S = \ten S^\top$ has 6 components. Thus, we need to solve for $9$ components with the $3$ equations that the PDE has, and therefore the system is not solvable. We will necessarily need a \emph{constitutive model}, i.e. a functional relationship between stress and deformation, to reduce the number of unknowns. Since the PDE has $3$ components, the most direct choice is to find a relationship $\ten S = \ten S(\vec u)$ or $\ten\sigma = \ten \sigma(\vec u)$. 
+At $t=0$, it is reasonable to assume that one knows the initial density function $\rho_0(\vec X) = \rho(\vec x, 0)$, the initial displacement and velocity, and the body force $\vec f(\vec x, t)$ for $t>0$. Solving for the displacement $\vec u$ (3 components) determines $\vvarphi(\vec X, t) = \vec X + \vec u(\vec X, t)$, $\tenF = \ten I + \vX\vec u$, and $\vec f_0 = J\vec f$, yet the PDE also involves the symmetric stress tensor $\ten S = \ten S^\top$ (6 independent components). Having $9$ scalar unknowns for only $3$ scalar equations leaves the system underdetermined! We therefore need a \emph{constitutive model}, i.e. a functional relationship between stress and deformation, such as $\ten S = \ten S(\vec u)$ or $\ten\sigma = \ten \sigma(\vec u)$, to close the system. 
 
 So far, the body $\Omega_t$ has been thought to be any substance with finite volume, such as a liquid, a solid or a gas. The constitutive model must consist of an expression that reflects how the deformation depends on the stresses (and possibly other variables) of each substance. Some examples: 
 \begin{enumerate}
@@ -671,24 +657,24 @@ In general, there exist constitutive models for the stress, the heat flow, the i
 These hypotheses are extended with additional conditions when required. When choosing a constitutive model, it is natural to choose a model that fits the particular behavior of a material. In some cases, like wood with parallel grain or laminated materials, the strength of the material is different in one direction to the other ones. We call this an \emph{anisotropic} material, whereas materials that exhibit the same response in all directions are called \emph{isotropic}. Apart from anisotropy, we distinguish between \emph{homogeneous} materials, whose properties are the same at every point of the material, and \emph{heterogeneous} materials, whose properties change in space. From these features, it is possible to find general functional forms for these models. 
 
 We now study some explicit cases.
-\paragraph{Constitutive modeling of solids} Assuming that $\ten S$ depends only on the deformation $\vvarphi$, we first obtain that $\ten S$ depends on $\tenF$ due to the locality principle, and from the observer independence, we conclude that $\ten S$ is a function of $\ten C=\tenF^\top \tenF$ or $\ten E = \frac{1}{2}(\ten C - \ten I)$. Some examples are the linear elastic model $\ten S(\ten E) = \lambda\tr(\ten E)\ten I + 2\mu\ten E$, and the neohookean model $\ten S(\ten C) = \frac{\lambda}{2}(J^2-1)\ten C^{-1} + \mu (\ten I - \ten C^{-1})$, where $\lambda,\mu$ are called the Lamé parameters. These parameters are obtained from experiments, and are related to the Young modulus $E$ and the Poisson ratio $\nu$. Since $\tenF=\ten I + \vX \vec u$, $\ten C$ and $\ten E$ are also functions of $\vec u$, and thus $\ten S(\ten E)$ also is a function of $\vec u$, thus allowing us to rewrite the conservation of linear momentum as
+\paragraph{Constitutive modeling of solids} Assuming that $\ten S$ depends only on the deformation $\vvarphi$, we first obtain that $\ten S$ depends on $\tenF$ due to the locality principle, and from observer independence (frame indifference) we conclude that $\ten S$ is a function of $\ten C=\tenF^\top \tenF$ or $\ten E = \frac{1}{2}(\ten C - \ten I)$. Common examples include the Saint Venant-Kirchhoff model $\ten S(\ten E) = \lambda\tr(\ten E)\ten I + 2\mu\ten E$ and the compressible Neo-Hookean model $\ten S(\ten C) = \frac{\lambda}{2}(J^2-1)\ten C^{-1} + \mu (\ten I - \ten C^{-1})$, where $\lambda,\mu$ are the Lamé parameters (experimentally related to Young's modulus $E$ and Poisson's ratio $\nu$). Since $\tenF=\ten I + \vX \vec u$, both $\ten C$ and $\ten E$ are functions of $\vec u$, allowing us to close the conservation of linear momentum as
 \begin{equation}
-    \rho_0\ddot{\vec u} = \vec f_0 + \dive(\tenF(\vec u) \ten S(\ten E(\vec u))),
+    \rho_0\ddot{\vec u} = \vec f_0 + \Dive(\tenF(\vec u) \ten S(\ten E(\vec u))),
 \end{equation}
-which are called the \emph{elastodynamics equations}. These equations are nonlinear in $\vec u$, because at least $\ten E$ is not linear due to the term $(\vX\vec u)^\top (\vX\vec u)$. If we know the initial density $\rho_0(\vec X)$, the initial position $\vec u(\vec X, 0)$, the initial velocity $\dot{\vec u}(\vec X, 0)$, the forces $\vec f_0(\vec X, t)$ and boundary conditions on $\vec u$ or $\ten P\vec n$ for all times $t>0$, we can attempt to solve for $\vec u(\vec X, t)$. Moreover, if the object is stationary, the acceleration is $\ddot{\vec u}=0$, and thus the equations reduce to the \emph{elastostatics equations}
+known as the \emph{elastodynamics equations}. These equations are nonlinear in $\vec u$ (both through $\tenF(\vec u)\ten S$ and through the quadratic term $(\vX\vec u)^\top (\vX\vec u)$ in $\ten E$). Given $\rho_0(\vec X)$, initial conditions $\vec u(\vec X, 0)$ and $\dot{\vec u}(\vec X, 0)$, body forces $\vec f_0(\vec X, t)$, and boundary conditions on $\vec u$ or $\ten P\vec N$ for $t>0$, we can solve for $\vec u(\vec X, t)$. In a stationary state ($\ddot{\vec u}=\vec 0$), the equations reduce to the \emph{elastostatics equations}
 \begin{equation}
-    -\vX (\tenF(\vec u)\ten S(\ten E(\vec u))) = \vec f_0.
+    -\Dive (\tenF(\vec u)\ten S(\ten E(\vec u))) = \vec f_0.
 \end{equation}
-In a small-deformation regime, we checked that $\ten E \approx \ten \varepsilon = \frac{1}{2}(\vX\vec u + (\vX\vec u)^\top)$, we know that $\tenF = \ten I + \vX\vec u \approx\ten I$, and assuming that the solid follows a linear elastic model, we compute
+In the small-deformation regime ($\|\vX\vec u\|\ll 1$), $\Omega_t \approx \Omega_0$, $\ten E \approx \ten \varepsilon(\vec u) = \frac{1}{2}(\nabla\vec u + (\nabla\vec u)^\top)$, and $\tenF = \ten I + \vX\vec u \approx\ten I$, so for a linear elastic material,
 \begin{equation}
-    \tenF(\vec u)\ten S(\ten E(\vec u)) \approx \ten S(\ten \varepsilon(\vec u)) = \lambda\tr(\ten\varepsilon(\vec u)) \ten I + 2\mu\ten\varepsilon(\vec u),
+    \tenF(\vec u)\ten S(\ten E(\vec u)) \approx \ten\sigma(\ten \varepsilon(\vec u)) = \lambda\tr(\ten\varepsilon(\vec u)) \ten I + 2\mu\ten\varepsilon(\vec u).
 \end{equation}
-which we can differentiate easily to get the explicit equations. Another way of writing $\ten S$ as a tensor field that is linear on $\ten\varepsilon$ is through a fourth-order \text{elasticity tensor} $\mathbb{C}$, which in the linear case results $\ten S(\ten\varepsilon(\vec u)) = \mathbb{C}:\ten\varepsilon(\vec u)$, resulting in the linear elastodynamics and elastostatic equations 
+More generally, any linear Hookean relation is written through a fourth-order \emph{elasticity tensor} $\mathbb{C}$ as $\ten\sigma(\ten\varepsilon(\vec u)) = \mathbb{C}:\ten\varepsilon(\vec u)$, yielding the linear elastodynamics and linear elastostatics equations
 \begin{tightalign*}
-    \rho_0 \ddot{\vec u} &= \vec f_0 + \dive(\mathbb{C}:\ten\varepsilon(\vec u))\\
-    \vec 0 &= \vec f_0 + \dive(\mathbb{C}:\ten\varepsilon(\vec u)).
+    \rho_0 \ddot{\vec u} &= \vec f_0 + \dive(\mathbb{C}:\ten\varepsilon(\vec u)),\\
+    -\dive(\mathbb{C}:\ten\varepsilon(\vec u)) &= \vec f_0.
 \end{tightalign*}
-In the stationary case, there is no dependence on time, and thus it is not necessary to specify any initial conditions, but we do requiere boundary conditions on the displacement or the stress. Moreover, the solutions for the nonlinear $\ten S$ case may not be unique, but they are indeed unique in the linear case, where we can rewrite our problem in terms of an elliptic operator. We also note that the linear elastic model is an isotropic material model, and only depends on the two Lamé parameters $\lambda, \mu$. By contrast, linear materials with less symmetries on $\mathbb{C}$ requiere up to 21 parameters to fully describe their behavior. 
+In the stationary case, no initial conditions are needed, only boundary conditions on displacement or traction. While solutions to nonlinear hyperelasticity need not be unique (e.g. buckling), linear elastostatics is governed by an elliptic operator and admits a unique solution. Note also that an isotropic linear elastic material depends only on the two Lamé parameters $\lambda, \mu$, whereas general anisotropic linear elastic materials with minimal symmetry on $\mathbb{C}$ require up to $21$ independent elastic moduli. 
 
 To check for thermodynamical consistency, we need to evaluate whether the constitutive model actually satisfies the Clausius-Duhem inequality. To this end, Coleman and Noll described a procedure that gives us an explicit condition for tensor $\ten S$ as a function of the Helmholtz free energy. Recall the Clausius-Duhem inequality in terms of the Helmholtz free energy $\psi = e - \theta\eta$: in the spatial frame, we have
 \begin{equation}
@@ -746,9 +732,9 @@ which is a system with unknowns $\vec v$ and $p$. Two particular cases of the Na
     \rho\left(\frac{\partial \vec v}{\partial t} + (\vx\vec v)\vec v\right) &= -\vx p + \vec f\\
     \vx\cdot\vec v &= 0.
 \end{tightalign*} 
-Second, if the fluid has viscosity but is in stationary state, the left hand side is identically zero, and thus the resulting second-order linear system known as the incompressible \emph{Stokes equations}
+Second, if the fluid is viscous, stationary ($\partial_t\vec v = \vec 0$), and in a creeping-flow (low Reynolds number) regime where convective inertia $\rho(\vx\vec v)\vec v$ is negligible compared to viscous forces, we obtain the second-order linear system known as the incompressible \emph{Stokes equations}:
 \begin{tightalign*}
-    -\vx p + \mu\vx^2 \vec v &= - \vec f\\
+    -\mu\vx^2 \vec v + \vx p &= \vec f,\\
     \vx\cdot\vec v &= 0.
 \end{tightalign*} 
 This system is linear in both $\vec v$ and $p$. 
@@ -769,97 +755,91 @@ where $\vec g = (0,0,-g)$ is the gravitational acceleration vector, we substitut
 \begin{equation}
     \rho_0\left(\frac{\partial\vec v}{\partial t}+\vec v \cdot\vx\vec v\right) = -\vx(p+\rho_0 g z) + \mu\vx^2\vec v - \rho_0 \alpha  \theta\vec g.
 \end{equation} 
-Simplifying the energy conservation equation in this settings, we obtain the time-dependent convection-diffusion equation 
+Simplifying the energy conservation equation in this Boussinesq setting, we obtain the time-dependent advection-diffusion equation 
 \begin{equation}
-    \rho_0 c_P\left(\frac{\partial \theta}{\partial t} + \vec v \dot\vx\theta\right) = k\vx^2\theta + r_0.
+    \rho_0 c_P\left(\frac{\partial \theta}{\partial t} + \vec v \cdot\vx\theta\right) = k\vx^2\theta + r_0.
 \end{equation}
-We can equip these equations with the incompressibility condition $\vx\cdot\vec v = 0$, and thus we have a 5-equation system for $\vec v$, $p$ and $\theta$, which can be solved from appropriate initial and boundary conditions. 
+We can equip these equations with the incompressibility condition $\vx\cdot\vec v = 0$, yielding a 5-equation system for $\vec v$, $p$, and $\theta$.
 
-Other thermal and non-thermal fluid models are used in practice for different purposes, such as biofluid modeling, atmospherical physics and oceanographic simulations. An example of the latter case consists of integrating a non-inertial reference frame to the Navier-Stokes equations, resulting in an additional Coriolis acceleration term of the form $2\Omega \sin(\phi)$, where $\Omega$ is the (approximately) constant Earth angular velocity, and $\phi$ is the latitude, and an additional drag term $-k\vec v$ where $k$ is a drag coefficient. These equations are solved in 2D, where the third dimension is rewritten as $z = H+h$, where $H$ is the ocean floor average height, and $h$ is the distance to the ocean floor, resulting in the third equation
+Other thermal and non-thermal fluid models are used in practice for biofluid modeling, atmospheric physics, and oceanography. For instance, formulating the horizontal momentum equations in a rotating (non-inertial) frame on a sphere introduces a Coriolis acceleration term $2\Omega \sin(\phi)\,\vec e_z \times \vec v$ (where $\Omega$ is Earth's angular speed and $\phi$ is latitude) and bottom drag $-k\vec v$. Depth-averaging over a thin fluid layer of free-surface perturbation $h(x,y,t)$ above mean ocean depth $H(x,y)$ (total depth $H+h$) yields the depth-averaged mass conservation equation
 \begin{equation}
-    \frac{\partial h}{\partial t} + \vx((H+h)\vec v) = 0.
+    \frac{\partial h}{\partial t} + \vx\cdot((H+h)\vec v) = 0.
 \end{equation}
-These equations are known as the \emph{shallow water equations}, and are used to model floodings and tsunamis.  
+Together with horizontal momentum balance, these form the \emph{shallow water equations}, widely used to model tides, flooding, and tsunamis.  
 
 \section{Analysis}\label{sec:continuum-analysis}
-In this section we use the PDE analysis machinery we have developed in the previous chapters to analyze the PDE systems we have derived.
+In this section we use the PDE analysis machinery developed in previous chapters to analyze two fundamental continuum systems.
 
-\paragraph{Elastostatics equations} We previously derived the elastostatics equation as the steady-state version of conservation of linear momentum. Let $\Omega\subset\R^k$ with $k\in\{2,3\}$ be a bounded Lipschitz domain with boundary $\partial\Omega$. In a simple case, we can enforce a Dirichlet boundary condition $\vec u = \vec 0$ on $\partial\Omega$. Then, the problem consists of finding a function $\vec u\in (H_0^1(\Omega))^k$ such that 
+\paragraph{Elastostatics equations} Consider linear elastostatics on a bounded Lipschitz domain $\Omega\subset\R^d$ ($d\in\{2,3\}$) with homogeneous Dirichlet boundary conditions $\vec u = \vec 0$ on $\partial\Omega$: find $\vec u\in [H_0^1(\Omega)]^d$ such that 
 \begin{equation}
     \begin{cases}
-        \vec 0 &= \vec f_0 + \dive (\mathbb{C}:\ten\varepsilon(\vec u))\\
-        \vec u &= \vec 0 \text{ on } \partial\Omega,
+        -\dive (\mathbb{C}:\ten\varepsilon(\vec u)) = \vec f_0 & \tin\Omega,\\
+        \vec u = \vec 0 & \ton \partial\Omega,
     \end{cases}
 \end{equation}
-where $\mathbb{C}$ is the linear, positive definite and symmetric fourth-order elasticity tensor. This translates to 
+where $\mathbb{C}$ is a bounded, symmetric, uniformly positive definite fourth-order elasticity tensor on symmetric matrices:
 \begin{equation}
-    \mathbb{C}\ten A : \ten B = \ten A : \mathbb{C}\ten B, \qquad \mathbb{C}\ten A : \ten A \geq \rho_0\|\ten A\|^2,
+    (\mathbb{C}:\ten A) : \ten B = \ten A : (\mathbb{C}:\ten B), \qquad (\mathbb{C}:\ten A) : \ten A \geq c_0\|\ten A\|^2 \quad \forall \ten A = \ten A^\top,
 \end{equation}
-where $\rho_0>0$ is constant. Multiplying by a test function $\vec v\in (H_0^1(\Omega))^k$ we get 
+with constant $c_0>0$. Multiplying by a test function $\vec v\in [H_0^1(\Omega)]^d$ and integrating over $\Omega$ gives
 \begin{tightalign*}
-    \int_\Omega \vec f_0\cdot\vec v dv &= \int_\Omega -\dive(\mathbb{C}:\ten\varepsilon(\vec u))\cdot\vec v dv\\
-    &= \int_\Omega \ten\varepsilon(\vec u):\mathbb{C}:\nabla\vec v dv - \int_\Omega \dive ((\mathbb{C}:\ten\varepsilon(\vec u))\vec v)dv \tag{integration by parts}\\
-    &= \int_\Omega \ten\varepsilon(\vec u):\mathbb{C}:\ten\varepsilon(\vec v) dv - \int_{\partial\Omega} (\mathbb{C}:\ten\varepsilon(\vec u))\vec v \cdot\vec n ds\tag{divergence theorem, $(\ast)$}\\
-    &= \int_\Omega \ten\varepsilon(\vec u):\mathbb{C}:\ten\varepsilon(\vec v) dv \tag{$\vec v\in(H_0^1(\Omega))^k$},
+    \int_\Omega \vec f_0\cdot\vec v\, dv &= \int_\Omega -\dive(\mathbb{C}:\ten\varepsilon(\vec u))\cdot\vec v\, dv\\
+    &= \int_\Omega (\mathbb{C}:\ten\varepsilon(\vec u)):\nabla\vec v\, dv - \int_\Omega \dive ((\mathbb{C}:\ten\varepsilon(\vec u))\vec v)\,dv \tag{product rule}\\
+    &= \int_\Omega \ten\varepsilon(\vec u):\mathbb{C}:\ten\varepsilon(\vec v)\, dv - \int_{\partial\Omega} (\mathbb{C}:\ten\varepsilon(\vec u))\vec n \cdot\vec v\, ds\tag{divergence theorem, $(\ast)$}\\
+    &= \int_\Omega \ten\varepsilon(\vec u):\mathbb{C}:\ten\varepsilon(\vec v)\, dv \tag{$\vec v\in [H_0^1(\Omega)]^d$},
 \end{tightalign*}
-where in $(\ast)$ we used the fact that $\varepsilon(\vec u):\mathbb{C}$ is a symmetric tensor, and thus contracting it with the antisymmetric part of $\nabla\vec v$ yields zero, thus leaving only the symmetric part of the gradient, which is precisely $\ten\varepsilon(\vec v)$. This results in the weak formulation
+where in $(\ast)$ we used that $\mathbb{C}:\ten\varepsilon(\vec u)$ is symmetric, so contracting it with the skew-symmetric part of $\nabla\vec v$ yields zero, leaving only the symmetric gradient $\ten\varepsilon(\vec v)$. This gives the weak formulation:
 \begin{equation}
-    \underbrace{\int_\Omega \ten\varepsilon(\vec u):\mathbb{C}:\ten\varepsilon(\vec v) dv}_{b(\vec u, \vec v)} = \underbrace{\int_\Omega \vec f_0\cdot\vec v dv}_{\ell(v)}, \qquad \forall \vec v\in (H_0^1(\Omega))^k,
+    \underbrace{\int_\Omega \ten\varepsilon(\vec u):\mathbb{C}:\ten\varepsilon(\vec v)\, dv}_{b(\vec u, \vec v)} = \underbrace{\int_\Omega \vec f_0\cdot\vec v\, dv}_{\ell(\vec v)} \qquad \forall \vec v\in [H_0^1(\Omega)]^d,
 \end{equation}
-where $b$ is a bilinear form since $\ten\varepsilon$ is linear, and $\ell$ is linear. This formulation has trial and test function spaces $U=V=(H_0^1(\Omega))^k$. We can prove that $b$ is continuous through the Cauchy-Schwarz and triangle inequalities. Further, we can show that $b$ is elliptic through Korn's inequality, which states that there exists $c>0$ such that
+on the Hilbert space $U=V=[H_0^1(\Omega)]^d$. Continuity of $b$ follows immediately from Cauchy-Schwarz. Coercivity of $b$ relies on \emph{Korn's first inequality}, which states that there exists $C_K>0$ such that
 \begin{equation}
-    \|\vec u\|_{H^1(\Omega)} \leq C_K\|\ten\varepsilon(\vec u)\|_{L^2(\Omega)},
+    \|\vec v\|_{1,\Omega} \leq C_K\|\ten\varepsilon(\vec v)\|_{0,\Omega} \qquad \forall \vec v\in [H_0^1(\Omega)]^d,
 \end{equation}
-resulting in the bound $|b(\vec u, \vec u)|\geq \rho_0/C_K^2\|\vec u\|_{H^1(\Omega)}^2$. Further, we know that $(H_0^1(\Omega))^k$ is reflexive, since $L^2(\Omega)$ is reflexive and $H_0^1(\Omega)$ is a closed subspace of $L^2(\Omega)$. Thus, all assumptions of the Lax-Milgram lemma are satisfied, and we can conclude that there exists a unique solution $\vec u\in (H_0^1(\Omega))^k$ to the weak formulation that satisfies the a priori estimate
+yielding $b(\vec v, \vec v)\geq (c_0/C_K^2)\|\vec v\|_{1,\Omega}^2$. Since $[H_0^1(\Omega)]^d$ is a closed subspace of the Hilbert space $[H^1(\Omega)]^d$, it is a Hilbert space, and for any $\ell \in ([H_0^1(\Omega)]^d)' = [H^{-1}(\Omega)]^d$ the Lax-Milgram lemma yields a unique solution $\vec u\in [H_0^1(\Omega)]^d$ satisfying
 \begin{equation}
-    \|\vec u\|_{H^1(\Omega)} \leq \frac{C_K^2}{\rho_0}\|\ell\|_{((H^1(\Omega))^k)^*}.
+    \|\vec u\|_{1,\Omega} \leq \frac{C_K^2}{c_0}\|\ell\|_{[H^{-1}(\Omega)]^d}.
 \end{equation}
-\paragraph{Time-independent Navier-Stokes equations} Recall that the Navier-Stokes equations model the flow of an incompressible viscous fluid filling a domain $\Omega\subset\R^3$, where the velocity $\vec v$ and the pressure $p$ satisfy
+\paragraph{Time-independent Navier-Stokes equations} Recall that the Navier-Stokes equations model the flow of an incompressible viscous fluid in a domain $\Omega\subset\R^3$, where velocity $\vec u$ and pressure $p$ satisfy
 \begin{tightalign*}
-    \rho\left(\frac{\partial \vec v}{\partial t} + (\vx\vec v)\vec v\right) &= -\vx p + \mu\vx^2 \vec v + \vec f\\
-    \vx\cdot\vec v &= 0.
+    \rho\left(\frac{\partial \vec u}{\partial t} + (\vx\vec u)\vec u\right) &= -\vx p + \mu\vx^2 \vec u + \vec f,\\
+    \vx\cdot\vec u &= 0.
 \end{tightalign*} 
-To perform our analysis, we assume that the fluid is in a steady state, that is, $\frac{\partial \vec v}{\partial t} = 0$, and enforcing homogeneous boundary conditions $\vec v = \vec 0$ we rewrite the system as 
+Assuming a steady state ($\frac{\partial \vec u}{\partial t} = \vec 0$) with homogeneous no-slip boundary conditions $\vec u = \vec 0$ on $\partial\Omega$, and rescaling $\vec f\leftarrow \vec f / \rho$, $\lambda = p/\rho$, and kinematic viscosity $\nu = \mu/\rho > 0$, we obtain the stationary Navier-Stokes system:
 \begin{tightalign*}
-    -\mu\vx^2\vec v + \rho (\vx\vec v)\vec v + \vx p &= \vec f\;\tin \Omega\\
-    \vx\cdot\vec v &= 0 \;\tin \Omega\\
-    \vec v &= 0 \;\ton \partial\Omega.
-\end{tightalign*} 
-We can further simplify this problem by writing $\vec f\leftarrow \vec f / \rho$, $\lambda = p/\rho$ and $\nu = \mu/\rho$, which results in the system
-\begin{tightalign*}
-    -\nu \vx^2\vec v + (\vx\vec v)\vec v + \vx \lambda &= \vec f\;\tin \Omega\\
-    \vx\cdot\vec v &= 0 \;\tin \Omega\\
-    \vec v &= 0 \;\ton \partial\Omega.  
+    -\nu \vx^2\vec u + (\vx\vec u)\vec u + \vx \lambda &= \vec f\quad\tin \Omega,\\
+    \vx\cdot\vec u &= 0 \quad\tin \Omega,\\
+    \vec u &= \vec 0 \quad\ton \partial\Omega.  
 \end{tightalign*}
-This system can be analyzed through Brouwer's fixed-point theorem, as detailed in~\cite{ciarlet2013linear}.
-\begin{theorem}[Existence of a solution to the Navier-Stokes equations]
-    Let $\Omega\subset\R^3$ be a bounded Lipschitz domain, $\nu>0$ a positive constant and $\vec f\in H^{-1}(\Omega)$ be given. Then, there exists a solution $(\vec v, \lambda)\in (H_0^1(\Omega))^3\times L^2(\Omega)$ to the time-independent Navier-Stokes equations. Further, if a given $\vec u\in (H_0^1(\Omega))^3$ is such that $(\vec u, \lambda)$ is a solution to this problem, then $\lambda$ is unique. 
+Existence of a weak solution can be proved via Galerkin approximation and Brouwer's fixed-point theorem, as detailed in~\cite[Section 9.11]{ciarlet2013linear}.
+\begin{theorem}[Existence of a solution to the steady Navier-Stokes equations]
+    Let $\Omega\subset\R^3$ be a bounded, connected Lipschitz domain, $\nu>0$ a constant, and $\vec f\in [H^{-1}(\Omega)]^3$. Then there exists at least one weak solution $(\vec u, \lambda)\in [H_0^1(\Omega)]^3\times L_0^2(\Omega)$ (where $L_0^2(\Omega) = \{q\in L^2(\Omega): \int_\Omega q\,dv = 0\}$) to the steady Navier-Stokes equations. Furthermore, for a given velocity solution $\vec u\in [H_0^1(\Omega)]^3$, the associated zero-mean pressure $\lambda\in L_0^2(\Omega)$ is unique (i.e. pressure in $L^2(\Omega)$ is unique up to an additive constant). 
     \begin{proof}
-        The full proof is detailed in~\cite{ciarlet2013linear} (section 9.11), and we only outline the important steps here. For ease of notation, we write $\nabla$ instead of $\vx$. We multiply the equation above by $\vec v \in (H_0^1(\Omega))^3$ and integrate, yielding the weak form
+        We outline the main steps from~\cite[Section 9.11]{ciarlet2013linear}, writing $\nabla$ for $\vx$. Multiplying by $\vec v \in [H_0^1(\Omega)]^3$ and integrating by parts yields the weak form: find $(\vec u, \lambda)\in [H_0^1(\Omega)]^3\times L_0^2(\Omega)$ such that
         \begin{tightalign*}
-            a(\vec u, \vec v) + b(\vec u; \vec u,\vec v) - \int_\Omega\lambda\dive\vec vdv &= \ell(\vec v)\\
-            \dive\vec u &= 0,
+            a(\vec u, \vec v) + b(\vec u; \vec u,\vec v) - \int_\Omega\lambda\dive\vec v\,dv &= \ell(\vec v) \qquad \forall \vec v\in [H_0^1(\Omega)]^3,\\
+            \dive\vec u &= 0 \qquad \tin\Omega,
         \end{tightalign*}
-        where we defined 
+        where
         \begin{tightalign*}
-            a(\vec u, \vec v) & \coloneqq  \nu\int_\Omega \nabla\vec u:\nabla\vec v dv,\\
-            b(\vec w; \vec u,\vec v) & \coloneqq  \int_\Omega ((\nabla\vec u)\vec w)\cdot\vec v dv,\\
-            \ell(\vec v) & \coloneqq   \int_\Omega \vec f\cdot\vec v dv = \langle \vec f, \vec v\rangle_{H^{-1}(\Omega), H_0^1(\Omega)}.
+            a(\vec u, \vec v) &\coloneqq \nu\int_\Omega \nabla\vec u:\nabla\vec v\, dv,\\
+            b(\vec w; \vec u,\vec v) &\coloneqq \int_\Omega ((\nabla\vec u)\vec w)\cdot\vec v\, dv,\\
+            \ell(\vec v) &\coloneqq \langle \vec f, \vec v\rangle_{[H^{-1}(\Omega)]^3 \times [H_0^1(\Omega)]^3}.
         \end{tightalign*}
-        The bilinear form $a$ is clearly continuous, and $b$ is continuous by Holder's inequality and the Sobolev embedding theorem. We define the space $V(\Omega) = \{\vec v \in(H_0^1(\Omega))^3: \dive\vec v = 0\}$, which is a closed subspace of $(H_0^1(\Omega))^3$, making it a separable Hilbert space, and thus there exists a Hilbert basis $(\vec w_i)_{i=1}^\infty$ of $V(\Omega)$, from which we define the truncated space $\vec V^n  \coloneqq  \text{span}(\vec w_i)_{i=1}^n$, and given any element $\vec w\in\vec V^n$, we can construct the (unique) functional $\vec F^n(\vec w)\in \vec V^n$ such that 
+        The bilinear form $a$ is continuous and coercive on $[H_0^1(\Omega)]^3$, while the trilinear convective form $b$ is continuous on $([H_0^1(\Omega)]^3)^3$ by Hölder's inequality and the 3D Sobolev embedding $H^1(\Omega)\hookrightarrow L^6(\Omega)$ (and integration by parts shows skew-symmetry $b(\vec w; \vec v, \vec v) = 0$ whenever $\dive\vec w = 0$ and $\vec w|_{\partial\Omega}=\vec 0$). Restricting to the solenoidal Hilbert subspace $\vec V(\Omega) = \{\vec v \in [H_0^1(\Omega)]^3: \dive\vec v = 0\}$ eliminates the pressure term. Choosing a countable Hilbert basis $(\vec w_i)_{i=1}^\infty$ of $\vec V(\Omega)$, define $\vec V^n \coloneqq \spanned\{\vec w_1,\dots,\vec w_n\}$ and the continuous finite-dimensional map $\vec F^n:\vec V^n\to\vec V^n$ characterized via the $|\cdot|_{1,\Omega}$-inner product by
         \begin{equation*}
-            (\vec F^n(\vec w), \vec v)_{1,\Omega} = a(\vec w, \vec v) + b(\vec w; \vec w, \vec v) - \ell(\vec v) \qquad \forall \vec v\in\vec V^n.
+            (\grad\vec F^n(\vec w), \grad\vec v)_{0,\Omega} = a(\vec w, \vec v) + b(\vec w; \vec w, \vec v) - \ell(\vec v) \qquad \forall \vec v\in\vec V^n.
         \end{equation*}
-        This operator is continuous, and setting $\vec v =\vec w$, with $b(\vec w;\vec w, \vec w) = 0$, we deduce 
+        Setting $\vec v =\vec w$ and using $b(\vec w;\vec w, \vec w) = 0$ gives
         \begin{equation*}
-            (\vec F^n(\vec w), \vec w)_{1,\Omega} = a(\vec w, \vec w) - \ell(\vec w) \geq \nu|\vec w|^2_{1,\Omega} - \|\vec f\|_{H^{-1}(\Omega)}|\vec w|_{1,\Omega},
+            (\grad\vec F^n(\vec w), \grad\vec w)_{0,\Omega} = a(\vec w, \vec w) - \ell(\vec w) \geq \nu|\vec w|^2_{1,\Omega} - \|\vec f\|_{[H^{-1}(\Omega)]^3}|\vec w|_{1,\Omega},
         \end{equation*}
-        and consequently for all $\vec w\in\vec V^n$ such that $|\vec w|_{1,\Omega} = \nu^{-1}\|\vec f\|_{H^{-1}(\Omega)}$, we have $(\vec F^n(\vec w), \vec w)_{1,\Omega} \geq 0$. Thus, by the Brouwer fixed-point theorem, there exists a solution $\vec u^n\in\vec V^n$ such that 
+        so $(\grad\vec F^n(\vec w), \grad\vec w)_{0,\Omega} \geq 0$ on the sphere $|\vec w|_{1,\Omega} = \nu^{-1}\|\vec f\|_{[H^{-1}(\Omega)]^3}$ (using the norm dual to $|\cdot|_{1,\Omega}$). By the acute-angle consequence of Brouwer's fixed-point theorem, $\vec F^n$ has a zero $\vec u^n\in\vec V^n$ inside that ball:
         \begin{equation*}
-            a(\vec u^n, \vec v) + b(\vec u^n; \vec u^n, \vec v)  = \ell(\vec v), \qquad \forall \vec v\in\vec V^n,
+            a(\vec u^n, \vec v) + b(\vec u^n; \vec u^n, \vec v) = \ell(\vec v) \qquad \forall \vec v\in\vec V^n, \qquad |\vec u^n|_{1,\Omega} \leq \nu^{-1}\|\vec f\|_{[H^{-1}(\Omega)]^3}.
         \end{equation*}
-        with $|\vec u^n|_{1,\Omega} = \nu^{-1}\|\vec f\|_{H^{-1}(\Omega)}$. Taking limits as $n\to\infty$ we obtain a velocity solution $\vec u\in\vec V(\Omega)$ and using the injectivity of the gradient operator, we conclude that the corresponding $\lambda$ is unique. 
+        Passing to the limit $n\to\infty$ via weak compactness in $\vec V(\Omega)$ and Rellich-Kondrachov strong compactness in $[L^4(\Omega)]^3$ (to pass to the limit in the nonlinear term $b(\vec u^n;\vec u^n, \vec v)$) yields a velocity solution $\vec u\in\vec V(\Omega)$. Finally, by de Rham's theorem (equivalently, the Stokes inf-sup condition of $\dive : [H_0^1(\Omega)]^3 \to L_0^2(\Omega)$, which implies injectivity and closed range of $\grad : L_0^2(\Omega) \to [H^{-1}(\Omega)]^3$), there exists a unique pressure $\lambda\in L_0^2(\Omega)$ reconstructing the full momentum equation.
     \end{proof}
 \end{theorem}
 
-Note that this is a only a special case of existence, and uniqueness is not ensured for the velocity field. There are some cases where we can prove uniqueness when the $\nu^{-2}\|\vec f\|_{H^{-1}(\Omega)}$ is small enough, but in general, the Navier-Stokes equations are known to be ill-posed, and thus it is not possible to prove existence and uniqueness of solutions in all cases.
+Note that uniqueness of the steady velocity $\vec u$ is only guaranteed when the data is small relative to viscosity (specifically, when $\nu^{-2}\|\vec f\|_{[H^{-1}(\Omega)]^3}$ is sufficiently small); at high Reynolds numbers multiple steady solutions and bifurcations can occur. For the \emph{time-dependent} 3D Navier-Stokes equations, global existence of weak (Leray-Hopf) solutions is known, whereas global regularity and uniqueness of 3D solutions remain one of the famous open Clay Millennium Problems.

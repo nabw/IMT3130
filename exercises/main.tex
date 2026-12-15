@@ -1,0 +1,832 @@
+\makeatletter \def\input@path{{../}} \makeatother
+\documentclass[11pt]{article}
+\usepackage{imt3130}
+
+\declaretheorem[style=thmstyle, parent=section, name=Exercise]{exercise}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\renewcommand{\labelenumii}{(\roman{enumii})}
+
+\title{IMT3130: Exercises}
+\author{Nicol\'as A. Barnafi}
+\date{}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Preliminaries: Functional Analysis and Tensor Calculus}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Strong vs.\ weak convergence]
+Consider the sequence $u_n(x) = \sin(n\pi x)$ on $\Omega = (0,1)$.
+\begin{enumerate}
+    \item Compute $\|u_n\|_{L^2(\Omega)}$ and prove that $u_n \rightharpoonup 0$ weakly in $L^2(\Omega)$ as $n \to \infty$, but $u_n \not\to 0$ strongly in $L^2(\Omega)$.
+    \item Now consider a bounded sequence $(v_n)_n$ in $H_0^1(\Omega)$. Using the Rellich--Kondrachov compactness theorem, explain why $(v_n)_n$ admits a subsequence that converges strongly in $L^2(\Omega)$, and verify why $u_n(x) = \sin(n\pi x)$ does not contradict this result.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Bounded-below operators and closed range]
+Let $X$ and $Y$ be Banach spaces and let $A \in \mathcal L(X, Y)$.
+\begin{enumerate}
+    \item Prove that $A$ is injective with closed range $\im(A)$ if and only if there exists a constant $c > 0$ such that
+    \[
+        \|Ax\|_Y \geq c \|x\|_X \qquad \forall x \in X.
+    \]
+    \item Consider the operator $A: \ell^2 \to \ell^2$ defined by $(Ax)_n = x_n / n$. Show that $A$ is bounded and injective with dense range, yet $\im(A)$ is not closed. Why does this fail the bounded-below condition?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Higher-order Fr\'echet derivatives]
+Define the higher-order Fr\'echet derivatives of a mapping between Banach spaces. Then, for an integer $p \geq 3$, consider the functional $T: L^p(\Omega) \to \R$ given by
+\[
+    T(f) = \int_\Omega f^p\,dx
+\]
+and compute its first-, second-, and third-order Fr\'echet derivatives. Explain why the assumption $p \geq 3$ is needed for the third-order derivative to be well-defined on $L^p(\Omega)$.
+\end{exercise}
+
+\begin{exercise}[Chain rule for Fr\'echet derivatives]
+State and prove the chain rule for Fr\'echet derivatives, given by
+\[
+    d(G \circ F)(u)[h] = dG(F(u))[dF(u)[h]].
+\]
+Then, use it to find the derivative of the composition $S \circ T$ of the operators $S: L^\infty(\Omega) \to L^\infty(\Omega)$ and $T: L^\infty(\Omega) \to L^\infty(\Omega)$ given by $S(u) = \sin u$ and $T(u) = \cos u$. Precisely define all the spaces used to apply the chain rule.
+\end{exercise}
+
+\begin{exercise}[G\^ateaux derivative and quadratic minimization]
+The G\^ateaux derivative of a functional $\Pi: V \to \R$ at $u$ in the direction $v$ is defined as
+\[
+    d\Pi(u)[v] \coloneqq \left.\frac{d}{d\epsilon}\big(\Pi(u + \epsilon v)\big)\right|_{\epsilon=0}.
+\]
+This derivative extends directional derivatives and coincides with the Fr\'echet derivative whenever the resulting functional is linear and continuous.
+\begin{enumerate}
+    \item Show that given a symmetric bilinear form $a: V \times V \to \R$ and a linear functional $L: V \to \R$, the first-order optimality conditions of the quadratic functional
+    \[
+        \Pi(u) = \frac{1}{2}a(u,u) - L(u)
+    \]
+    correspond to the equation
+    \[
+        a(u,v) = L(v) \qquad \forall v \in V.
+    \]
+    \item Assuming $a$ is positive semi-definite, show that any $u \in V$ satisfying this equation is indeed a minimizer of $\Pi$.
+    \item Use this result to characterize harmonic functions ($-\Delta u = 0$) as the minimizers of the $H^1$ semi-norm.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Matrix invariants]
+Given a matrix $\mat A \in \R^{3\times 3}$, define
+\begin{align*}
+    I_1(\mat A) &= \tr \mat A, \\
+    I_2(\mat A) &= \tr\!\left(\det(\mat A)\mat A^{-T}\right) = \frac{1}{2}\left([\tr \mat A]^2 - \tr(\mat A^2)\right), \\
+    I_3(\mat A) &= \det \mat A.
+\end{align*}
+Show that under a change of basis $\mat A \mapsto \mat Q^{-1}\mat A\mat Q$ (for an invertible matrix $\mat Q$), these functions remain unchanged, i.e., $I_i(\mat A) = I_i(\mat Q^{-1}\mat A\mat Q)$ for $i=1,2,3$. For this reason they are called the \emph{invariants} of $\mat A$. \emph{Hint: For the determinant, it may be useful to use the Levi-Civita symbol $\epsilon_{ijk}$.}
+\end{exercise}
+
+\begin{exercise}[Derivative of the determinant and Jacobi's formula]
+Let $\mat A \in \R^{n\times n}$ be an invertible matrix.
+\begin{enumerate}
+    \item Compute the directional derivative $D(\det\mat A)[\mat H] = \left.\frac{d}{d\epsilon}\det(\mat A + \epsilon \mat H)\right|_{\epsilon=0}$ for any $\mat H \in \R^{n\times n}$ by factoring $\mat A + \epsilon\mat H = \mat A(\mat I + \epsilon \mat A^{-1}\mat H)$, and deduce that
+    \[
+        \parder{\det \mat A}{\mat A} = \det(\mat A)\mat A^{-T}.
+    \]
+    (Alternatively, for $n=3$, verify the same identity by computing $DI_1(\mat A)[\mat H]$ and $DI_2(\mat A)[\mat H]$ and taking the directional derivative of the Cayley--Hamilton identity $\mat A^3 - I_1(\mat A)\mat A^2 + I_2(\mat A)\mat A - I_3(\mat A)\mat I = 0$.)
+    \item Use the previous result to prove that if $\mat A: \R \to \R^{n\times n}$ is a differentiable matrix-valued function with $\det\mat A(t) \neq 0$, then
+    \[
+        \der{\det \mat A}{t}(t) = \det\mat A(t)\,\mat A^{-T}(t) : \der{\mat A}{t}(t).
+    \]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Vector and tensor calculus identities in index notation]
+Let $\phi$, $\vec u$, $\vec v$, and $\ten A$ be a scalar field, two vector fields, and a tensor field in $\R^3$, respectively. Prove using index notation that:
+\begin{enumerate}
+    \item $\dive(\phi\vec u) = \phi \dive \vec u + \vec u \cdot \grad \phi$,
+    \item $\dive(\phi\ten A) = \phi \dive \ten A + \ten A \grad \phi$,
+    \item $\dive(\vec u \times \vec v) = \vec v \cdot \curl \vec u - \vec u \cdot \curl \vec v$,
+    \item $\grad(\phi\vec u) = \vec u \otimes \grad \phi + \phi \grad \vec u$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Finite Differences}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Numerical differentiation and boundary accuracy]
+Consider the domain $\Omega = (a,b)$ with $a < b$.
+\begin{enumerate}
+    \item Consider the function $f: \Omega \to \R$ given by $f(x) = \sin(2\pi x)$. Approximate its derivative $f'(x)$ in $\Omega$ using finite differences. Compute the theoretical convergence rate for the forward, backward, and centered difference schemes in the $\|\cdot\|_{\infty,h}$ norm. Taking $a=-1$, $b=1$, and grid spacings $h \in \{2^{-n}\}_{n=4}^{20}$, compute the empirical convergence rates and interpret the obtained results (including the effect of floating-point roundoff for very small $h$).
+    \item Repeat the experiment for the polynomials $f(x) = x$ and $f(x) = x^2$, and explain why each scheme is exact or exhibits a specific convergence order.
+    \item When computing numerical derivatives at the boundaries, using first-order one-sided differences alongside interior centered differences deteriorates global convergence. To obtain quadratic convergence at the endpoints, use Taylor series for $f(x+h)$ and $f(x+2h)$ to prove that
+    \[
+        f'(x) = \frac{-3f(x) + 4f(x+h) - f(x+2h)}{2h} + O(h^2).
+    \]
+    Use this formula (and its symmetric counterpart at the right endpoint) to show numerically that the quadratic convergence of centered differences is recovered.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Discrete difference operators and their compositions]\leavevmode
+\begin{enumerate}
+    \item Implement the first-order discrete derivative operators $\ten D^+$, $\ten D^-$, and $\ten D$, and construct an example to validate the convergence rates seen in class. Analytically compute the convergence rate of centered differences for the second-order derivative $\ten D^-\ten D^+$, and implement an example to validate it numerically. Finally, analyze the composition of centered differences $\ten D\ten D$.
+    \item The course notes show that centered second differences can be written as the composition $\ten D^+\ten D^- = \ten D^-\ten D^+$. Prove theoretically that $\ten D^+\ten D^+$ (or $\ten D^-\ten D^-$) is not a good approximation of the second-order derivative.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[1D Advection--Diffusion--Reaction equation by finite differences]\label{ex:1d-adr-fd}
+Consider the domain $\Omega = (0,1)$ and the equation
+\[
+    \mathcal L u = 1, \qquad \mathcal L u \coloneqq -u'' + b u' + c u,
+\]
+with boundary conditions $u(0) = 1$ and $u(1) = 2$. This is the Advection--Diffusion--Reaction (ADR) equation. Let $\mat L_h$ denote the matrix induced by the finite difference discretization.
+\begin{enumerate}
+    \item Write the discrete equation at grid node $i$ using (i) forward differences for $u'$ and (ii) centered differences for $u'$.
+    \item For each of the two discretizations, show that the scheme is consistent and compute its order of consistency.
+    \item Plot in a log-log graph the condition number of $\mat L_h$ with respect to $h \in \{2^{-n}\}_{n=2}^8$ for $b \in \{0.01, 0.1, 1, 10, 100\}$ and $c \in \{0.01, 0.1, 1, 10, 100\}$, using centered differences for $u'$.
+    \item Prove theoretically using the Lax Equivalence Theorem that the discrete solution converges to the continuous solution when $b = 0$, by extending the proof from the notes for the Laplacian.
+    \item Using the method of manufactured solutions, show that the numerical convergence rate to an analytical solution matches the theoretical rate.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[2D heat equation and CFL stability]
+Consider the heat equation in $\Omega = (0,1)^2$ with homogeneous Dirichlet boundary conditions ($u = 0$ on $\partial\Omega$ for all $t > 0$) and initial condition $u(0) = u_0$:
+\[
+    \dot u - \mu \Delta u = 0,
+\]
+where $\mu > 0$ is a real constant.
+\begin{enumerate}
+    \item Consider a time discretization with step size $\tau$ and a uniform spatial grid with spacing $h$. Discretize the heat equation using finite differences in space together with (i) an explicit Euler scheme in time and (ii) an implicit Euler scheme in time.
+    \item Verify that both discretizations are consistent.
+    \item Implement both schemes for $\mu = 0.1$ with initial condition $u_0(\vec x) = I_{|\vec x - \vec x_0| < 0.2}(\vec x)$ centered at $\vec x_0 = (0.5, 0.5)$. Plot the solution for $h = 0.05$ and $\tau = 0.01$ at $t = 0.5$.
+    \item Using von Neumann stability analysis (you may restrict to 1D in space), establish the conditional or unconditional stability of the explicit and implicit schemes.
+    \item Verify numerically that the explicit scheme becomes unstable when the associated CFL condition is violated by comparing the solution at $t = 1.0$ across different discretization parameters.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[1D bistable reaction--diffusion problem]
+Consider the bistable problem with diffusion in space-time $\Omega_T = (0,T) \times (0,1)$:
+\[
+    \dot u - \mu \partial_{xx} u - u(1 - u^2) = f.
+\]
+Consider the following data and boundary conditions:
+\begin{itemize}
+    \item $f(t,x) = I_{x\in (0.4, 0.6)} I_{t < 1}$, where $I$ denotes an indicator function,
+    \item initial condition $u(0,x) = 0$ for all $x \in (0,1)$,
+    \item homogeneous Neumann boundary conditions for all $t > 0$.
+\end{itemize}
+For this model:
+\begin{enumerate}
+    \item Propose three time discretization formulations: (i) explicit, (ii) implicit, and (iii) semi-implicit.
+    \item Propose a space-time discretization scheme and prove that it is consistent.
+    \item Formulate an iterative method (Newton or fixed-point) to solve the implicit formulation and comment on its convergence properties.
+    \item The iterative method requires solving a linear system at each iteration. Freezing the linearization state $u_k \equiv \bar u$ and assuming periodic boundary conditions, use von Neumann analysis to derive stability conditions on the discretization parameters at each iteration.
+    \item Implement the semi-implicit method and plot the evolution of the solution for $\mu = 0.1$ over a time horizon of $T = 5$. Comment on your results.
+    \item Implement the implicit method and plot the evolution of the solution for $\mu = 0.1$. Comment on your results and compare them with those obtained in the previous item.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Distributions and Sobolev Spaces}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Basic properties of distributions]
+Let $\mathcal D(\R) = C_0^\infty(\R)$ denote the space of smooth compactly supported functions on $\R$.
+\begin{enumerate}
+    \item Define the injection of integrable functions into distributions $T: L^1(\R) \to (\mathcal D(\R))'$ by
+    \[
+        (Tf)(\varphi) = \int_\R f(x)\varphi(x)\,dx.
+    \]
+    Prove that this injection is continuous (in the sense of sequential convergence in $\mathcal D(\R)$).
+    \item Prove that for any $x_0 \in \R$, the sequence induced by $I_n(x) = n I_{(x_0 - 1/(2n),\, x_0 + 1/(2n))}(x)$ converges in the sense of distributions to the Dirac delta $\delta_{x_0}$.
+    \item Prove that there is no function $f \in L^1(\R)$ such that $Tf = \delta_0$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Distributional operators and the Helmholtz fundamental solution]\leavevmode
+\begin{enumerate}
+    \item Given a smooth vector field $\vec F: \Omega \to \R^d$, its divergence is $\dive \vec F = F_{i,i}$. Prove that for a domain $\Omega \subset \R^d$, the spaces $(\mathcal D(\Omega, \R^d))'$ and $[(\mathcal D(\Omega))']^d$ are isomorphic, and use this to define the divergence in $(\mathcal D(\Omega, \R^d))'$. \emph{Hint: Use $\int_\Omega (\dive \vec F)\varphi = \int_{\partial\Omega} \varphi \vec F \cdot \vec n - \int_\Omega \vec F \cdot \grad \varphi$.}
+    \item Extend the previous construction to define a distributional $\curl$ for $d = 3$.
+    \item Consider the function $\Phi: \R^3 \setminus \{\vec 0\} \to \C$ given by
+    \[
+        \Phi(\vec x) = \frac{1}{4\pi|\vec x|} e^{-ik|\vec x|}.
+    \]
+    Show that in $\mathcal D'(\R^3)$ (i.e., in the sense of distributions),
+    \[
+        -\Delta \Phi - k^2 \Phi = \delta_0,
+    \]
+    where $\delta_0$ is the Dirac delta at the origin.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Discontinuous functions in $L^\infty$ and $W^{1,\infty}$]
+Consider the function
+\[
+    f(x) = \begin{cases}
+        1 & \text{if } x \in (0,1), \\
+        0 & \text{otherwise}.
+    \end{cases}
+\]
+Show that $f \in L^\infty(\R)$ but $f \notin W^{1,\infty}(\R)$. Extend the proof to a discontinuous function in $\R^2$.
+\end{exercise}
+
+\begin{exercise}[Radial singularities and Sobolev embeddings]
+Let $\Omega = B_1(\vec 0) \subset \R^d$ be the unit ball and consider $u(\vec x) = |\vec x|^\alpha$ for $\alpha \in \R$.
+\begin{enumerate}
+    \item Determine the exact range of $\alpha$ (as a function of $d$ and $p \in [1, \infty)$) for which $u \in L^p(\Omega)$.
+    \item Determine the exact range of $\alpha$ for which $u \in W^{1,p}(\Omega)$.
+    \item For $d = 2$, verify that $v(\vec x) = \log\!\big|\log(|\vec x|/2)\big|$ belongs to $H^1(\Omega)$ yet is unbounded near the origin, demonstrating that $H^1(\Omega) \not\subset L^\infty(\Omega)$ in 2D (in contrast to 1D).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Why traces exist in $H^1$ but not in $L^2$]
+Consider $\Omega = (0,1)$ and the point-evaluation functional $\delta_0(u) = u(0)$.
+\begin{enumerate}
+    \item Using the Fundamental Theorem of Calculus and Cauchy--Schwarz, prove that there exists $C > 0$ such that
+    \[
+        |u(0)| \leq C \|u\|_{H^1(\Omega)} \qquad \forall u \in C^1(\overline{\Omega}),
+    \]
+    and conclude that $\delta_0$ extends to a continuous linear functional on $H^1(\Omega)$.
+    \item Construct a sequence $(u_n)_n \subset C^1(\overline{\Omega})$ with $\|u_n\|_{L^2(\Omega)} \to 0$ and $u_n(0) = 1$, showing that $\delta_0$ is unbounded on $L^2(\Omega)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Generalized H\"older inequality]
+Find and prove a generalization of H\"older's inequality for products of $n$ functions:
+\[
+    \|f_1 \cdots f_n\|_{L^1(\Omega)} \leq \|f_1\|_{L^{a_1}(\Omega)} \cdots \|f_n\|_{L^{a_n}(\Omega)}.
+\]
+What conditions must the exponents $a_1, \dots, a_n$ satisfy?
+\end{exercise}
+
+\begin{exercise}[Integration-by-parts identities]
+Starting from the divergence theorem $\int_\Omega \dive \vec F\,dx = \int_{\partial\Omega} \vec F \cdot \vec n\,dS$ on a bounded Lipschitz domain $\Omega \subset \R^3$, prove the following three integration-by-parts identities for smooth fields:
+\begin{enumerate}
+    \item For $\xi \in C^1(\overline{\Omega})$ and $\vec u \in [C^1(\overline{\Omega})]^3$:
+    \[
+        \int_\Omega (\dive \vec u)\,\xi\,dx = -\int_\Omega \vec u \cdot \grad \xi\,dx + \int_{\partial\Omega} (\vec u \cdot \vec n)\,\xi\,dS.
+    \]
+    \item (Green's first identity) For $\xi \in C^1(\overline{\Omega})$ and $p \in C^2(\overline{\Omega})$:
+    \[
+        -\int_\Omega (\Delta p)\,\xi\,dx = \int_\Omega \grad p \cdot \grad \xi\,dx - \int_{\partial\Omega} (\grad p \cdot \vec n)\,\xi\,dS.
+    \]
+    \item For $\vec u, \vec\phi \in [C^1(\overline{\Omega})]^3$:
+    \[
+        \int_\Omega (\curl \vec u) \cdot \vec\phi\,dx = \int_\Omega \vec u \cdot (\curl \vec\phi)\,dx + \int_{\partial\Omega} (\vec n \times \vec u) \cdot \vec\phi\,dS.
+    \]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Projection onto the space of rigid-body motions]
+The space of infinitesimal rigid-body motions in 2D, given by the kernel of the symmetric gradient $\ten\varepsilon(\vec u) = \frac{1}{2}(\grad\vec u + (\grad\vec u)^T)$, is spanned by the vector fields $(1,0)$, $(0,1)$, and $(-y,x)$:
+\[
+    \mathbb{RM} \coloneqq \spanned\{(1,0),\, (0,1),\, (-y,x)\}.
+\]
+Find the orthogonal projection of the function
+\[
+    \vec f(x,y) = (\sin(x) + \cos(y),\, \sin(x) - \cos(y))
+\]
+onto $\mathbb{RM}$ with respect to the inner products of $L^2(\Omega)$ and $H^1(\Omega)$ on $\Omega = [0,1]^2$.
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Weak Formulations and Elliptic Problems}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Pure Neumann Poisson problem]
+Consider a bounded connected Lipschitz domain $\Omega \subset \R^d$ and the pure Neumann problem
+\[
+    \begin{aligned}
+        -\Delta u &= f && \text{in $\Omega$}, \\
+        \grad u \cdot \vec n &= g && \text{on $\partial\Omega$},
+    \end{aligned}
+\]
+with $f \in L^2(\Omega)$ and $g \in L^2(\partial\Omega)$.
+\begin{enumerate}
+    \item Derive the necessary \emph{data compatibility condition} relating $f$ and $g$ for a weak solution to exist.
+    \item Define the zero-mean subspace $V = \big\{v \in H^1(\Omega) : \int_\Omega v\,dx = 0\big\}$. Using the Poincar\'e--Wirtinger inequality, prove that the weak formulation in $V$ has a unique solution when the compatibility condition holds.
+    \item Show how the zero-mean constraint can alternatively be enforced on $H^1(\Omega)$ using a scalar Lagrange multiplier $\lambda \in \R$, and interpret the value of $\lambda$ at the solution.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[General ADR problem with mixed boundary conditions]
+Consider a bounded Lipschitz domain $\Omega \subset \R^d$, a tensor field $\ten K: \Omega \to \R^{d\times d}$ in $L^\infty(\Omega, \R^{d\times d})$ that is symmetric and uniformly positive definite almost everywhere ($\exists\, c, C > 0: c|\vec x|^2 \leq \vec x^T \ten K \vec x \leq C|\vec x|^2$ a.e.), a vector field $\vec b \in L^\infty(\Omega, \R^d) \cap \vec H(\dive; \Omega)$ such that $\dive \vec b = 0$ and $\vec b \cdot \vec n \geq 0$ on $\Gamma_N$, a positive scalar function $a > 0$ in $L^\infty(\Omega)$, and $f \in [H^1(\Omega)]'$. Consider the Advection--Diffusion--Reaction (ADR) problem
+\[
+    \begin{aligned}
+        -\dive(\ten K\grad u) + \vec b \cdot \grad u + a u &= f && \text{in $\Omega$}, \\
+        u &= u_D && \text{on $\Gamma_D$}, \\
+        \ten K\grad u \cdot \vec n &= t && \text{on $\Gamma_N$},
+    \end{aligned}
+\]
+where $\partial\Omega = \overline{\Gamma_D} \cup \overline{\Gamma_N}$, $u_D \in H^{1/2}(\Gamma_D)$, and $t \in H^{-1/2}(\Gamma_N)$.
+\begin{enumerate}
+    \item Find a weak formulation of this problem, clearly defining the solution space, the test function space, and the involved linear and bilinear forms. Integrate by parts only the second-order differential operator (integrating the first-order term generates boundary terms that are harder to analyze).
+    \item Prove that the weak formulation has a unique solution using the Lax--Milgram Lemma. It will be useful to prove the identity
+    \begin{align*}
+        \int_{\partial\Omega} u^2 (\vec b \cdot \vec n)\,dS
+        &= \int_\Omega \dive(u\vec b)\,u\,dx + \int_\Omega (u\vec b)\cdot \grad u\,dx \\
+        &= \int_\Omega (\vec b \cdot \grad u + u\dive\vec b)\,u\,dx + \int_\Omega u\vec b \cdot \grad u\,dx.
+    \end{align*}
+    Clearly indicate where each hypothesis on the parameters is used.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Coupled elliptic system]
+Consider a bounded Lipschitz domain $\Omega \subset \R^d$ and the following coupled system: Find $u_1, u_2: \Omega \to \R$ such that
+\[
+    \begin{aligned}
+        -\Delta u_1 + u_2 &= f_1 && \text{in $\Omega$}, \\
+        -\Delta u_2 - u_1 &= f_2 && \text{in $\Omega$},
+    \end{aligned}
+\]
+given two functions $f_1, f_2$.
+\begin{enumerate}
+    \item By integrating each equation by parts separately, determine the appropriate boundary conditions for this problem (Dirichlet, Neumann, or mixed).
+    \item Consider homogeneous Dirichlet boundary conditions for both variables:
+    \[
+        u_1 = u_2 = 0 \quad \text{on $\partial\Omega$}.
+    \]
+    Write the weak formulation of the problem, clearly stating the spaces involved and the required regularity for $f_1$ and $f_2$. Note that the solution space can be written as $V_0 = H_0^1(\Omega) \times H_0^1(\Omega)$, so that $\vec u = (u_1, u_2) \in V_0$.
+    \item Prove that the problem has a unique solution and write the a-priori stability bound showing continuity of the inverse.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Linear elasticity and Korn's first inequality]
+Consider $\mu, \lambda > 0$ (Lam\'e parameters) and a bounded Lipschitz domain $\Omega \subset \R^d$. Given a displacement vector field $\vec u: \Omega \to \R^d$, define its symmetric gradient as
+\[
+    \ten\varepsilon(\vec u) \coloneqq \frac{1}{2}\left(\grad \vec u + [\grad \vec u]^T\right),
+\]
+where $[\grad \vec u]_{ij} = \frac{\partial u_i}{\partial x_j}$, and the Hooke stress tensor as
+\[
+    \ten\sigma(\vec u) \coloneqq 2\mu \ten\varepsilon(\vec u) + \lambda \dive(\vec u)\ten I.
+\]
+Given a volumetric force $\vec f: \Omega \to \R^d$, a prescribed displacement $\vec u_D$, and a surface traction $\vec t$, the \emph{linear elasticity} problem is
+\[
+    \begin{aligned}
+        -\dive\ten\sigma(\vec u) &= \vec f && \text{in $\Omega$}, \\
+        \vec u &= \vec u_D && \text{on $\Gamma_D$}, \\
+        \ten\sigma(\vec u)\vec n &= \vec t && \text{on $\Gamma_N$}.
+    \end{aligned}
+\]
+\begin{enumerate}
+    \item Prove that for any symmetric matrix $\mat A$ and any skew-symmetric matrix $\mat B$,
+    \[
+        \mat A : \mat B = 0,
+    \]
+    where $\mat X : \mat Y = \sum_{i,j} X_{ij} Y_{ij}$ is the Frobenius inner product. Deduce that $\mat M : \mat S = \sym(\mat M) : \mat S$ for any matrix $\mat M$ and symmetric matrix $\mat S$.
+    \item Prove the matrix integration-by-parts formula
+    \[
+        \int_{\partial\Omega} \vec v \cdot (\ten\tau \vec n)\,dS = \int_\Omega \dive\ten\tau \cdot \vec v\,dx + \int_\Omega \ten\tau : \grad\vec v\,dx,
+    \]
+    for $\ten\tau \in \ten H(\dive; \Omega) \coloneqq [H(\dive;\Omega)]^d$ and $\vec v \in \vec H^1(\Omega) \coloneqq [H^1(\Omega)]^d$, where $\dive\ten\tau$ is applied row-wise:
+    \[
+        \dive\ten\tau = \begin{bmatrix} \dive\ten\tau_{1,\bullet} \\ \vdots \\ \dive\ten\tau_{d,\bullet} \end{bmatrix}.
+    \]
+    \item Use the previous two results to show that the weak formulation of the linear elasticity problem is: Find $\vec u \in \vec V_{u_D}$ such that
+    \[
+        \int_\Omega \ten\sigma(\vec u) : \ten\varepsilon(\vec v)\,dx = \langle \vec f, \vec v \rangle_{\vec V_0', \vec V_0} + \langle \vec t, \vec v \rangle_{[H^{1/2}(\Gamma_N)]', H^{1/2}(\Gamma_N)} \qquad \forall \vec v \in \vec V_0,
+    \]
+    where $\vec V_{u_D} = \{\vec v \in \vec H^1(\Omega) : \vec v = \vec u_D \text{ on $\Gamma_D$}\}$ and $\vec V_0 = \{\vec v \in \vec H^1(\Omega) : \vec v = \vec 0 \text{ on $\Gamma_D$}\}$, with boundary values understood in the sense of traces.
+    \item Show that $\|\ten\varepsilon(\vec u)\|_{0,\Omega} \leq \|\grad\vec u\|_{0,\Omega}$.
+    \item Prove Korn's first inequality:
+    \[
+        \|\grad \vec u\|_{0,\Omega} \leq \sqrt{2}\,\|\ten\varepsilon(\vec u)\|_{0,\Omega} \qquad \forall \vec u \in [H_0^1(\Omega)]^d,
+    \]
+    and combine it with Poincar\'e's inequality to control $\|\vec u\|_{1,\Omega}$. \emph{Hint: For $\vec u \in [C_0^\infty(\Omega)]^d$, expand $2\int_\Omega |\ten\varepsilon(\vec u)|^2\,dx$ and integrate by parts twice on the cross term $\sum_{i,j}\int_\Omega \partial_j u_i\,\partial_i u_j\,dx$ to relate it to $\int_\Omega (\dive\vec u)^2\,dx$, then conclude by density.}
+    \item Assuming Korn's inequality holds on $\vec V_0$ whenever $|\Gamma_D| > 0$, prove that the linear elasticity problem has a unique solution and derive the corresponding stability bound.
+    \item Propose a conforming finite element space for this formulation and determine the expected convergence rates from C\'ea's Lemma.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Biharmonic problem and Kirchhoff--Love plates]
+Consider the biharmonic operator $\Delta^2 u = \Delta(\Delta u)$, which arises in Kirchhoff--Love theory for modeling the bending of thin elastic plates:
+\[
+    \Delta^2 u = f \qquad \text{in $\Omega$}.
+\]
+\begin{enumerate}
+    \item Integrate by parts to derive a variational formulation of the biharmonic problem and identify its corresponding Dirichlet (essential) and Neumann (natural) boundary conditions.
+    \item Now consider clamped boundary conditions $u = \grad u \cdot \vec n = 0$ on $\partial\Omega$, with the function space
+    \[
+        H_0^2(\Omega) = \{v \in H^2(\Omega) : v = \grad v \cdot \vec n = 0 \text{ on $\partial\Omega$}\}.
+    \]
+    Prove that $v \mapsto \|\Delta v\|_{0,\Omega}$ defines a norm on $H_0^2(\Omega)$.
+    \item Prove that $v \mapsto \|\Delta v\|_{0,\Omega}$ is equivalent to the standard $H^2(\Omega)$ norm on $H_0^2(\Omega)$.
+    \item Write the variational formulation in $H_0^2(\Omega)$, state the minimal regularity required for $f$, and prove existence and uniqueness of weak solutions.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Aubin--Nitsche duality argument]
+Consider the homogeneous Poisson problem $-\Delta u = f$ in $\Omega$, $u = 0$ on $\partial\Omega$, with $f \in L^2(\Omega)$, and its conforming $\mathbb{P}_1$ finite element approximation $u_h \in V_h \subset H_0^1(\Omega)$.
+\begin{enumerate}
+    \item Assuming elliptic regularity ($u \in H^2(\Omega)$ with $\|u\|_{2,\Omega} \leq C_R \|f\|_{0,\Omega}$), apply the Aubin--Nitsche lemma to prove the optimal $L^2$ error estimate
+    \[
+        \|u - u_h\|_{0,\Omega} \leq C h^2 \|f\|_{0,\Omega}.
+    \]
+    \item Explain where elliptic regularity is used in the proof and what happens to the $L^2$ convergence rate on a non-convex domain (such as an L-shaped domain) where $u \notin H^2(\Omega)$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Finite Elements}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Ciarlet finite elements and unisolvence]
+Recall Ciarlet's definition of a finite element as a triple $(K, P, \Sigma)$.
+\begin{enumerate}
+    \item On a triangle $K \subset \R^2$, let $P = \mathbb{P}_2(K)$ and let $\Sigma$ be point evaluations at the 3 vertices and 3 edge midpoints of $K$. Prove that $\Sigma$ is unisolvent for $\mathbb{P}_2(K)$ and explain why the resulting global space is $H^1$-conforming.
+    \item Let $P = \mathbb{RT}_0(K) = \{\vec a + b\vec x : \vec a \in \R^2,\, b \in \R\}$ be the lowest-order Raviart--Thomas space on a triangle $K$, with degrees of freedom $\sigma_e(\vec v) = \int_e \vec v \cdot \vec n_e\,dS$ for each of the 3 edges $e \subset \partial K$. Prove that $(K, \mathbb{RT}_0(K), \{\sigma_e\})$ is unisolvent and verify that the resulting global space is $H(\dive)$-conforming.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Inverse inequality and stiffness matrix conditioning]
+Consider a 1D uniform mesh of $\Omega = (0,1)$ with element length $h$, and let $V_h \subset H_0^1(\Omega)$ be the space of continuous piecewise linear ($\mathbb{P}_1$) functions.
+\begin{enumerate}
+    \item Using an affine mapping to the reference interval $\hat K = (0,1)$, prove the local inverse inequality
+    \[
+        \|v_h'\|_{0,K} \leq C h^{-1} \|v_h\|_{0,K} \qquad \forall v_h \in \mathbb{P}_1(K),
+    \]
+    and determine the sharp constant $C$.
+    \item Using the global inverse inequality together with Poincar\'e's inequality, show that the spectral condition number of the 1D Laplacian stiffness matrix $\mat A_h$ scales as $\kappa(\mat A_h) = O(h^{-2})$ (compare with your numerical observations in Exercise~\ref{ex:1d-adr-fd}).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[1D ADR finite elements and manufactured solutions]
+Consider $\Omega = (0,1)$ and the ADR problem
+\[
+    \mathcal L u \coloneqq -\mu u'' + b u' + c u = f \qquad \text{in $\Omega$},
+\]
+with a Dirichlet boundary condition at $x = 0$, a Neumann boundary condition at $x = 1$, positive constants $\mu, b, c > 0$, and a uniform mesh parameterized by the number of intervals.
+
+The method of manufactured solutions in finite elements can be applied in two ways. Given an analytical solution $u_{\text{ex}}$, one may compute the strong right-hand side
+\[
+    f_{\text{ex}} \coloneqq -\mu u_{\text{ex}}'' + b u_{\text{ex}}' + c u_{\text{ex}}
+\]
+and solve the ADR problem with $f = f_{\text{ex}}$, $u(0) = u_{\text{ex}}(0)$, and $u'(1) = u_{\text{ex}}'(1)$. Alternatively, one can apply the method directly in the weak formulation by solving
+\[
+    a(u, v) = a(u_{\text{ex}}, v) \qquad \forall v \in V,
+\]
+evaluating the bilinear form directly without generating volume and surface load terms. For smooth solutions, both approaches coincide.
+\begin{enumerate}
+    \item Using finite element convergence theory, determine the expected convergence rate using first-order (linear) elements and state the hypotheses under which it holds.
+    \item Implement a 1D FEM code, choose a smooth manufactured solution, and verify numerically that both schemes achieve the expected convergence rates.
+    \item Consider a non-differentiable manufactured solution, such as $u_{\text{ex}}(x) = (x - 0.5)^2 - |x - 0.5|$, and compare the convergence rates delivered by each approach.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[1D ADR: comparison between finite differences and finite elements]
+Consider the ADR problem with homogeneous Dirichlet boundary conditions on $\Omega = (0,1)$:
+\[
+    \begin{aligned}
+        -\mu \Delta u + \vec b \cdot \grad u + c u &= f && \text{in $\Omega$}, \\
+        u &= 0 && \text{on $\partial\Omega$},
+    \end{aligned}
+\]
+where $\mu, \vec b, c$ may be spatially varying functions.
+\begin{enumerate}
+    \item Show that under suitable hypotheses on $\mu, \vec b, c$, this problem has a unique weak solution and that this solution is continuous.
+    \item Describe how to approximate this problem with finite differences and write the discrete matrix explicitly.
+    \item Describe how to approximate this problem with first-order ($\mathbb{P}_1$) finite elements and write the discrete matrix explicitly.
+    \item Is there a range of parameters for which both discretizations yield the same linear system? Are there parameters for which they differ?
+    \item Explain and compare the theoretical guarantees provided by finite differences and finite elements. Which method do you find more convenient in this setting, and why?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[2D ADR finite elements from scratch]\label{ex:2d-adr-fem}
+Consider $\Omega = (0,1)^2$. Implement a finite element code (using either triangles or quadrilaterals) that approximates the ADR problem with Dirichlet condition $u = 1$ on the right boundary and homogeneous Neumann conditions on the remaining boundaries.
+\begin{enumerate}
+    \item Given a number of intervals per side, implement the connectivity and coordinate matrices \texttt{IEN} and \texttt{coords}. Display your result for a square with two intervals per side and plot the mesh with numbered elements to validate it.
+    \item Consider the reference triangular element and a global element equal to the reference element ($K = \hat K$). Using an appropriate quadrature rule, compute the local matrices and load vector associated with each operator and validate the numerical values against the exact analytical integrals for:
+    \begin{enumerate}
+        \item $-\Delta u$,
+        \item $\vec b \cdot \grad u$,
+        \item $u$,
+        \item $f(\vec x) \coloneqq 1$.
+    \end{enumerate}
+    \item Using the previous routines, implement a function \texttt{getProblem(mu, b, c, f)} (where $\mu, c$ are scalars, $\vec b$ is a vector, and $f: \R^2 \to \R$ is a function) that assembles and returns the global matrix $\mat A_h$ and right-hand side vector $\vec F_h$ before imposing Dirichlet boundary conditions.
+    \item Explain how to impose non-homogeneous Dirichlet conditions using a lifting operator, and implement a function that modifies $(\mat A_h, \vec F_h)$ to enforce $u = 1$ on the right boundary.
+    \item Using the method of manufactured solutions, verify that the discrete solution converges to the continuous solution at the expected rates in $L^2(\Omega)$ and $H^1(\Omega)$. \emph{Hint: Split the error norm over elements as $\|e_h\|_0^2 = \sum_e \int_e e_h^2\,dx$ and evaluate each element integral via quadrature on the reference element.}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Weak Dirichlet boundary conditions: Nitsche's method vs.\ penalty]
+Consider the Poisson problem $-\Delta u = f$ in $\Omega$, $u = g$ on $\partial\Omega$, approximated on an unconstrained conforming finite element space $V_h \subset H^1(\Omega)$ (without strongly enforcing $u_h = g$ on $\partial\Omega$).
+\begin{enumerate}
+    \item Write the discrete variational formulation of the \emph{penalty method} (with penalty parameter $\gamma h^{-1}$) and of \emph{symmetric Nitsche's method}:
+    \[
+        a_h(u_h, v_h) = \int_\Omega \grad u_h \cdot \grad v_h\,dx - \int_{\partial\Omega} (\grad u_h \cdot \vec n) v_h\,dS - \int_{\partial\Omega} (\grad v_h \cdot \vec n) u_h\,dS + \frac{\gamma}{h} \int_{\partial\Omega} u_h v_h\,dS.
+    \]
+    \item Show that Nitsche's method is \emph{consistent} (for smooth exact solutions $u \in H^2(\Omega)$), whereas the penalty method is \emph{inconsistent} unless $\gamma \to \infty$.
+    \item Using a discrete trace inequality $\| \grad v_h \cdot \vec n \|_{0,\partial\Omega}^2 \leq C_I h^{-1} \|\grad v_h\|_{0,\Omega}^2$, show that Nitsche's bilinear form $a_h$ is coercive in the mesh-dependent norm $\|v\|_h^2 = \|\grad v\|_{0,\Omega}^2 + h^{-1}\|v\|_{0,\partial\Omega}^2$ provided $\gamma > 0$ is sufficiently large.
+    \item Discuss the trade-offs between strong lifting, penalty imposition, and Nitsche's method.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Sturm--Liouville Theory}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Converting to Sturm--Liouville form and weighted orthogonality]
+Consider the 1D advection--diffusion eigenvalue problem on $\Omega = (0,1)$:
+\[
+    -u''(x) + b u'(x) + c u(x) = \lambda u(x), \qquad u(0) = u(1) = 0,
+\]
+with constants $b, c \in \R$.
+\begin{enumerate}
+    \item Find an integrating factor $w(x) > 0$ that transforms this equation into regular Sturm--Liouville form
+    \[
+        -\big(p(x) u'(x)\big)' + q(x) u(x) = \lambda w(x) u(x),
+    \]
+    and identify $p(x)$, $q(x)$, and $w(x)$.
+    \item Prove directly that eigenfunctions corresponding to distinct eigenvalues are orthogonal in the weighted inner product $(u, v)_w = \int_0^1 u(x) v(x) w(x)\,dx$, and that all eigenvalues are real.
+    \item Compute the eigenvalues and normalized eigenfunctions explicitly.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Green's function and compact self-adjoint operators]
+Consider the regular Sturm--Liouville boundary value problem on $\Omega = (0,1)$:
+\[
+    -u''(x) + \kappa^2 u(x) = f(x), \qquad u(0) = u(1) = 0,
+\]
+where $\kappa > 0$ is a constant.
+\begin{enumerate}
+    \item Explicitly construct the Green's function $G(x, \xi)$ satisfying $-\partial_{xx} G + \kappa^2 G = \delta_\xi$ with $G(0,\xi) = G(1,\xi) = 0$.
+    \item Verify directly that $G$ is symmetric ($G(x,\xi) = G(\xi,x)$), continuous on $[0,1]^2$, and satisfies the unit jump condition $\partial_x G(\xi^+, \xi) - \partial_x G(\xi^-, \xi) = -1$.
+    \item Show that the solution operator $(Tf)(x) = \int_0^1 G(x,\xi) f(\xi)\,d\xi$ is a bounded, self-adjoint, Hilbert--Schmidt (hence compact) operator on $L^2(0,1)$, and relate its eigenvalues to those of $-\frac{d^2}{dx^2} + \kappa^2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Separation of variables and energy decay]
+Consider the 1D heat equation with mixed Dirichlet--Neumann boundary conditions on $\Omega = (0,1)$:
+\[
+    \begin{aligned}
+        \partial_t u - \partial_{xx} u &= 0 && \text{in } (0,T) \times (0,1), \\
+        u(t,0) = \partial_x u(t,1) &= 0 && \text{for } t > 0, \\
+        u(0,x) &= u_0(x) && \text{for } x \in (0,1).
+    \end{aligned}
+\]
+\begin{enumerate}
+    \item Use separation of variables to find the associated Sturm--Liouville eigenvalue problem and compute all eigenvalues $\lambda_k$ and $L^2$-orthonormal eigenfunctions $\phi_k$.
+    \item Express the solution $u(t,x)$ as a spectral series for $u_0 \in L^2(0,1)$.
+    \item Prove that $\|u(t)\|_{L^2(0,1)} \leq e^{-\lambda_1 t}\|u_0\|_{L^2(0,1)}$ for all $t \geq 0$.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Beyond Ellipticity and Beyond Linearity}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Ellipticity implies the Generalized Lax--Milgram hypotheses]
+Let $H$ be a Hilbert space and let $a: H \times H \to \R$ be a bounded, elliptic bilinear form. Prove that $a$ satisfies the hypotheses of the Generalized Lax--Milgram (Banach--Ne\v{c}as--Babu\v{s}ka) Lemma.
+\end{exercise}
+
+\begin{exercise}[Asymmetric saddle-point well-posedness]
+Modify the existence and uniqueness proof for saddle-point problems to establish the following generalized result. Let $H_i, Q_i$ ($i \in \{1,2\}$) be Hilbert spaces over $\R$, and consider bounded bilinear forms $a: H_1 \times H_2 \to \R$ and $b_i: H_i \times Q_i \to \R$ ($i \in \{1,2\}$) with induced operators $\mat A \in \mathcal L(H_1, H_2')$ and $\mat B_i \in \mathcal L(H_i, Q_i')$, respectively. Let $K_i = \ker(\mat B_i)$, and let $\Pi_2$ denote the orthogonal projection of $H_2$ onto $K_2$. Suppose that:
+\begin{itemize}
+    \item the restriction of $a$ to $K_1 \times K_2$ induces an isomorphism (equivalently, $\Pi_2 \mat A: K_1 \to K_2'$ is an isomorphism), and
+    \item there exist constants $\beta_1, \beta_2 > 0$ such that
+    \[
+        \sup_{v \in H_i \setminus \{0\}} \frac{b_i(v, q)}{\|v\|_{H_i}} \geq \beta_i \|q\|_{Q_i} \qquad \forall q \in Q_i,\; i \in \{1,2\}.
+    \]
+\end{itemize}
+Prove that for any $F \in H_2'$ and $G \in Q_1'$, there exists a unique pair $(u,p) \in H_1 \times Q_2$ solving the resulting saddle-point system.
+\end{exercise}
+
+\begin{exercise}[Monolithic inf-sup condition from Babu\v{s}ka--Brezzi hypotheses]
+Suppose the block saddle-point operator
+\[
+    \mat M = \begin{bmatrix} A & B^T \\ B & 0 \end{bmatrix}
+\]
+satisfies the hypotheses of the Babu\v{s}ka--Brezzi theory, with associated bounded bilinear forms $a: V \times V \to \R$ and $b: V \times Q \to \R$. Define precisely the monolithic operator $\mathcal L$ associated with the bilinear form
+\[
+    l\big((u,p),\, (v,q)\big) = a(u,v) + b(u,q) + b(v,p)
+\]
+together with its function spaces on $H = V \times Q$, and prove that $\mathcal L$ satisfies the inf-sup conditions (injectivity and surjectivity).
+\end{exercise}
+
+\begin{exercise}[Stokes problem in mixed form]
+Consider the Stokes problem in a bounded Lipschitz domain $\Omega \subset \R^d$: Find $\vec u \in H_0^1(\Omega, \R^d)$ and $p \in L_0^2(\Omega)$ such that
+\[
+    \begin{aligned}
+        -\mu \Delta \vec u + \grad p &= \vec f && \text{in $\Omega$}, \\
+        \dive \vec u &= 0 && \text{in $\Omega$}, \\
+        \vec u &= \vec 0 && \text{on $\partial\Omega$}.
+    \end{aligned}
+\]
+Write this problem in mixed form: Find $u \in V$ and $p \in Q$ such that
+\[
+    \begin{aligned}
+        a(u, v) + b(v, p) &= F(v) && \forall v \in V, \\
+        b(u, q) &= G(q) && \forall q \in Q.
+    \end{aligned}
+\]
+Identify the operators $A$ and $B$ in the block form $\begin{bmatrix} A & B^T \\ B & 0 \end{bmatrix}\begin{bmatrix} u \\ p \end{bmatrix} = \begin{bmatrix} F \\ G \end{bmatrix}$, and explain why it is necessary to work in
+\[
+    L_0^2(\Omega) = \left\{q \in L^2(\Omega) : \int_\Omega q\,dx = 0\right\}
+\]
+instead of $L^2(\Omega)$.
+\end{exercise}
+
+\begin{exercise}[Spurious pressure modes and Fortin's Lemma]
+Consider the Stokes problem on a uniform rectangular grid of $\Omega = (0,1)^2$, discretized with piecewise bilinear velocities $\vec V_h = [\mathbb{Q}_1]^2 \cap \vec H_0^1(\Omega)$ and piecewise constant pressures $Q_h = \mathbb{Q}_0 \cap L_0^2(\Omega)$.
+\begin{enumerate}
+    \item Exhibit a nonzero checkerboard pressure field $p_h \in Q_h$ (alternating $+1$ and $-1$ on adjacent cells) and verify that
+    \[
+        \int_\Omega p_h \dive \vec v_h\,dx = 0 \qquad \forall \vec v_h \in \vec V_h.
+    \]
+    Conclude that $\mathbb{Q}_1 \times \mathbb{Q}_0$ fails the discrete inf-sup condition.
+    \item State Fortin's Lemma and explain how constructing a bounded Fortin operator $\Pi_h: \vec H_0^1(\Omega) \to \vec V_h$ certifies the discrete inf-sup stability of a valid mixed pair (such as the MINI element or Taylor--Hood).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Primal-mixed formulation of the Laplacian]
+Consider the primal-mixed formulation of the Laplacian studied in class.
+\begin{enumerate}
+    \item Prove existence and uniqueness of solutions using saddle-point (Babu\v{s}ka--Brezzi) theory.
+    \item Identify discrete finite element spaces that satisfy the discrete inf-sup condition to obtain a stable and convergent Galerkin scheme.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Mixed finite elements for the Darcy problem]
+Given an analytical solution for the Darcy problem, compute the numerical convergence rates of the inf-sup stable Raviart--Thomas pair $\mathbb{RT}_k \times \mathbb{P}_k$, and repeat the experiment for the \emph{Taylor--Hood} pair $[\mathbb{P}_{k+1}]^d \times \mathbb{P}_k$. Show how the convergence behaves when using a pair that is not inf-sup stable, such as $[\mathbb{P}_k]^d \times \mathbb{P}_k$, and plot the numerical solutions to compare them.
+\end{exercise}
+
+\begin{exercise}[Helmholtz problem, G\r{a}rding's inequality, and Fredholm alternative]
+Consider the non-elliptic Helmholtz problem: Find $u \in H^1(\Omega)$ such that
+\[
+    \begin{aligned}
+        -\Delta u - k^2 u &= f && \text{in $\Omega$}, \\
+        u &= g && \text{on $\partial\Omega$}.
+    \end{aligned}
+\]
+\begin{enumerate}
+    \item Show that the associated bilinear form $a(u,v) = (\grad u, \grad v) - k^2(u, v)$ satisfies a G\r{a}rding inequality on $H_0^1(\Omega)$, and apply the Fredholm alternative to characterize when the problem is well-posed (in terms of the Dirichlet eigenvalues of $-\Delta$).
+    \item Assuming $k^2$ is not a Dirichlet eigenvalue, compute numerical FEM convergence rates for a manufactured solution and demonstrate that optimal convergence is achieved only once the mesh is sufficiently fine (illustrating the asymptotic discrete inf-sup threshold).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Non-coercive advection--diffusion problem]
+Let $f \in H^{-1}(\Omega)$ and $\vec b \in \vec L^\infty(\Omega)$, and consider the advection--diffusion problem
+\[
+    \begin{aligned}
+        -\Delta u + \vec b \cdot \grad u &= f && \text{in $\Omega$}, \\
+        u &= 0 && \text{on $\partial\Omega$}.
+    \end{aligned}
+\]
+\begin{enumerate}
+    \item Show that the bilinear form satisfies a G\r{a}rding inequality on $H_0^1(\Omega)$ even when $\dive \vec b \neq 0$, and discuss the well-posedness of the continuous problem via the Fredholm alternative.
+    \item Assuming the continuous problem is well-posed, explain why a conforming finite element discretization is guaranteed to be well-posed and quasi-optimal once the mesh size $h$ is sufficiently small, and determine its theoretical convergence rate.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Semilinear elliptic PDE via Minty--Browder]
+Consider a bounded Lipschitz domain $\Omega \subset \R^d$ ($d \leq 3$) and the semilinear elliptic boundary value problem
+\[
+    \begin{aligned}
+        -\Delta u + u^3 &= f && \text{in $\Omega$}, \\
+        u &= 0 && \text{on $\partial\Omega$},
+    \end{aligned}
+\]
+for $f \in H^{-1}(\Omega)$.
+\begin{enumerate}
+    \item Using the Sobolev embedding $H_0^1(\Omega) \hookrightarrow L^4(\Omega)$ (valid for $d \leq 4$), write the weak formulation and define the nonlinear operator $A: H_0^1(\Omega) \to H^{-1}(\Omega)$.
+    \item Prove that $A$ is strictly monotone, coercive, and hemicontinuous, and conclude via the Minty--Browder theorem that the problem has a unique weak solution.
+    \item Write the linearized problem corresponding to one step of Newton's method around an iterate $u^k \in H_0^1(\Omega)$, and verify that each Newton step is well-posed by Lax--Milgram.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[The $p$-Laplacian and Minty--Browder theory]
+Consider the nonlinear variational problem known as the $p$-Laplacian ($p \geq 2$):
+\[
+    \min_{u \in W_0^{1,p}(\Omega)} \frac{1}{p} \int_\Omega |\grad u|^p\,dx - \langle f, u \rangle.
+\]
+\begin{enumerate}
+    \item Derive the distributional Euler--Lagrange (first-order optimality) equation associated with this minimization problem.
+    \item Prove the existence and uniqueness of a weak solution using Minty--Browder theory (see the relevant sections of Ciarlet's book).
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Time-Dependent Problems}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Energy estimates for parabolic and hyperbolic PDEs]
+Consider a bounded Lipschitz domain $\Omega \subset \R^d$ with homogeneous Dirichlet boundary conditions on $\partial\Omega$.
+\begin{enumerate}
+    \item For the heat equation $\partial_t u - \Delta u = f$ with $u(0) = u_0 \in L^2(\Omega)$ and $f \in L^2(0,T; H^{-1}(\Omega))$, test formally with $v = u(t)$ and integrate in time to derive the a-priori energy bound in $L^\infty(0,T; L^2(\Omega)) \cap L^2(0,T; H_0^1(\Omega))$. Verify that the same bound holds for a Faedo--Galerkin semi-discretization in $V_h \subset H_0^1(\Omega)$.
+    \item For the wave equation $\partial_{tt} u - \Delta u = 0$, test formally with $v = \partial_t u(t)$ to prove conservation of the total energy
+    \[
+        E(t) = \frac{1}{2}\|\partial_t u(t)\|_{0,\Omega}^2 + \frac{1}{2}\|\grad u(t)\|_{0,\Omega}^2.
+    \]
+    \item For the homogeneous heat equation discretized in time by the $\theta$-method, determine whether the discrete $L^2$ norm $\|u^n\|_{0,\Omega}$ is unconditionally non-increasing for $\theta = 0$, $\theta = 1/2$, and $\theta = 1$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Time-dependent 2D ADR equation via the $\theta$-method]
+Consider the setting of Exercise~\ref{ex:2d-adr-fem}, but with homogeneous Dirichlet boundary conditions $u = 0$ on $\partial\Omega$, and the time-dependent system
+\begin{equation}\label{eq:td-adr}
+    \dot u + \mathcal L u = 0.
+\end{equation}
+\begin{enumerate}
+    \item Formally apply the $\theta$-method for time discretization on a uniform partition of $(0,T)$ to~\eqref{eq:td-adr}, and write the weak formulation of the resulting semi-discrete problems as a function of $\theta$.
+    \item Determine for which values of $\theta$ the semi-discrete problem is invertible using the Lax--Milgram Lemma.
+    \item On $\Omega = (0,1)^2$ with initial condition $u(0) = I_{B_r(\vec x_0)}$, where $B_r(\vec x_0)$ is the ball centered at $\vec x_0 = (0.5, 0.5)$ of radius $r = 1/3$, use the finite element code from Exercise~\ref{ex:2d-adr-fem} with time step $\Delta t = 0.01$ to simulate and interpret the evolution of the solution in three regimes:
+    \begin{enumerate}
+        \item $\mu = 1$, $\vec b = \vec 0$, $c = 0$: plot the solution at several time instants and explain why $-\Delta(\cdot)$ is called \emph{diffusion}.
+        \item $\mu = 0.01$\footnote{A small amount of diffusion is added to stabilize the approximation; mesh refinement also helps stabilize the scheme. This remark applies to (iii) as well.}, $\vec b = (1, 1)^T$, $c = 0$: plot the evolution and explain why $\vec b \cdot \grad(\cdot)$ is called \emph{advection}.
+        \item $\mu = 0.01$, $\vec b = \vec 0$, $c = 1$: plot the evolution and explain why $c(\cdot)$ is called \emph{reaction}.
+    \end{enumerate}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Mass conservation with source term and Fickian flux]
+Consider the mass conservation equation with a mass source term $s$:
+\[
+    \parder{\rho}{t} + \dive(\rho\vec v) = s.
+\]
+\begin{enumerate}
+    \item Show how to modify the derivation of the law of conservation of mass to incorporate the source term $s$ and obtain the equation above.
+    \item Suppose the mass flux $\rho\vec v$ is given by Fick's law, $\rho\vec v = -\ten K \grad \rho$, where $\ten K$ is a symmetric uniformly positive definite second-order tensor. Show that the resulting PDE is a heat equation for $\rho$ and that its weak formulation with homogeneous Dirichlet boundary conditions is: Given an initial condition $\rho_0$, find $\rho(t) \in H_0^1(\Omega)$ such that
+    \[
+        (\partial_t \rho, v) + (\ten K \grad \rho, \grad v) = (s, v) \qquad \forall v \in H_0^1(\Omega).
+    \]
+    \item Apply an implicit Euler discretization in time, identify the differential operator at each time step $t^n$, and show that the resulting semi-discrete weak formulation is: Find $\rho^n \in H_0^1(\Omega)$ such that
+    \[
+        \left(\frac{\rho^n - \rho^{n-1}}{\Delta t}, v\right) + (\ten K \grad \rho^n, \grad v) = (s(t^n), v) \qquad \forall v \in H_0^1(\Omega).
+    \]
+    Repeat the derivation for a general $\theta$-method in time.
+    \item Study the invertibility of the semi-discrete problem at each time step $t^n$ for $\theta = 0$, $\theta = 1/2$, and $\theta = 1$ using the Lax--Milgram Lemma.
+    \item Motivated by the case $\theta = 0$, explain whether an inf-sup condition can be established for the problem: Find $u \in H_0^1(\Omega)$ such that
+    \[
+        (u, v)_0 = \langle f, v \rangle_{H^{-1} \times H_0^1} \qquad \forall v \in H_0^1(\Omega).
+    \]
+    (Note that Lax--Milgram cannot be applied directly because the $L^2$ inner product is not elliptic on $H_0^1(\Omega)$.)
+    \item Propose a fully discrete finite element scheme to approximate the semi-discrete problem.
+\end{enumerate}
+\end{exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Continuum Mechanics}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exercise}[Kinematics of a 3D deformation]
+Consider the deformation given by
+\begin{align*}
+    x_1(\vec X, t) &= e^t X_1 - e^{-t} X_2, \\
+    x_2(\vec X, t) &= e^t X_1 + e^{-t} X_2, \\
+    x_3(\vec X, t) &= X_3.
+\end{align*}
+\begin{enumerate}
+    \item Compute the displacement field, velocity, and acceleration in material (reference) coordinates.
+    \item Compute the displacement field, velocity, and acceleration in spatial (deformed) coordinates.
+    \item Compute the tensors $\ten F$, $\ten C$, and $\ten E$.
+    \item Ignore the third component and let $\Omega$ be the unit square. Plot in Python the initial configuration ($t = 0$) and the deformed configuration at $t = 0.5, 1.0, 2.0$.
+    \item At those time instants, compute and plot the Frobenius norm of $\ten C$ in the reference and deformed configurations. Comment on how the physical interpretation of $\ten C$ changes between both configurations, and propose a modification of $\ten C$ that has a proper interpretation in the deformed configuration.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Frame indifference (objectivity) of hyperelastic energies]
+A hyperelastic strain energy density $\Psi(\ten F)$ is called \emph{frame-indifferent} (or \emph{objective}) if
+\[
+    \Psi(\ten Q\ten F) = \Psi(\ten F) \qquad \forall \ten Q \in SO(3),\; \forall \ten F \in \R^{3\times 3}_+.
+\]
+Using the polar decomposition $\ten F = \ten R\ten U$ (with $\ten R \in SO(3)$ and $\ten U$ symmetric positive definite), prove that $\Psi$ is frame-indifferent if and only if there exists a function $\widehat{\Psi}$ such that $\Psi(\ten F) = \widehat{\Psi}(\ten C)$, where $\ten C = \ten F^T\ten F$ is the right Cauchy--Green strain tensor.
+\end{exercise}
+
+\begin{exercise}[Neo-Hookean hyperelasticity]
+Consider a Neo-Hookean hyperelastic material with strain energy density
+\[
+    \Psi(\ten F) = \frac{C}{2}(\tr \ten C - 3) + \frac{\kappa}{2}(J - 1)^2.
+\]
+\begin{enumerate}
+    \item Compute the first and second Piola--Kirchhoff stress tensors.
+    \item Write the weak formulation of the momentum balance equation using the explicit first Piola--Kirchhoff stress tensor and appropriate boundary conditions. Since this is a nonlinear problem whose exact regularity space is not clear a priori, take $H^1$ as the ambient function space.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Mass conservation with diffusive flux]
+Modify the derivation of mass conservation to include a mass flux driven by the normal density gradient, i.e., add a surface term for every subdomain $\omega_t \subseteq \Omega_t$ of the form
+\[
+    \int_{\partial\omega_t} \ten K \grad \rho \cdot \vec n\,dS.
+\]
+Derive the resulting PDE and show that its spatial differential operator is an ADR operator.
+\end{exercise}
+
+\begin{exercise}[Linearization of reference elastodynamics]
+Consider the reference linear momentum equation:
+\[
+    \rho_0 \ddot{\vec u} - \dive_X \ten P(\ten F) = \vec 0.
+\]
+\begin{enumerate}
+    \item Rewrite the tensor $\ten P$ as a function of the Green--Lagrange strain tensor $\ten E$, and linearize the equation around $\vec u = \vec 0$. Recall that linearizing $F(x) = 0$ around $x_0$ means replacing $F(x) \approx F(x_0) + dF(x_0)[\delta x]$ to obtain an equation for the increment $\delta x$, where $dF(x_0)[\delta x]$ is the G\^ateaux derivative in the direction $\delta x$.
+    \item Show that the resulting problem is the linear elastodynamics equation, and clearly identify the obtained Hooke tensor.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Incompressible hyperelasticity]
+Consider the incompressibility constraint $J = 1$ in nonlinear hyperelasticity.
+\begin{enumerate}
+    \item Write the variational principle of hyperelasticity subject to the constraint $J = 1$, and formulate the corresponding unconstrained saddle-point problem using a Lagrange multiplier.
+    \item Derive the first-order optimality conditions for the resulting two-variable system.
+\end{enumerate}
+\end{exercise}
+
+\end{document}
